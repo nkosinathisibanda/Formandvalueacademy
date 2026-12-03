@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learner Guide | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --muted: #777777;
+      --red: #c94b4b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      height: 78px;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+    }
+
+    .logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .back-link {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      padding: 11px 16px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .back-link:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    main {
+      width: min(1100px, 92%);
+      margin: 40px auto;
+    }
+
+    .page-heading {
+      margin-bottom: 25px;
+    }
+
+    .page-heading h1 {
+      font-size: 30px;
+      margin-bottom: 9px;
+      letter-spacing: -0.7px;
+    }
+
+    .page-heading p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .guide-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .guide-header {
+      padding: 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .guide-header h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .guide-header p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .guide-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 11px 15px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .button-primary {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .button-secondary {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .button:hover {
+      opacity: 0.85;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 75vh;
+      min-height: 450px;
+      display: block;
+      border: none;
+      background: #f0f0f0;
+    }
+
+    .message {
+      padding: 35px 22px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .message h2 {
+      color: var(--black);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .error {
+      display: none;
+      margin-bottom: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      color: var(--red);
+      background: #fff1f1;
+      border: 1px solid #f0cccc;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .loading {
+      padding: 35px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 0 4%;
+      }
+
+      .logo {
+        height: 32px;
+        max-width: 125px;
+      }
+
+      .back-link {
+        padding: 10px 12px;
+        font-size: 11px;
+      }
+
+      main {
+        margin: 28px auto;
+      }
+
+      .page-heading h1 {
+        font-size: 25px;
+      }
+
+      .guide-header {
+        padding: 18px;
+      }
+
+      .guide-actions {
+        width: 100%;
+      }
+
+      .guide-actions .button {
+        flex: 1;
+      }
+
+      .pdf-frame {
+        height: 65vh;
+        min-height: 350px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="student-dashboard.html" aria-label="Student dashboard">
+      <img src="logo1.PNG" alt="Form & Value Academy" class="logo">
+    </a>
+
+    <a href="student-dashboard.html" class="back-link">
+      ← Dashboard
+    </a>
+  </header>
+
+  <main>
+    <section class="page-heading">
+      <h1>Learner Guide</h1>
+      <p>Access the learning material shared with you by Form & Value Academy.</p>
+    </section>
+
+    <div class="error" id="errorBox"></div>
+
+    <section class="guide-card" id="guideCard">
+      <div class="loading" id="loadingMessage">
+        Checking your account and loading the learner guide...
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    import {
+      auth,
+      db
+    } from "./firebase.js";
+
+    const guideCard = document.getElementById("guideCard");
+    const errorBox = document.getElementById("errorBox");
+
+    let pageStarted = false;
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.style.display = "block";
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function showNoGuide() {
+      guideCard.innerHTML = `
+        <div class="message">
+          <h2>No learner guide available yet</h2>
+          Your teacher has not added a learner guide.
+          Please check again later or contact your teacher.
+        </div>
+      `;
+    }
+
+    function showGuide(title, pdfUrl) {
+      const safeTitle = escapeHTML(title);
+
+      guideCard.innerHTML = `
+        <div class="guide-header">
+          <div>
+            <h2>${safeTitle}</h2>
+            <p>Your teacher's shared learning material</p>
+          </div>
+
+          <div class="guide-actions">
+            <a
+              class="button button-primary"
+              href="${pdfUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open PDF
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="${pdfUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download / Save
+            </a>
+          </div>
+        </div>
+
+        <iframe
+          class="pdf-frame"
+          src="${pdfUrl}"
+          title="${safeTitle}"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>
+
+        <div class="message">
+          If the PDF does not appear here, select
+          <strong>Open PDF</strong> to view it on the hosting website.
+        </div>
+      `;
+    }
+
+    onAuthStateChanged(auth, async user => {
+      if (pageStarted) return;
+      pageStarted = true;
+
+      if (!user) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      try {
+        const userSnap = await getDoc(doc(db, "users", user.uid));
+
+        if (!userSnap.exists()) {
+          await signOut(auth);
+          window.location.replace("login.html");
+          return;
+        }
+
+        const userData = userSnap.data();
+        const role = String(userData.Role || "").toLowerCase();
+
+        if (role !== "student") {
+          if (role === "admin") {
+            window.location.replace("admin-dashboard.html");
+            return;
+          }
+
+          if (role === "teacher") {
+            window.location.replace("teacher-dashboard.html");
+            return;
+          }
+
+          await signOut(auth);
+          window.location.replace("login.html");
+          return;
+        }
+
+        if (userData.MustChangePassword === true) {
+          window.location.replace("change-password.html");
+          return;
+        }
+
+        const status = String(userData.Status || "active").toLowerCase();
+
+        if (status !== "active") {
+          await signOut(auth);
+          window.location.replace("login.html");
+          return;
+        }
+
+        const guideSnap = await getDoc(
+          doc(db, "learnerGuides", "current")
+        );
+
+        if (!guideSnap.exists()) {
+          showNoGuide();
+          return;
+        }
+
+        const guideData = guideSnap.data();
+        const title = String(guideData.Title || "Learner Guide");
+        const pdfUrl = String(guideData.PdfUrl || "").trim();
+
+        let parsedUrl;
+
+        try {
+          parsedUrl = new URL(pdfUrl);
+        } catch {
+          showNoGuide();
+          showError("The learner guide link is missing or invalid. Please contact your teacher.");
+          return;
+        }
+
+        if (parsedUrl.protocol !== "https:") {
+          showNoGuide();
+          showError("The learner guide must use a secure HTTPS link. Please contact your teacher.");
+          return;
+        }
+
+        showGuide(title, parsedUrl.href);
+
+      } catch (error) {
+        console.error("Learner guide loading error:", error);
+
+        guideCard.innerHTML = `
+          <div class="message">
+            <h2>Unable to load the learner guide</h2>
+            Please refresh the page. If the problem continues,
+            contact your teacher or the academy administrator.
+          </div>
+        `;
+      }
+    });
+  </script>
+
+</body>
+</html>

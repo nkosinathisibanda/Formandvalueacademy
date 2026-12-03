@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --muted: #777777;
+      --green: #24965f;
+      --red: #c94b4b;
+      
+      /* Sidebar Colors */
+      --sidebar-bg: #111111;       
+      --sidebar-text: #bdbdbd;     
+      --sidebar-hover: #202020;    
+      --sidebar-active-bg: #f2c94c;
+      --sidebar-accent: #f2c94c;   
+      
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden; 
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; font-family: inherit; }
+
+    /* =========================
+       SIDEBAR STYLES
+    ========================= */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--black);
+      color: white;
+      padding: 28px 18px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 0 14px 30px;
+      border-bottom: 1px solid #2d2d2d;
+      margin-bottom: 22px;
+    }
+
+    .brand h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--yellow);
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav a {
+      color: #bdbdbd;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      color: white;
+      background: #202020;
+    }
+
+    .nav a.active {
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* LOGOUT BUTTON STYLE (Now inside Nav) */
+    .nav a.logout-link {
+      color: #ff6b6b; /* Reddish tint for logout */
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .nav a.logout-link:hover {
+      background: #2a1a1a;
+      color: #ff8888;
+    }
+
+    /* =========================
+       HEADER & MAIN LAYOUT
+    ========================= */
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* STATIC HEADER */
+    .topbar {
+      height: var(--topbar-height);
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Space between Left (Logo) and Right (Menu) */
+      padding: 0 38px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* LEFT SIDE: ONLY LOGO */
+    .topbar-left-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* RIGHT SIDE: MENU BUTTON ONLY */
+    .topbar-right-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-button {
+      display: none; /* Hidden on desktop by default */
+      font-size: 24px;
+      color: var(--black);
+      padding: 5px;
+    }
+
+    /* Overlay for Mobile */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 900;
+    }
+    .overlay.show { display: block; }
+
+    /* Content Area */
+    .content {
+      padding: 40px;
+      max-width: 1500px;
+    }
+
+
+    /* ==========================================
+       ORIGINAL CONTENT STYLES PRESERVED BELOW
+    ========================================== */
+
+    .welcome {
+      margin-bottom: 32px;
+    }
+
+    .welcome h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      min-height: 125px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+ .stat-label {
+  font-weight: 700;
+}
+
+.meeting-stat-date {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--black);
+}
+
+    .stat-number {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+  
+  
+
+    .stat-note {
+      font-size: 11px;
+      color: #999;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .panel-header h2 {
+      font-size: 16px;
+    }
+
+    .panel-link {
+      color: var(--black);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .panel-link:hover {
+      text-decoration: underline;
+    }
+
+    .panel-body {
+      padding: 22px;
+    }
+
+    .teacher-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .teacher-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--yellow-light);
+      border: 1px solid #ead78b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .teacher-info strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .teacher-info span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .not-assigned {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .assignment-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .assignment-item:first-child {
+      padding-top: 0;
+    }
+
+    .assignment-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .assignment-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .assignment-description {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 9px;
+    }
+
+    .assignment-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .due-date {
+      color: #777;
+      font-size: 11px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .badge.active {
+      background: #eaf7f0;
+      color: var(--green);
+    }
+
+    .badge.closed {
+      background: #f1f1f1;
+      color: #777;
+    }
+
+    .meeting-empty {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .meeting-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meeting-item:first-child {
+      padding-top: 0;
+    }
+
+    .meeting-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meeting-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .meeting-date {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .meeting-button {
+      display: inline-block;
+      background: var(--black);
+      color: white;
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .meeting-button:hover {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .status-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .status-row:first-child {
+      padding-top: 0;
+    }
+
+    .status-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-value {
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .status-active {
+      color: var(--green);
+    }
+
+    .status-awaiting {
+      color: #806600;
+    }
+
+    .status-inactive {
+      color: var(--red);
+    }
+
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quick-action {
+      display: block;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--black);
+      text-decoration: none;
+      padding: 15px;
+      border-radius: 9px;
+      transition: 0.2s ease;
+    }
+  
+ .loading-stat {
+  color: #c4c4c4 !important;
+  animation: loadingFade 1.8s ease-in-out infinite;
+}
+
+@keyframes loadingFade {
+  0%, 100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+  
+@keyframes loadingFade {
+  0%, 100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+    .quick-action:hover {
+      border-color: var(--yellow);
+      background: var(--yellow-light);
+    }
+
+    .quick-action strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .quick-action span {
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .error-box {
+      display: none;
+      margin-bottom: 25px;
+      background: #fff1f1;
+      border: 1px solid #f0cccc;
+      color: var(--red);
+      padding: 14px 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* MOBILE */
+    @media (max-width: 1000px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 5px 0 15px rgba(0,0,0,0.2); }
+      .main-wrapper { margin-left: 0; }
+      .menu-button { display: block; }
+      .topbar { padding: 0 18px; }
+      .content { padding: 30px 18px; }
+      .welcome h1 { font-size: 27px; }
+      .quick-actions { grid-template-columns: 1fr; }
+      
+      /* Adjust header spacing on mobile if needed */
+      .topbar-left-group {
+          gap: 10px;
+      }
+    }
+  
+  /* LEARNER GUIDE CARD */
+.learner-guide-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-decoration: none;
+  color: var(--black);
+  transition: 0.2s ease;
+}
+
+.learner-guide-card:hover {
+  border-color: var(--yellow);
+  background: var(--yellow-light);
+}
+
+.learner-guide-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yellow-light);
+  border: 1px solid #ead78b;
+  border-radius: 12px;
+  font-size: 26px;
+}
+
+.learner-guide-info strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.learner-guide-info span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.learner-guide-arrow {
+  margin-left: auto;
+  font-size: 22px;
+  color: var(--muted);
+}
+  
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>FORM & VALUE</h2>
+      <span>Academy Portal</span>
+    </div>
+
+    <nav class="nav">
+      <a href="student-dashboard.html" class="active">Dashboard</a>
+      <a href="student-assignments.html">Assignments</a>
+      <a href="student-meetings.html">Meetings</a>
+            <a href="student-messages.html">Messages</a>
+      <a href="student-settings.html">Settings</a>
+      
+      <!-- LOGOUT IS NOW HERE, DIRECTLY UNDER SETTINGS -->
+      <a href="#" class="logout-link" id="logoutButton">Log out</a>
+    </nav>
+  </aside>  
+  
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper" id="mainWrapper">
+
+    <!-- TOPBAR (STATIC) -->
+    <header class="topbar">
+      
+      <!-- LEFT GROUP: ONLY LOGO -->
+      <div class="topbar-left-group">
+        <img src="logo1.PNG" alt="Academy Logo" class="header-logo-img">
+      </div>
+
+      <!-- RIGHT GROUP: MENU BUTTON -->
+      <div class="topbar-right-group">
+        <button class="menu-button" id="mobileMenu">☰</button>
+      </div>
+
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="content">
+
+      <!-- WELCOME -->
+      <section class="welcome">
+        <h1 id="welcomeName">Welcome</h1>
+        <p>Continue your learning and keep building your skills.</p>
+      </section>
+
+      <!-- ERROR BOX -->
+      <div class="error-box" id="errorBox"></div>
+
+<!-- ACCOUNT -->
+<section class="panel" style="margin-bottom:20px;">
+  <div class="panel-header">
+    <h2>Account</h2>
+  </div>
+
+  <div class="panel-body">
+    <div class="status-row">
+      <span class="status-label">Name</span>
+      <span class="status-value loading-stat" id="accountName">...</span>
+    </div>
+
+    <div class="status-row">
+      <span class="status-label">Email</span>
+      <span class="status-value loading-stat" id="accountEmail">...</span>
+    </div>
+
+    <div class="status-row">
+      <span class="status-label">Status</span>
+      <span class="status-value loading-stat" id="accountStatus">...</span>
+    </div>
+
+    <div class="status-row">
+      <span class="status-label">Teacher</span>
+      <span class="status-value loading-stat" id="accountTeacher">...</span>
+    </div>
+  </div>
+</section>
+
+          <!-- TEACHER -->
+          <section class="panel" style="margin-bottom:20px;">
+            <div class="panel-header">
+              <h2>My teacher</h2>
+            </div>
+            <div class="panel-body">
+              <div id="teacherContainer">
+                <div class="not-assigned">No teacher has been assigned to you yet.</div>
+              </div>
+            </div>
+          </section>
+      
+      
+      <!-- LEARNER GUIDE -->
+<a href="student-learner-guide.html" class="learner-guide-card">
+  <div class="learner-guide-icon">📖</div>
+
+  <div class="learner-guide-info">
+    <strong>Learner Guide</strong>
+    <span>View and read your learning guide provided by your teacher.</span>
+  </div>
+
+  <div class="learner-guide-arrow">›</div>
+</a>
+      
+      <!-- STATS -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Upcoming meeting</span>
+          <strong class="meeting-stat-date" id="meetingCount"></strong>
+<span class="stat-note">Scheduled sessions</span>
+        </div>
+        
+      </section>
+
+      
+      <!-- MAIN GRID -->
+      <section class="dashboard-grid">
+
+        <!-- LEFT COLUMN -->
+        <div>
+          
+
+          <!-- ASSIGNMENTS -->
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Recent assignments</h2>
+              <a href="student-assignments.html" class="panel-link">View all</a>
+            </div>
+            <div class="panel-body" id="assignmentsContainer">
+              <div class="not-assigned">No assignments yet.</div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+        
+       
+    </main>
+
+  </div> <!-- End Main Wrapper -->
+
+
+  <!-- JAVASCRIPT -->
+  <script type="module">
+
+  import {
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+  import {
+    doc,
+    getDoc,
+    collection,
+    query,
+    where,
+    getDocs
+  } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+  import {
+    auth,
+    db
+  } from "./firebase.js";
+
+  // ==========================================
+  // ELEMENTS
+  // ==========================================
+
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("overlay");
+  const logoutButton = document.getElementById("logoutButton");
+  const errorBox = document.getElementById("errorBox");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  const welcomeName = document.getElementById("welcomeName");
+  const meetingCount = document.getElementById("meetingCount");
+  const teacherContainer = document.getElementById("teacherContainer");
+  const assignmentsContainer = document.getElementById("assignmentsContainer");
+
+  const accountName = document.getElementById("accountName");
+  const accountEmail = document.getElementById("accountEmail");
+  const accountStatus = document.getElementById("accountStatus");
+  const accountTeacher = document.getElementById("accountTeacher");
+
+  // ==========================================
+  // MOBILE MENU LOGIC
+  // ==========================================
+
+  function toggleSidebar() {
+    const isOpen = sidebar.classList.contains("open");
+
+    if (isOpen) {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+      mobileMenu.textContent = "☰";
+      document.body.style.overflow = '';
+    } else {
+      sidebar.classList.add("open");
+      overlay.classList.add("show");
+      mobileMenu.textContent = "×";
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  mobileMenu.addEventListener("click", toggleSidebar);
+
+  overlay.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+    mobileMenu.textContent = "☰";
+    document.body.style.overflow = '';
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+      mobileMenu.textContent = "☰";
+      document.body.style.overflow = '';
+    }
+  });
+
+  // Close menu when clicking nav links
+  document.querySelectorAll(".nav a").forEach(link => {
+    link.addEventListener("click", () => {
+      if (window.innerWidth <= 768) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // ==========================================
+  // LOGOUT
+  // ==========================================
+
+  logoutButton.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    try {
+      await signOut(auth);
+      window.location.href = "login.html";
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
+  });
+
+  // ==========================================
+  // HELPERS
+  // ==========================================
+
+  function showError(message) {
+    errorBox.textContent = message;
+    errorBox.style.display = "block";
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function formatDate(value) {
+    if (!value) return "—";
+
+    try {
+      const date = value.toDate ? value.toDate() : new Date(value);
+
+      return date.toLocaleDateString("en-ZA", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+
+    } catch (error) {
+      return "—";
+    }
+  }
+
+  function getStatusClass(status) {
+    const value = String(status || "").toLowerCase();
+
+    if (value === "active") return "status-active";
+
+    if (
+      value === "awaiting approval" ||
+      value === "awaiting"
+    ) {
+      return "status-awaiting";
+    }
+
+    return "status-inactive";
+  }
+
+  // ==========================================
+  // LOAD ASSIGNMENTS
+  // ==========================================
+
+  async function loadAssignments(teacherId) {
+
+    if (!teacherId) {
+      assignmentsContainer.innerHTML = `
+        <div class="not-assigned">
+          No teacher has been assigned to you yet.
+        </div>
+      `;
+      return;
+    }
+
+    try {
+
+      const assignmentsQuery = query(
+        collection(db, "assignments"),
+        where("TeacherId", "==", teacherId)
+      );
+
+      const snapshot = await getDocs(assignmentsQuery);
+
+      const assignments = [];
+
+      snapshot.forEach(doc => {
+        assignments.push({
+          id: doc.id,
+          ...doc.data()
+        });
+      });
+
+      assignments.sort((a, b) => {
+
+        const dateA = a.DueDate
+          ? new Date(a.DueDate).getTime()
+          : Infinity;
+
+        const dateB = b.DueDate
+          ? new Date(b.DueDate).getTime()
+          : Infinity;
+
+        return dateA - dateB;
+      });
+
+      const recent = assignments.slice(0, 3);
+
+      if (recent.length === 0) {
+
+        assignmentsContainer.innerHTML = `
+          <div class="not-assigned">
+            No assignments yet.
+          </div>
+        `;
+
+        return;
+      }
+
+      assignmentsContainer.innerHTML = "";
+
+      recent.forEach(assignment => {
+
+        const status = String(
+          assignment.Status || "Active"
+        );
+
+        const statusClass =
+          status.toLowerCase() === "active"
+            ? "active"
+            : "closed";
+
+        const item = document.createElement("div");
+
+        item.className = "assignment-item";
+
+        item.innerHTML = `
+          <div class="assignment-title">
+            ${escapeHTML(
+              assignment.Title || "Untitled assignment"
+            )}
+          </div>
+
+          <div class="assignment-description">
+            ${escapeHTML(
+              assignment.Description ||
+              "No instructions provided."
+            )}
+          </div>
+
+          <div class="assignment-meta">
+
+            <span class="badge ${statusClass}">
+              ${escapeHTML(status)}
+            </span>
+
+            <span class="due-date">
+              Due: ${formatDate(assignment.DueDate)}
+            </span>
+
+          </div>
+        `;
+
+        assignmentsContainer.appendChild(item);
+      });
+
+    } catch (error) {
+
+      console.error(
+        "Assignment loading error:",
+        error
+      );
+
+      assignmentsContainer.innerHTML = `
+        <div class="not-assigned">
+          Assignments could not be loaded.
+        </div>
+      `;
+    }
+  }
+
+  // ==========================================
+  // LOAD MEETINGS
+  // ==========================================
+
+  async function loadMeetings() {
+
+    try {
+
+      const meetingsQuery = query(
+        collection(db, "meetings"),
+        where(
+          "StudentId",
+          "==",
+          auth.currentUser.uid
+        )
+      );
+
+      const snapshot = await getDocs(meetingsQuery);
+
+      const meetings = [];
+
+      snapshot.forEach(doc => {
+
+        meetings.push({
+          id: doc.id,
+          ...doc.data()
+        });
+
+      });
+
+      // Sort meetings by date and time.
+      meetings.sort((a, b) => {
+
+        const dateA = new Date(
+          `${a.Date || ""}T${a.Time || "00:00"}`
+        ).getTime();
+
+        const dateB = new Date(
+          `${b.Date || ""}T${b.Time || "00:00"}`
+        ).getTime();
+
+        return dateA - dateB;
+      });
+
+      // Current date and time.
+      const now = new Date();
+
+      // Find only upcoming meetings.
+      const upcomingMeetings = meetings.filter(meeting => {
+
+        if (!meeting.Date) {
+          return false;
+        }
+
+        const meetingTime = new Date(
+          `${meeting.Date}T${meeting.Time || "00:00"}`
+        );
+
+        return (
+          !isNaN(meetingTime.getTime()) &&
+          meetingTime >= now
+        );
+
+      });
+
+      // Show only the next upcoming meeting.
+      if (upcomingMeetings.length > 0) {
+
+        const nextMeeting = upcomingMeetings[0];
+
+        meetingCount.textContent =
+          `${formatDate(nextMeeting.Date)} • ${nextMeeting.Time || ""}`;
+
+      } else {
+
+        meetingCount.textContent = "—";
+
+      }
+
+    } catch (error) {
+
+      console.error(
+        "Meeting loading error:",
+        error
+      );
+
+      meetingCount.textContent = "—";
+    }
+  }
+
+  // ==========================================
+  // AUTHENTICATION GUARD
+  // ==========================================
+
+  onAuthStateChanged(auth, async user => {
+
+    if (!user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    try {
+
+      // ==========================================
+      // LOAD USER
+      // ==========================================
+
+      const userRef = doc(
+        db,
+        "users",
+        user.uid
+      );
+
+      const userSnap = await getDoc(userRef);
+
+      if (!userSnap.exists()) {
+
+        await signOut(auth);
+        window.location.href = "login.html";
+        return;
+      }
+
+      const userData = userSnap.data();
+
+      const role = String(
+        userData.Role || ""
+      ).toLowerCase();
+
+      // ==========================================
+      // ROLE REDIRECTION
+      // ==========================================
+
+      if (role !== "student") {
+
+        if (role === "admin") {
+          window.location.href =
+            "admin-dashboard.html";
+          return;
+        }
+
+        if (role === "teacher") {
+          window.location.href =
+            "teacher-dashboard.html";
+          return;
+        }
+
+        await signOut(auth);
+        window.location.href = "login.html";
+        return;
+      }
+
+      // ==========================================
+      // PASSWORD CHANGE CHECK
+      // ==========================================
+
+      if (userData.MustChangePassword === true) {
+
+        window.location.href =
+          "change-password.html";
+
+        return;
+      }
+
+      // ==========================================
+      // STATUS CHECK
+      // ==========================================
+
+      const status = String(
+        userData.Status || "active"
+      );
+
+      if (
+        status.toLowerCase() !== "active"
+      ) {
+
+        await signOut(auth);
+        window.location.href = "login.html";
+        return;
+      }
+
+      // ==========================================
+      // ACCOUNT INFORMATION
+      // ==========================================
+
+      const name =
+        userData.Name ||
+        user.displayName ||
+        "Student";
+
+      welcomeName.textContent =
+        "Welcome, " + name;
+
+      accountName.textContent = name;
+
+      accountName.classList.remove(
+        "loading-stat"
+      );
+
+      accountEmail.textContent =
+        userData.Email ||
+        user.email ||
+        "—";
+
+      accountEmail.classList.remove(
+        "loading-stat"
+      );
+
+      accountStatus.textContent =
+        status;
+
+      accountStatus.className =
+        "status-value " +
+        getStatusClass(status);
+
+      // ==========================================
+      // LOAD STUDENT PROFILE
+      // ==========================================
+
+      const studentRef = doc(
+        db,
+        "students",
+        user.uid
+      );
+
+      const studentSnap =
+        await getDoc(studentRef);
+
+      let studentData = {};
+
+      if (studentSnap.exists()) {
+        studentData = studentSnap.data();
+      }
+
+      const teacherId =
+        studentData.TeacherId || "";
+
+      const teacherName =
+        studentData.TeacherName || "";
+
+      // ==========================================
+      // TEACHER INFORMATION
+      // ==========================================
+
+      if (teacherName) {
+
+        accountTeacher.textContent =
+          teacherName;
+
+        accountTeacher.classList.remove(
+          "loading-stat"
+        );
+
+        const initials =
+          teacherName
+            .split(" ")
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(word =>
+              word.charAt(0).toUpperCase()
+            )
+            .join("");
+
+        teacherContainer.innerHTML = `
+          <div class="teacher-card">
+
+            <div class="teacher-avatar">
+              ${escapeHTML(initials || "T")}
+            </div>
+
+            <div class="teacher-info">
+
+              <strong>
+                ${escapeHTML(teacherName)}
+              </strong>
+
+              <span>
+                Your assigned teacher
+              </span>
+
+            </div>
+
+          </div>
+        `;
+
+      } else {
+
+        accountTeacher.textContent =
+          "Not assigned";
+
+        accountTeacher.classList.remove(
+          "loading-stat"
+        );
+
+        teacherContainer.innerHTML = `
+          <div class="not-assigned">
+            No teacher has been assigned to you yet.
+          </div>
+        `;
+      }
+
+      // ==========================================
+      // LOAD DASHBOARD DATA
+      // ==========================================
+
+      await loadAssignments(teacherId);
+
+      await loadMeetings();
+
+    } catch (error) {
+
+      console.error(
+        "Dashboard error:",
+        error
+      );
+
+      showError(
+        "We couldn't load your dashboard. Please try again."
+      );
+    }
+
+  });
+
+</script>
+
+</body>
+</html>

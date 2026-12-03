@@ -1,0 +1,121 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userData() {
+      return get(
+        /databases/$(database)/documents/users/$(request.auth.uid)
+      ).data;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && userData().Role == "admin"
+        && userData().Status == "active";
+    }
+
+    function isTeacher() {
+      return signedIn()
+        && userData().Role == "teacher"
+        && userData().Status == "active";
+    }
+
+    function isStudent() {
+      return signedIn()
+        && userData().Role == "student"
+        && userData().Status == "active";
+    }
+
+    match /users/{userId} {
+
+      // Users can read their own profile
+      allow read: if signedIn()
+                  && request.auth.uid == userId;
+
+      // Users can ONLY change their own
+      // MustChangePassword field to false.
+      allow update: if signedIn()
+                    && request.auth.uid == userId
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                       .hasOnly(["MustChangePassword"])
+                    && request.resource.data.MustChangePassword == false;
+
+      // Admins have full control over user profiles
+      allow read, write: if isAdmin();
+    }
+
+    match /students/{studentId} {
+
+      // Admins have full control over students
+      allow read, write: if isAdmin();
+
+      // Teachers can ONLY view students assigned to them
+      allow read: if isTeacher()
+                  && resource.data.teacherId == request.auth.uid;
+
+      // Students can view their own record
+      allow read: if isStudent()
+                  && request.auth.uid == studentId;
+    }
+
+    match /teachers/{teacherId} {
+
+      // Admins have full control over teacher profiles
+      allow read, write: if isAdmin();
+
+      // Teachers can view their own teacher profile
+      allow read: if isTeacher()
+                  && request.auth.uid == teacherId;
+    }
+
+    match /applications/{applicationId} {
+
+      // Only admins can manage applications
+      allow read, write: if isAdmin();
+    }
+
+    match /artwork/{artworkId} {
+
+      // Admins have full control over artwork
+      allow read, write: if isAdmin();
+
+      // Students can upload artwork
+      allow create: if isStudent();
+
+      // Students can view their own artwork
+      allow read: if isStudent()
+                  && resource.data.studentId == request.auth.uid;
+
+      // Students can update their own artwork
+      allow update: if isStudent()
+                    && resource.data.studentId == request.auth.uid;
+
+      // Artwork cannot be deleted
+      allow delete: if false;
+    }
+
+    match /meetings/{meetingId} {
+
+      // Admins have full control over meetings
+      allow read, write: if isAdmin();
+
+      // Teachers and students can view meetings
+      allow read: if isTeacher() || isStudent();
+    }
+
+    match /messages/{messageId} {
+
+      // Admins have full control over messages
+      allow read, write: if isAdmin();
+
+      // Teachers and students can read and create messages
+      allow read, create: if isTeacher() || isStudent();
+    }
+
+  }
+}

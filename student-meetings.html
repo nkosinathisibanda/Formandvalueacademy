@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meetings | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --green: #24965f;
+      --red: #c94b4b;
+      --muted: #777777;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+
+      --sidebar-bg: #111111;
+      --sidebar-text: #bdbdbd;
+      --sidebar-hover: #202020;
+      --sidebar-active-bg: #f2c94c;
+      --sidebar-accent: #f2c94c;
+
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    input, select {
+      font-family: inherit;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--black);
+      color: white;
+      padding: 28px 18px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 0 14px 30px;
+      border-bottom: 1px solid #2d2d2d;
+      margin-bottom: 22px;
+    }
+
+    .brand h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--yellow);
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav a {
+      color: #bdbdbd;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      color: white;
+      background: #202020;
+    }
+
+    .nav a.active {
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 700;
+    }
+
+    .nav a.logout-link {
+      color: #ff6b6b;
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .nav a.logout-link:hover {
+      background: #2a1a1a;
+      color: #ff8888;
+    }
+
+    /* HEADER AND MAIN LAYOUT */
+
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--topbar-height);
+      min-height: var(--topbar-height);
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 38px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left-group,
+    .topbar-right-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .menu-button {
+      display: none;
+      font-size: 24px;
+      color: var(--black);
+      padding: 5px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 900;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    .content {
+      padding: 42px 38px 60px;
+      max-width: 1250px;
+      width: 100%;
+    }
+
+    /* PAGE HEADING */
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: #8b7200;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(30px, 4vw, 43px);
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+
+    .page-header p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* STATISTICS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 25px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    /* MEETING CARD */
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card-header h2 {
+      font-size: 18px;
+    }
+
+    .card-header p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .meeting-list {
+      padding: 0;
+    }
+
+    .meeting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meeting:last-child {
+      border-bottom: none;
+    }
+
+    .meeting-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meeting-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .meeting-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .meeting-meta span {
+      background: #f7f7f7;
+      padding: 6px 9px;
+      border-radius: 7px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2a2a2a;
+    }
+
+    .empty {
+      padding: 55px 20px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--black);
+      margin-bottom: 7px;
+    }
+
+    .status-message {
+      padding: 15px 20px;
+      color: var(--red);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .main-wrapper {
+        margin-left: 0;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .topbar {
+        padding: 0 18px;
+      }
+
+      .content {
+        padding: 32px 20px 50px;
+      }
+
+      .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .meeting {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page-header h1 {
+        font-size: 32px;
+      }
+
+      .card-header {
+        padding: 20px;
+      }
+
+      .meeting {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>FORM &amp; VALUE</h2>
+      <span>Academy Portal</span>
+    </div>
+
+    <nav class="nav">
+      <a href="student-dashboard.html">Dashboard</a>
+      <a href="student-assignments.html">Assignments</a>
+      <a href="student-meetings.html" class="active">Meetings</a>
+      <a href="student-messages.html">Messages</a>
+      <a href="student-settings.html">Settings</a>
+      <a href="#" class="logout-link" id="logoutBtn">Log out</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper" id="mainWrapper">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left-group">
+        <img
+          src="logo1.PNG"
+          alt="Academy Logo"
+          class="header-logo-img"
+        >
+      </div>
+
+      <div class="topbar-right-group">
+        <button
+          class="menu-button"
+          id="mobileMenu"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >☰</button>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="content">
+
+      <!-- PAGE HEADING -->
+      <div class="page-header">
+        <div>
+          <div class="eyebrow">Student Portal</div>
+          <h1>Meetings</h1>
+          <p>View your scheduled online sessions with your teacher.</p>
+        </div>
+      </div>
+
+      <!-- MEETINGS LIST -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Your Schedule</h2>
+            <p>All meetings assigned to you by your teacher.</p>
+          </div>
+        </div>
+
+        <div class="meeting-list" id="meetingList" aria-live="polite">
+          <div class="empty">
+            <strong>Loading meetings...</strong>
+            Please wait.
+          </div>
+        </div>
+      </section>
+
+      <!-- SPACING -->
+      <div style="height: 25px;"></div>
+
+      <!-- STATS -->
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Meetings</div>
+          <div class="stat-value" id="totalMeetings">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Upcoming</div>
+          <div class="stat-value" id="upcomingMeetings">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Past</div>
+          <div class="stat-value" id="pastMeetings">0</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script type="module">
+    import { auth, db } from "./firebase.js";
+
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      collection,
+      getDocs,
+      query,
+      where,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    /* ELEMENTS */
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    const meetingList = document.getElementById("meetingList");
+    const totalMeetingsEl = document.getElementById("totalMeetings");
+    const upcomingMeetingsEl = document.getElementById("upcomingMeetings");
+    const pastMeetingsEl = document.getElementById("pastMeetings");
+
+    /* STATE */
+    let currentStudentUID = null;
+    let authCheckComplete = false;
+    let handlingAuth = false;
+
+    /* MOBILE MENU */
+    function closeSidebar() {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+      mobileMenu.textContent = "☰";
+      mobileMenu.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+
+    function toggleSidebar() {
+      const isOpen = sidebar.classList.contains("open");
+
+      if (isOpen) {
+        closeSidebar();
+      } else {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+        mobileMenu.textContent = "×";
+        mobileMenu.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    mobileMenu.addEventListener("click", toggleSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 850) {
+        closeSidebar();
+      }
+    });
+
+    document.querySelectorAll(".nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 850) {
+          closeSidebar();
+        }
+      });
+    });
+
+    /* LOGOUT */
+    logoutBtn.addEventListener("click", async event => {
+      event.preventDefault();
+
+      logoutBtn.style.pointerEvents = "none";
+      logoutBtn.textContent = "Logging out...";
+
+      try {
+        await signOut(auth);
+        window.location.replace("login.html");
+      } catch (error) {
+        console.error("Logout failed:", error);
+        logoutBtn.textContent = "Log out";
+        logoutBtn.style.pointerEvents = "";
+        showMessage("Unable to log out right now. Please try again.");
+      }
+    });
+
+    /* HELPERS */
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return "—";
+
+      const date = new Date(`${dateString}T00:00:00`);
+
+      if (Number.isNaN(date.getTime())) {
+        return String(dateString);
+      }
+
+      return date.toLocaleDateString("en-ZA", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function getMeetingDateTime(meeting) {
+      if (!meeting.Date) return null;
+
+      const time = meeting.Time || "00:00";
+      const date = new Date(`${meeting.Date}T${time}`);
+
+      return Number.isNaN(date.getTime()) ? null : date;
+    }
+
+    function getSafeMeetingURL(rawURL) {
+      if (typeof rawURL !== "string" || !rawURL.trim()) {
+        return null;
+      }
+
+      try {
+        const url = new URL(rawURL.trim());
+
+        if (url.protocol !== "https:" && url.protocol !== "http:") {
+          return null;
+        }
+
+        if (!url.hostname || url.username || url.password) {
+          return null;
+        }
+
+        return url.href;
+      } catch {
+        return null;
+      }
+    }
+
+    function showMessage(message) {
+      meetingList.innerHTML = "";
+
+      const box = document.createElement("div");
+      box.className = "status-message";
+      box.textContent = message;
+
+      meetingList.appendChild(box);
+    }
+
+    function showLoading(message = "Loading meetings...") {
+      meetingList.innerHTML = "";
+
+      const box = document.createElement("div");
+      box.className = "empty";
+
+      const title = document.createElement("strong");
+      title.textContent = message;
+
+      box.appendChild(title);
+      meetingList.appendChild(box);
+    }
+
+    /* AUTHENTICATION AND STUDENT ACCESS */
+    onAuthStateChanged(auth, async user => {
+      if (handlingAuth) return;
+      handlingAuth = true;
+
+      try {
+        if (!user) {
+          currentStudentUID = null;
+          window.location.replace("login.html");
+          return;
+        }
+
+        currentStudentUID = user.uid;
+        showLoading("Verifying your account...");
+
+        let userSnap;
+
+        try {
+          userSnap = await getDoc(doc(db, "users", user.uid));
+        } catch (error) {
+          console.error("Could not verify student profile:", error);
+
+          showMessage(
+            "We couldn't verify your account because of a connection " +
+            "or server issue. Please check your internet connection and retry. " +
+            "You have not been signed out."
+          );
+          return;
+        }
+
+        if (!userSnap.exists()) {
+          showMessage(
+            "Your student profile could not be found. Please contact " +
+            "Form & Value Academy support."
+          );
+          return;
+        }
+
+        const userData = userSnap.data();
+
+        const role = String(
+          userData.Role ?? userData.role ?? ""
+        ).trim().toLowerCase();
+
+        const status = String(
+          userData.Status ?? userData.status ?? ""
+        ).trim().toLowerCase();
+
+        if (role !== "student" || status !== "active") {
+          showMessage(
+            "This page is available to active student accounts only. " +
+            "If you believe this is a mistake, please contact the academy."
+          );
+          return;
+        }
+
+        authCheckComplete = true;
+        await loadMyMeetings();
+
+      } catch (error) {
+        console.error("Student authentication error:", error);
+
+        showMessage(
+          "We couldn't finish checking your account. Please refresh the page. " +
+          "You have not been automatically signed out."
+        );
+      } finally {
+        handlingAuth = false;
+      }
+    });
+
+    /* LOAD STUDENT MEETINGS */
+    async function loadMyMeetings() {
+      if (!authCheckComplete || !currentStudentUID || !auth.currentUser) {
+        showMessage("Your account has not been verified yet. Please wait.");
+        return;
+      }
+
+      showLoading();
+
+      try {
+        const meetingsQuery = query(
+          collection(db, "meetings"),
+          where("StudentId", "==", currentStudentUID)
+        );
+
+        const snapshot = await getDocs(meetingsQuery);
+
+        // Do not render results if the signed-in account changed during loading.
+        if (!auth.currentUser || auth.currentUser.uid !== currentStudentUID) {
+          return;
+        }
+
+        const meetings = snapshot.docs.map(meetingDoc => ({
+          id: meetingDoc.id,
+          ...meetingDoc.data()
+        }));
+
+        // Sort in JavaScript to avoid requiring a composite Firestore index.
+        meetings.sort((a, b) => {
+          const dateA = getMeetingDateTime(a);
+          const dateB = getMeetingDateTime(b);
+
+          if (!dateA && !dateB) return 0;
+          if (!dateA) return 1;
+          if (!dateB) return -1;
+
+          return dateA.getTime() - dateB.getTime();
+        });
+
+        const now = new Date();
+
+        const upcomingCount = meetings.filter(meeting => {
+          const date = getMeetingDateTime(meeting);
+          return date && date >= now;
+        }).length;
+
+        const pastCount = meetings.filter(meeting => {
+          const date = getMeetingDateTime(meeting);
+          return date && date < now;
+        }).length;
+
+        totalMeetingsEl.textContent = meetings.length;
+        upcomingMeetingsEl.textContent = upcomingCount;
+        pastMeetingsEl.textContent = pastCount;
+
+        if (meetings.length === 0) {
+          meetingList.innerHTML = `
+            <div class="empty">
+              <strong>No meetings scheduled.</strong>
+              Your teacher has not assigned any meetings to you yet.
+            </div>
+          `;
+          return;
+        }
+
+        meetingList.innerHTML = "";
+
+        meetings.forEach(meeting => {
+          const item = document.createElement("div");
+          item.className = "meeting";
+
+          const info = document.createElement("div");
+          info.className = "meeting-info";
+
+          const title = document.createElement("div");
+          title.className = "meeting-title";
+          title.textContent = meeting.Title || "Drawing Session";
+
+          const meta = document.createElement("div");
+          meta.className = "meeting-meta";
+
+          const dateSpan = document.createElement("span");
+          dateSpan.textContent = `Date: ${formatDate(meeting.Date)}`;
+
+          const timeSpan = document.createElement("span");
+          timeSpan.textContent = `Time: ${meeting.Time || "—"}`;
+
+          meta.append(dateSpan, timeSpan);
+          info.append(title, meta);
+
+          const actions = document.createElement("div");
+
+          const safeURL = getSafeMeetingURL(meeting.TeamsLink);
+
+          if (safeURL) {
+            const joinBtn = document.createElement("a");
+            joinBtn.className = "btn btn-primary";
+            joinBtn.textContent = "Join Meeting";
+            joinBtn.href = safeURL;
+            joinBtn.target = "_blank";
+            joinBtn.rel = "noopener noreferrer";
+            joinBtn.setAttribute(
+              "aria-label",
+              `Join ${meeting.Title || "drawing session"}`
+            );
+
+            actions.appendChild(joinBtn);
+          } else {
+            const waitBadge = document.createElement("span");
+            waitBadge.style.fontSize = "11px";
+            waitBadge.style.color = "#999";
+            waitBadge.textContent = meeting.TeamsLink
+              ? "Invalid meeting link"
+              : "Link pending";
+
+            actions.appendChild(waitBadge);
+          }
+
+          item.append(info, actions);
+          meetingList.appendChild(item);
+        });
+
+      } catch (error) {
+        console.error("Error loading student meetings:", error);
+
+        showMessage(
+          "Unable to load your meetings right now. Check your internet " +
+          "connection and refresh the page. You have not been signed out."
+        );
+      }
+    }
+  </script>
+
+</body>
+</html>

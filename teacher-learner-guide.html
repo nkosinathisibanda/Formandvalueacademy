@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Learner Guide | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --muted: #777777;
+      --green: #24965f;
+      --red: #c94b4b;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .topbar {
+      height: 78px;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 38px;
+    }
+
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .back-link:hover {
+      background: var(--yellow-light);
+      border-color: var(--yellow);
+    }
+
+    .content {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 38px 24px 60px;
+    }
+
+    .page-heading {
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      color: #8b7200;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 30px;
+      letter-spacing: -0.8px;
+      margin-bottom: 10px;
+    }
+
+    .page-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .panel-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-header h2 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .panel-header p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .panel-body {
+      padding: 24px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    input {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      background: white;
+      color: var(--black);
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #b99a16;
+      box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.18);
+    }
+
+    .help-text {
+      display: block;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .btn-primary:hover {
+      background: #e8bd35;
+    }
+
+    .btn-secondary {
+      background: white;
+      border-color: var(--line);
+      color: var(--black);
+    }
+
+    .btn-secondary:hover {
+      background: var(--yellow-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .status-message {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 18px;
+      overflow-wrap: anywhere;
+    }
+
+    .status-message.show {
+      display: block;
+    }
+
+    .status-message.success {
+      background: #eaf7ef;
+      color: #17663d;
+      border: 1px solid #bce5cc;
+    }
+
+    .status-message.error {
+      background: #fff0f0;
+      color: #9b2929;
+      border: 1px solid #f1c5c5;
+    }
+
+    .status-message.info {
+      background: var(--yellow-light);
+      color: #665300;
+      border: 1px solid #f1df94;
+    }
+
+    .guide-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .guide-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .guide-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .guide-status {
+      background: var(--yellow-light);
+      border: 1px solid #f1df94;
+      color: #665300;
+      border-radius: 20px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pdf-frame {
+      display: block;
+      width: 100%;
+      height: 650px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f3f3f3;
+      margin-top: 20px;
+    }
+
+    .empty-preview {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #fafafa;
+      border: 1px dashed #d5d5d5;
+      border-radius: 10px;
+      padding: 28px;
+      margin-top: 20px;
+    }
+
+    .empty-icon {
+      font-size: 36px;
+      margin-bottom: 14px;
+    }
+
+    .empty-preview h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .empty-preview p {
+      max-width: 390px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .loading {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        height: 68px;
+        padding: 0 16px;
+      }
+
+      .header-logo-img {
+        height: 34px;
+        max-width: 135px;
+      }
+
+      .back-link {
+        padding: 10px 11px;
+        font-size: 11px;
+      }
+
+      .content {
+        padding: 28px 15px 40px;
+      }
+
+      h1 {
+        font-size: 25px;
+      }
+
+      .panel-header,
+      .panel-body {
+        padding: 18px;
+      }
+
+      .guide-heading {
+        flex-direction: column;
+      }
+
+      .pdf-frame {
+        height: 500px;
+      }
+
+      .button-row .btn {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="teacher-dashboard.html" aria-label="Return to dashboard">
+      <img
+        src="logo1.PNG"
+        alt="Form & Value Academy"
+        class="header-logo-img"
+      >
+    </a>
+
+    <a href="teacher-dashboard.html" class="back-link">
+      ← Dashboard
+    </a>
+  </header>
+
+  <main class="content">
+
+    <section class="page-heading">
+      <div class="eyebrow">Teacher Portal</div>
+      <h1>Learner Guide</h1>
+      <p>
+        Manage the learning guide for your students. Save a PDF link,
+        preview the document and update it whenever a new version is available.
+      </p>
+    </section>
+
+    <!-- GUIDE MANAGEMENT -->
+    <section class="panel">
+
+      <div class="panel-header">
+        <h2>Manage Learner Guide</h2>
+        <p>
+          Enter the title and the externally hosted PDF link.
+          Students will access the saved guide through their portal.
+        </p>
+      </div>
+
+      <div class="panel-body">
+
+        <form id="guideForm">
+
+          <div class="field">
+            <label for="guideTitle">Guide title</label>
+            <input
+              type="text"
+              id="guideTitle"
+              placeholder="e.g. Drawing Fundamentals - Learner Guide"
+              maxlength="150"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="pdfUrl">PDF link</label>
+            <input
+              type="url"
+              id="pdfUrl"
+              placeholder="https://example.com/learner-guide.pdf"
+              required
+            >
+
+            <span class="help-text">
+              Paste a direct HTTPS link to your hosted PDF. The hosting
+              service must permit PDF viewing. A normal webpage link may
+              not display inside the preview.
+            </span>
+          </div>
+
+          <div class="button-row">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="previewBtn"
+            >
+              Preview PDF
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="saveBtn"
+            >
+              Save Learner Guide
+            </button>
+          </div>
+
+        </form>
+
+        <div
+          id="statusMessage"
+          class="status-message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+      </div>
+    </section>
+
+    <!-- CURRENT GUIDE PREVIEW -->
+    <section class="panel">
+
+      <div class="panel-header">
+        <div class="guide-heading">
+          <div>
+            <h2>Guide Preview</h2>
+            <p>Check the document before sharing it with students.</p>
+          </div>
+
+          <span class="guide-status" id="guideStatus">
+            Checking guide...
+          </span>
+        </div>
+      </div>
+
+      <div class="panel-body">
+
+        <div id="guideDetails" class="hidden">
+          <div class="guide-title" id="displayTitle"></div>
+
+          <div class="guide-meta" id="guideMeta">
+            Loading guide details...
+          </div>
+
+          <div class="button-row">
+            <a
+              href="#"
+              class="btn btn-primary"
+              id="openPdfBtn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open PDF
+            </a>
+
+            <a
+              href="#"
+              class="btn btn-secondary"
+              id="downloadPdfBtn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download PDF
+            </a>
+          </div>
+
+          <iframe
+            id="pdfFrame"
+            class="pdf-frame"
+            title="Learner Guide PDF Preview"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div id="emptyPreview" class="empty-preview">
+          <div class="empty-icon">📖</div>
+          <h3>No guide loaded</h3>
+          <p>
+            Enter a PDF link above to preview the document.
+            Save it when you're ready to make it available in the student portal.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module">
+
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    import {
+      auth,
+      db
+    } from "./firebase.js";
+
+    // One shared guide for the academy.
+    // The student page must read this exact document.
+    const guideRef = doc(db, "learnerGuides", "current");
+
+    const guideForm = document.getElementById("guideForm");
+    const guideTitleInput = document.getElementById("guideTitle");
+    const pdfUrlInput = document.getElementById("pdfUrl");
+    const previewBtn = document.getElementById("previewBtn");
+    const saveBtn = document.getElementById("saveBtn");
+
+    const statusMessage = document.getElementById("statusMessage");
+    const guideStatus = document.getElementById("guideStatus");
+    const guideDetails = document.getElementById("guideDetails");
+    const emptyPreview = document.getElementById("emptyPreview");
+    const displayTitle = document.getElementById("displayTitle");
+    const guideMeta = document.getElementById("guideMeta");
+    const pdfFrame = document.getElementById("pdfFrame");
+    const openPdfBtn = document.getElementById("openPdfBtn");
+    const downloadPdfBtn = document.getElementById("downloadPdfBtn");
+
+    let currentUser = null;
+    let currentUserData = null;
+    let authReady = false;
+    let savedGuide = null;
+    let busy = false;
+
+    function showMessage(message, type = "info") {
+      statusMessage.textContent = message;
+      statusMessage.className = `status-message show ${type}`;
+    }
+
+    function clearMessage() {
+      statusMessage.textContent = "";
+      statusMessage.className = "status-message";
+    }
+
+    function validatePdfUrl(value) {
+      try {
+        const url = new URL(value.trim());
+
+        if (url.protocol !== "https:") {
+          return null;
+        }
+
+        return url.href;
+      } catch {
+        return null;
+      }
+    }
+
+    function showPreview(title, url, meta = "Previewing the supplied PDF link.") {
+      displayTitle.textContent = title || "Learner Guide";
+      guideMeta.textContent = meta;
+
+      // Assign the external URL directly; do not build an HTML document from it.
+      pdfFrame.src = url;
+      openPdfBtn.href = url;
+      downloadPdfBtn.href = url;
+
+      guideDetails.classList.remove("hidden");
+      emptyPreview.classList.add("hidden");
+    }
+
+    function showEmpty(message = "Enter a PDF link above to preview the document.") {
+      pdfFrame.removeAttribute("src");
+      guideDetails.classList.add("hidden");
+      emptyPreview.classList.remove("hidden");
+
+      emptyPreview.querySelector("p").textContent = message;
+    }
+
+    function updateFormFromGuide(guide) {
+      if (!guide) {
+        guideTitleInput.value = "";
+        pdfUrlInput.value = "";
+        return;
+      }
+
+      guideTitleInput.value = guide.Title || "";
+      pdfUrlInput.value = guide.PdfUrl || "";
+    }
+
+    async function loadSavedGuide() {
+      guideStatus.textContent = "Loading...";
+
+      try {
+        const snapshot = await getDoc(guideRef);
+
+        if (!snapshot.exists()) {
+          savedGuide = null;
+          guideStatus.textContent = "Not published";
+          showEmpty("No learner guide has been saved yet.");
+          return;
+        }
+
+        savedGuide = snapshot.data();
+
+        updateFormFromGuide(savedGuide);
+
+        if (savedGuide.PdfUrl) {
+          const safeUrl = validatePdfUrl(savedGuide.PdfUrl);
+
+          if (safeUrl) {
+            showPreview(
+              savedGuide.Title || "Learner Guide",
+              safeUrl,
+              "This is the currently saved guide."
+            );
+
+            guideStatus.textContent = "Saved guide";
+          } else {
+            guideStatus.textContent = "Invalid link";
+            showEmpty("The saved PDF link is invalid. Please update it.");
+          }
+        } else {
+          guideStatus.textContent = "Not published";
+          showEmpty("No PDF link has been saved.");
+        }
+
+      } catch (error) {
+        console.error("Unable to load learner guide:", error);
+
+        guideStatus.textContent = "Unavailable";
+
+        showMessage(
+          "We could not load the saved guide. Check your internet connection and Firestore permissions.",
+          "error"
+        );
+      }
+    }
+
+    previewBtn.addEventListener("click", () => {
+      clearMessage();
+
+      const title = guideTitleInput.value.trim();
+      const url = validatePdfUrl(pdfUrlInput.value);
+
+      if (!pdfUrlInput.value.trim()) {
+        showMessage("Please enter the PDF link first.", "error");
+        return;
+      }
+
+      if (!url) {
+        showMessage(
+          "Please enter a valid HTTPS link to the hosted PDF.",
+          "error"
+        );
+        return;
+      }
+
+      showPreview(
+        title || "Learner Guide",
+        url,
+        "Previewing the link entered above. Save the guide to publish it."
+      );
+    });
+
+    guideForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearMessage();
+
+      if (!authReady || !currentUser || !currentUserData) {
+        showMessage("Please wait while your teacher account is verified.", "error");
+        return;
+      }
+
+      if (busy) return;
+
+      const title = guideTitleInput.value.trim();
+      const url = validatePdfUrl(pdfUrlInput.value);
+
+      if (!title) {
+        showMessage("Please enter a guide title.", "error");
+        return;
+      }
+
+      if (!url) {
+        showMessage(
+          "Please enter a valid HTTPS link to the hosted PDF.",
+          "error"
+        );
+        return;
+      }
+
+      busy = true;
+      saveBtn.disabled = true;
+      saveBtn.textContent = "Saving...";
+
+      try {
+        await setDoc(guideRef, {
+          Title: title,
+          PdfUrl: url,
+          UpdatedBy: currentUser.uid,
+          UpdatedByName: currentUserData.Name || currentUser.email || "Teacher",
+          UpdatedAt: serverTimestamp()
+        });
+
+        savedGuide = {
+          Title: title,
+          PdfUrl: url,
+          UpdatedBy: currentUser.uid,
+          UpdatedByName: currentUserData.Name || currentUser.email || "Teacher"
+        };
+
+        showPreview(
+          title,
+          url,
+          "The guide details have been saved to the academy portal."
+        );
+
+        guideStatus.textContent = "Saved guide";
+
+        showMessage(
+          "Learner guide saved successfully. The student page can now read this guide, provided its Firestore rules allow student access.",
+          "success"
+        );
+
+      } catch (error) {
+        console.error("Unable to save learner guide:", error);
+
+        showMessage(
+          "The guide could not be saved. Check your Firestore rules and internet connection. No changes were confirmed.",
+          "error"
+        );
+      } finally {
+        busy = false;
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Save Learner Guide";
+      }
+    });
+
+    // Verify authentication and the active teacher role.
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      try {
+        const userSnapshot = await getDoc(doc(db, "users", user.uid));
+
+        if (!userSnapshot.exists()) {
+          await signOut(auth);
+          window.location.href = "login.html";
+          return;
+        }
+
+        const userData = userSnapshot.data();
+
+        if (userData.MustChangePassword === true) {
+          window.location.href = "change-password.html";
+          return;
+        }
+
+        if (
+          String(userData.Role || "").toLowerCase() !== "teacher" ||
+          String(userData.Status || "").toLowerCase() !== "active"
+        ) {
+          await signOut(auth);
+          window.location.href = "login.html";
+          return;
+        }
+
+        currentUser = user;
+        currentUserData = userData;
+        authReady = true;
+
+        await loadSavedGuide();
+
+      } catch (error) {
+        console.error("Learner guide authentication error:", error);
+
+        showMessage(
+          "Your teacher account could not be verified. Please refresh and try again.",
+          "error"
+        );
+      }
+    });
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add User | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --line: #e8e8e8;
+      --green: #24965f;
+      --red: #c94b4b;
+      --text: #222;
+      --muted: #777;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center; 
+      align-items: flex-start; 
+      padding: 40px 20px;
+    }
+
+    /* Main Container */
+    .main-container {
+      width: 100%;
+      max-width: 720px; 
+    }
+
+    .topbar {
+      margin-bottom: 32px;
+      text-align: center; 
+    }
+
+    .topbar h1 {
+      font-size: 29px;
+      color: var(--black);
+    }
+
+    .topbar p {
+      color: var(--muted);
+      margin-top: 7px;
+      font-size: 14px;
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-title {
+      margin-bottom: 25px;
+    }
+
+    .section-title h2 {
+      font-size: 20px;
+      color: var(--black);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    /* ROLE SELECTOR - Now 3 Columns on Desktop, stacks on Mobile */
+    .role-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* Changed from 2 to 3 */
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .role-option {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 12px;
+      padding: 17px;
+      cursor: pointer;
+      transition: .2s;
+      text-align: left;
+      position: relative;
+    }
+
+    .role-option:hover {
+      border-color: #bbb;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .role-option.selected {
+      border-color: var(--yellow);
+      background: var(--yellow-light);
+    }
+
+    /* Specific Style for Admin Selection */
+    .role-option[data-role="admin"].selected {
+      border-color: var(--red);
+      background: #fff0f0;
+    }
+
+    .role-option strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 15px;
+      color: var(--black);
+    }
+
+    .role-option span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--black);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      outline: none;
+      font-size: 14px;
+      background: white;
+      transition: 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.15);
+    }
+
+    .info-box {
+      background: var(--yellow-light);
+      border-radius: 10px;
+      padding: 14px 15px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      color: #705b00;
+      line-height: 1.5;
+      border: 1px solid #f1df94;
+    }
+
+    /* Dynamic Warning Box for Admin */
+    .warning-box {
+      display: none; /* Hidden by default */
+      background: #fff0f0;
+      border: 1px solid #ffcccc;
+      border-radius: 10px;
+      padding: 14px 15px;
+      font-size: 13px;
+      margin-bottom: 20px;
+      color: #a02020;
+      line-height: 1.5;
+    }
+    
+    .warning-box.show {
+      display: block;
+    }
+
+    .submit-btn {
+      width: 100%;
+      border: none;
+      background: var(--black);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #252525;
+    }
+
+    .submit-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .result.success {
+      display: block;
+      background: #e9f7ef;
+      color: #17633d;
+      border: 1px solid #b9dfc9;
+    }
+
+    .result.error {
+      display: block;
+      background: #fdeaea;
+      color: #8f2f2f;
+      border: 1px solid #e8bcbc;
+    }
+
+    .temporary-password {
+      margin-top: 12px;
+      padding: 13px;
+      background: white;
+      border: 1px solid #d9eadf;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      word-break: break-all;
+      color: var(--black);
+    }
+
+    .uid-box {
+      margin-top: 8px;
+      padding: 9px;
+      background: rgba(255,255,255,.7);
+      border-radius: 7px;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .role-selector {
+        grid-template-columns: 1fr; /* Stack vertically on mobile */
+      }
+      
+      .form-card {
+        padding: 20px;
+      }
+      
+      .topbar h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="main-container">
+
+    <div class="topbar">
+      <h1>Add User</h1>
+      <p>Create a teacher, student, or administrator account.</p>
+    </div>
+
+    <section class="form-card">
+
+      <div class="section-title">
+        <h2>Create Academy Account</h2>
+        <p>A temporary password will be generated automatically.</p>
+      </div>
+
+      <div class="role-selector">
+        <!-- Teacher -->
+        <div class="role-option selected" id="teacherOption" data-role="teacher">
+          <strong>Teacher</strong>
+          <span>Create a teacher account.</span>
+        </div>
+
+        <!-- Student -->
+        <div class="role-option" id="studentOption" data-role="student">
+          <strong>Student</strong>
+          <span>Create a student account.</span>
+        </div>
+
+        <!-- Administrator -->
+        <div class="role-option" id="adminOption" data-role="admin">
+          <strong style="color: var(--red)">Administrator</strong>
+          <span>Full system access.</span>
+        </div>
+      </div>
+
+      <form id="userForm">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter full name" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="example@email.com" autocomplete="email" required>
+        </div>
+
+        <!-- Standard Info Box -->
+        <div class="info-box" id="standardInfo">
+          A secure temporary password will be generated automatically.<br><br>
+          Give the temporary password to the new user.<br><br>
+          <strong>They will be required to create their own password after their first login.</strong>
+        </div>
+
+        <!-- Admin Warning Box (Hidden by default) -->
+        <div class="warning-box" id="adminWarning">
+          <strong>⚠️ High Privilege Alert:</strong><br>
+          Administrators have unrestricted access to all student data, financial records, and system settings.<br><br>
+          Ensure you trust this individual completely before proceeding. This action cannot be easily reversed without manual database intervention.
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Create Account</button>
+
+        <div class="result" id="result"></div>
+      </form>
+
+    </section>
+
+  </div>
+
+  <script type="module">
+
+    import {
+      auth,
+      db
+    } from "./firebase.js";
+
+    import {
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    /* ==================================================
+       CONFIG
+    ================================================== */
+
+    const BACKEND_URL =
+      "https://script.google.com/macros/s/AKfycbxOzKzFe3dwVf8U39YS5Nyda0hZX0yn7j02ewbzDSSs3dunMguxEnkBF29pHzUvUqogTQ/exec";
+
+    /* ==================================================
+       ELEMENTS
+    ================================================== */
+
+    const teacherOption = document.getElementById("teacherOption");
+    const studentOption = document.getElementById("studentOption");
+    const adminOption = document.getElementById("adminOption"); // NEW
+    
+    const standardInfo = document.getElementById("standardInfo"); // NEW
+    const adminWarning = document.getElementById("adminWarning"); // NEW
+
+    const userForm = document.getElementById("userForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const submitBtn = document.getElementById("submitBtn");
+    const result = document.getElementById("result");
+
+    let selectedRole = "teacher";
+    let currentAdmin = null;
+
+    /* ==================================================
+       ROLE SELECTOR LOGIC
+    ================================================== */
+
+    function selectRole(roleElement, roleValue) {
+      // Remove selected class from all
+      [teacherOption, studentOption, adminOption].forEach(el => el.classList.remove("selected"));
+      
+      // Add selected class to clicked
+      roleElement.classList.add("selected");
+      selectedRole = roleValue;
+
+      // Toggle Warning Boxes
+      if (roleValue === "admin") {
+        standardInfo.style.display = "none";
+        adminWarning.classList.add("show");
+      } else {
+        standardInfo.style.display = "block";
+        adminWarning.classList.remove("show");
+      }
+    }
+
+    teacherOption.addEventListener("click", () => selectRole(teacherOption, "teacher"));
+    studentOption.addEventListener("click", () => selectRole(studentOption, "student"));
+    adminOption.addEventListener("click", () => selectRole(adminOption, "admin")); // NEW
+
+/* ==================================================
+   ADMIN AUTH CHECK
+================================================== */
+
+let authCheckComplete = false;
+
+onAuthStateChanged(auth, async (user) => {
+  currentAdmin = null;
+
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  try {
+    const adminSnap = await getDoc(doc(db, "users", user.uid));
+
+    if (!adminSnap.exists()) {
+      console.error("Admin profile does not exist.");
+
+      await auth.signOut();
+      window.location.href = "login.html";
+      return;
+    }
+
+    const adminData = adminSnap.data();
+
+    if (
+      String(adminData.Role || "").toLowerCase() !== "admin" ||
+      String(adminData.Status || "").toLowerCase() !== "active"
+    ) {
+      console.error("Account is not an active administrator.");
+
+      await auth.signOut();
+      window.location.href = "login.html";
+      return;
+    }
+
+    currentAdmin = user;
+    authCheckComplete = true;
+
+    console.log("Admin authenticated successfully.");
+
+  } catch (error) {
+    console.error("Admin verification error:", error);
+
+    // Do not sign out because of a Firestore or network error.
+    currentAdmin = null;
+    authCheckComplete = false;
+
+    showError(
+      "We could not verify your administrator account. " +
+      "Your session has been kept active. Please refresh the page and try again."
+    );
+  }
+});
+
+    /* ==================================================
+       TEMPORARY PASSWORD GENERATOR
+    ================================================== */
+
+    function generateTemporaryPassword() {
+      const characters = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+      let password = "";
+      for (let i = 0; i < 12; i++) {
+        password += characters.charAt(Math.floor(Math.random() * characters.length));
+      }
+      return password;
+    }
+
+    /* ==================================================
+       CREATE USER SUBMIT HANDLER
+    ================================================== */
+
+    userForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      result.style.display = "none";
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+
+      if (!authCheckComplete || !currentAdmin || !auth.currentUser) {
+  showError(
+    "Your administrator account has not been verified yet. " +
+    "Please wait a moment or refresh the page."
+  );
+  return;
+}
+
+      if (!name || !email) {
+        showError("Please complete all fields.");
+        return;
+      }
+
+      // Extra safety check for Admin creation
+      if (selectedRole === "admin") {
+         if(!confirm("You are creating an ADMINISTRATOR account.\n\nDo you want to proceed?")) {
+             return;
+         }
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Creating account...";
+
+      try {
+        // Get fresh admin ID token
+        const idToken = await currentAdmin.getIdToken(true);
+
+        // Generate temporary password
+        const temporaryPassword = generateTemporaryPassword();
+
+        // Send request to Apps Script
+        const response = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            action: "createUser",
+            idToken: idToken,
+            name: name,
+            email: email,
+            password: temporaryPassword,
+            role: selectedRole // Sends "teacher", "student", or "admin"
+          })
+        });
+
+        const responseText = await response.text();
+        let data;
+
+        try {
+          data = JSON.parse(responseText);
+        } catch (parseError) {
+          throw new Error("The backend returned an invalid response.");
+        }
+
+        if (!data.success) {
+          throw new Error(data.error || "The account could not be created.");
+        }
+
+        // SUCCESS
+        showSuccess(`
+          <strong>Account created successfully.</strong>
+          <br><br>
+          <strong>Name:</strong> ${escapeHtml(data.name)}<br>
+          <strong>Email:</strong> ${escapeHtml(data.email)}<br>
+          <strong>Role:</strong> ${escapeHtml(data.role.toUpperCase())}<br><br>
+          <strong>Temporary Password:</strong>
+          <div class="temporary-password">${escapeHtml(temporaryPassword)}</div>
+          <br>
+          Give this temporary password to the user.<br>
+          <strong>They must create a new password after their first login.</strong>
+          <div class="uid-box">Firebase UID: ${escapeHtml(data.uid)}</div>
+        `);
+
+        // Clear form
+        userForm.reset();
+        
+        // Reset selection to Teacher (safest default)
+        selectRole(teacherOption, "teacher"); 
+
+      } catch (error) {
+        console.error("Create user error:", error);
+        showError(error.message || "Something went wrong while creating the account.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Create Account";
+      }
+    });
+
+    /* ==================================================
+       UI HELPERS
+    ================================================== */
+
+    function showSuccess(message) {
+      result.className = "result success";
+      result.innerHTML = message;
+      result.style.display = "block";
+    }
+
+    function showError(message) {
+      result.className = "result error";
+      result.innerHTML = escapeHtml(message);
+      result.style.display = "block";
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+  </script>
+</body>
+</html>

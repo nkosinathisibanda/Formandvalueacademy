@@ -1,0 +1,1577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meetings | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --muted: #777777;
+      --green: #24965f;
+      --red: #c94b4b;
+
+      --sidebar-bg: #111111;
+      --sidebar-text: #bdbdbd;
+      --sidebar-hover: #202020;
+      --sidebar-active-bg: #f2c94c;
+      --sidebar-accent: #f2c94c;
+
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    input, select {
+      font-family: inherit;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--black);
+      color: white;
+      padding: 28px 18px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 0 14px 30px;
+      border-bottom: 1px solid #2d2d2d;
+      margin-bottom: 22px;
+    }
+
+    .brand h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--yellow);
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav a {
+      color: #bdbdbd;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      color: white;
+      background: #202020;
+    }
+
+    .nav a.active {
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 700;
+    }
+
+    .nav a.logout-link {
+      color: #ff6b6b;
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .nav a.logout-link:hover {
+      background: #2a1a1a;
+      color: #ff8888;
+    }
+
+    /* HEADER AND MAIN LAYOUT */
+
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--topbar-height);
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 38px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left-group,
+    .topbar-right-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .menu-button {
+      display: none;
+      font-size: 24px;
+      color: var(--black);
+      padding: 5px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 900;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    .content-container {
+      padding: 42px 38px 60px;
+      max-width: 1450px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* PAGE CONTENT */
+
+    .page-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .heading-text h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .heading-text p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #2a2a2a;
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .btn-yellow:hover {
+      background: #e8bd3d;
+    }
+
+    .btn-danger {
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    .btn-danger:hover {
+      background: #ffe1e1;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      gap: 15px;
+    }
+
+    .card-header h2 {
+      font-size: 18px;
+    }
+
+    .card-header p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .meeting-list {
+      padding: 0;
+    }
+
+    .meeting {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meeting:last-child {
+      border-bottom: none;
+    }
+
+    .meeting-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meeting-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .meeting-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .meeting-meta span {
+      background: #f7f7f7;
+      padding: 6px 9px;
+      border-radius: 7px;
+    }
+
+    .meeting-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      padding: 55px 20px;
+      text-align: center;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .empty strong {
+      display: block;
+      color: var(--black);
+      margin-bottom: 7px;
+    }
+
+    /* MODAL */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 15px;
+    }
+
+    .modal-header h2 {
+      font-size: 21px;
+    }
+
+    .modal-header p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .close-btn {
+      flex-shrink: 0;
+      background: #f4f4f4;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 14px;
+      outline: none;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.15);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .helper {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    /* ALERTS */
+
+    .alert {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.success {
+      background: #edf8f2;
+      color: var(--green);
+    }
+
+    .alert.error {
+      background: #fff0f0;
+      color: var(--red);
+    }
+
+    @media (max-width: 1000px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 850px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .meeting {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .meeting-actions {
+        width: 100%;
+      }
+
+      .meeting-actions .btn {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .main-wrapper {
+        margin-left: 0;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .topbar {
+        padding: 0 18px;
+      }
+
+      .content-container {
+        padding: 28px 18px 40px;
+      }
+
+      .heading-text h1 {
+        font-size: 25px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .modal {
+        padding: 20px;
+      }
+
+      .card-header {
+        padding: 18px;
+      }
+
+      .meeting {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>FORM & VALUE</h2>
+      <span>Teacher Portal</span>
+    </div>
+
+    <nav class="nav">
+      <a href="teacher-dashboard.html">Dashboard</a>
+      <a href="teacher-students.html">Students</a>
+      <a href="teacher-assignments.html">Assignments</a>
+      <a href="teacher-meetings.html" class="active">Meetings</a>
+      <a href="teacher-messages.html">Messages</a>
+      <a href="teacher-settings.html">Settings</a>
+      <a href="#" class="logout-link" id="logoutBtn">Log out</a>
+    </nav>
+  </aside>
+
+  <div class="main-wrapper" id="mainWrapper">
+    <header class="topbar">
+      <div class="topbar-left-group">
+        <img src="logo1.PNG" alt="Academy Logo" class="header-logo-img">
+      </div>
+
+      <div class="topbar-right-group">
+        <button class="menu-button" id="mobileMenu" type="button"
+          aria-label="Toggle navigation">☰</button>
+      </div>
+    </header>
+
+    <section class="content-container">
+      <div class="alert" id="alert" role="status" aria-live="polite"></div>
+
+      <div class="page-heading">
+        <div class="heading-text">
+          <h1>Meetings</h1>
+          <p>Schedule online meetings with your assigned students.</p>
+        </div>
+
+        <button class="btn btn-yellow meeting-action" id="newMeetingBtn"
+          type="button" disabled>+ New Meeting</button>
+      </div>
+
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Meetings</div>
+          <div class="stat-value" id="totalMeetings">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Upcoming Meetings</div>
+          <div class="stat-value" id="upcomingMeetings">—</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Assigned Students</div>
+          <div class="stat-value" id="assignedStudentsCount">—</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Scheduled Meetings</h2>
+            <p>Your meetings with assigned students.</p>
+          </div>
+
+          <button class="btn btn-primary meeting-action" id="newMeetingBtn2"
+            type="button" disabled>+ Schedule</button>
+        </div>
+
+        <div class="meeting-list" id="meetingList">
+          <div class="empty">
+            <strong>Checking your teacher account...</strong>
+            Please wait.
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <!-- NEW MEETING MODAL -->
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true"
+      aria-labelledby="modalTitle">
+
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Schedule Meeting</h2>
+          <p>Create a meeting for your students.</p>
+        </div>
+
+        <button class="close-btn" id="closeModal" type="button"
+          aria-label="Close modal">×</button>
+      </div>
+
+      <form id="meetingForm">
+        <div class="form-group">
+          <label for="meetingTitle">Meeting Title</label>
+          <input type="text" id="meetingTitle"
+            placeholder="e.g. Weekly Drawing Session" required>
+        </div>
+
+        <div class="form-group">
+          <label for="studentSelect">Student</label>
+          <select id="studentSelect" required>
+            <option value="">Select a student</option>
+          </select>
+
+          <div class="helper">
+            Select one student or schedule the same meeting for all active
+            students assigned to you.
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="meetingDate">Date</label>
+            <input type="date" id="meetingDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="meetingTime">Time</label>
+            <input type="time" id="meetingTime" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="teamsLink">Meeting Link</label>
+          <input type="url" id="teamsLink"
+            placeholder="https://..." required>
+
+          <div class="helper">
+            Paste the meeting link from Microsoft Teams, Google Meet, Zoom,
+            or another online meeting platform.
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn-yellow" id="saveMeetingBtn">
+            Save Meeting
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      collection,
+      addDoc,
+      getDocs,
+      query,
+      where,
+      deleteDoc,
+      doc,
+      getDoc,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    import { auth, db } from "./firebase.js";
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const newMeetingBtn = document.getElementById("newMeetingBtn");
+    const newMeetingBtn2 = document.getElementById("newMeetingBtn2");
+    const closeModal = document.getElementById("closeModal");
+    const cancelModal = document.getElementById("cancelModal");
+    const meetingForm = document.getElementById("meetingForm");
+    const meetingTitle = document.getElementById("meetingTitle");
+    const studentSelect = document.getElementById("studentSelect");
+    const meetingDate = document.getElementById("meetingDate");
+    const meetingTime = document.getElementById("meetingTime");
+    const teamsLink = document.getElementById("teamsLink");
+    const saveMeetingBtn = document.getElementById("saveMeetingBtn");
+
+    const meetingList = document.getElementById("meetingList");
+    const totalMeetingsEl = document.getElementById("totalMeetings");
+    const upcomingMeetingsEl = document.getElementById("upcomingMeetings");
+    const assignedStudentsCountEl =
+      document.getElementById("assignedStudentsCount");
+    const alertBox = document.getElementById("alert");
+
+    let currentTeacherId = null;
+    let assignedStudents = [];
+    let authCheckComplete = false;
+    let authCheckInProgress = false;
+    let authCheckUserId = null;
+    let pageAccessGranted = false;
+    let alertTimeout = null;
+
+    // Set the minimum date to today.
+    function setMinimumMeetingDate() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+
+      meetingDate.min = `${year}-${month}-${day}`;
+    }
+
+    setMinimumMeetingDate();
+
+    function toggleSidebar() {
+      const isOpen = sidebar.classList.contains("open");
+
+      if (isOpen) {
+        closeSidebar();
+      } else {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+        mobileMenu.textContent = "×";
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+      mobileMenu.textContent = "☰";
+      document.body.style.overflow = "";
+    }
+
+    mobileMenu.addEventListener("click", toggleSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
+        closeSidebar();
+      }
+    });
+
+    document.querySelectorAll(".nav a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 768) {
+          closeSidebar();
+        }
+      });
+    });
+
+    function showAlert(message, type = "success") {
+      if (alertTimeout) {
+        clearTimeout(alertTimeout);
+      }
+
+      alertBox.textContent = message;
+      alertBox.className = "alert show " + type;
+
+      alertTimeout = setTimeout(() => {
+        alertBox.className = "alert";
+        alertTimeout = null;
+      }, 7000);
+    }
+
+    function disableMeetingActions() {
+      pageAccessGranted = false;
+
+      document.querySelectorAll(".meeting-action").forEach((button) => {
+        button.disabled = true;
+      });
+
+      saveMeetingBtn.disabled = true;
+    }
+
+    function enableMeetingActions() {
+      pageAccessGranted = true;
+
+      document.querySelectorAll(".meeting-action").forEach((button) => {
+        button.disabled = false;
+      });
+
+      saveMeetingBtn.disabled = false;
+    }
+
+    function openModal() {
+      if (!pageAccessGranted || !currentTeacherId) {
+        showAlert("Your teacher account has not been verified.", "error");
+        return;
+      }
+
+      setMinimumMeetingDate();
+      modalBackdrop.classList.add("show");
+    }
+
+    function closeMeetingModal() {
+      modalBackdrop.classList.remove("show");
+      meetingForm.reset();
+      setMinimumMeetingDate();
+    }
+
+    newMeetingBtn.addEventListener("click", openModal);
+    newMeetingBtn2.addEventListener("click", openModal);
+    closeModal.addEventListener("click", closeMeetingModal);
+    cancelModal.addEventListener("click", closeMeetingModal);
+
+    modalBackdrop.addEventListener("click", (event) => {
+      if (event.target === modalBackdrop) {
+        closeMeetingModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMeetingModal();
+      }
+    });
+
+    // Manual logout only. Authentication and data-loading errors
+    // do not call signOut().
+    logoutBtn.addEventListener("click", async (event) => {
+      event.preventDefault();
+
+      if (!confirm("Are you sure you want to log out?")) {
+        return;
+      }
+
+      logoutBtn.style.pointerEvents = "none";
+
+      try {
+        await signOut(auth);
+        window.location.href = "login.html";
+      } catch (error) {
+        console.error("Logout error:", error);
+        logoutBtn.style.pointerEvents = "";
+        showAlert("Unable to log out. Please try again.", "error");
+      }
+    });
+
+    // AUTHENTICATION AND TEACHER ACCESS
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        currentTeacherId = null;
+        authCheckComplete = true;
+        authCheckInProgress = false;
+        authCheckUserId = null;
+
+        disableMeetingActions();
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Avoid running duplicate profile checks for the same active user.
+      if (
+        authCheckInProgress &&
+        authCheckUserId === user.uid
+      ) {
+        return;
+      }
+
+      authCheckInProgress = true;
+      authCheckUserId = user.uid;
+      authCheckComplete = false;
+      currentTeacherId = null;
+
+      disableMeetingActions();
+
+      meetingList.innerHTML = `
+        <div class="empty">
+          <strong>Verifying teacher account...</strong>
+          Please wait.
+        </div>
+      `;
+
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        // The user may have changed accounts while the request was running.
+        if (!auth.currentUser || auth.currentUser.uid !== user.uid) {
+          return;
+        }
+
+        if (!userSnap.exists()) {
+          console.error("Teacher user document does not exist:", user.uid);
+
+          meetingList.innerHTML = `
+            <div class="empty">
+              <strong>Teacher profile not found.</strong>
+              Please contact the academy administrator to check your account.
+            </div>
+          `;
+
+          showAlert(
+            "Your teacher profile could not be found. You have not been signed out. Please contact the administrator.",
+            "error"
+          );
+
+          return;
+        }
+
+        const userData = userSnap.data();
+
+        // Accept either uppercase or lowercase Firestore field names.
+        const role = String(
+          userData.Role || userData.role || ""
+        ).trim().toLowerCase();
+
+        const status = String(
+          userData.Status || userData.status || ""
+        ).trim().toLowerCase();
+
+        if (role !== "teacher" || status !== "active") {
+          console.warn("Teacher page access denied.", {
+            role,
+            status
+          });
+
+          meetingList.innerHTML = `
+            <div class="empty">
+              <strong>Teacher access is unavailable.</strong>
+              Your account must have the teacher role and active status.
+              Please contact the academy administrator.
+            </div>
+          `;
+
+          showAlert(
+            "Your account does not currently have active teacher access. You have not been signed out.",
+            "error"
+          );
+
+          return;
+        }
+
+        if (userData.MustChangePassword === true) {
+          window.location.href = "change-password.html";
+          return;
+        }
+
+        currentTeacherId = user.uid;
+
+        // Verify that this is still the signed-in account.
+        if (
+          !auth.currentUser ||
+          auth.currentUser.uid !== currentTeacherId
+        ) {
+          currentTeacherId = null;
+          return;
+        }
+
+        enableMeetingActions();
+
+        // Each loader handles its own error, so a failed query
+        // does not automatically end the login session.
+        await loadStudents();
+
+        if (
+          !auth.currentUser ||
+          auth.currentUser.uid !== currentTeacherId
+        ) {
+          return;
+        }
+
+        await loadMeetings();
+
+      } catch (error) {
+        console.error("Teacher account verification error:", error);
+
+        meetingList.innerHTML = `
+          <div class="empty">
+            <strong>Unable to verify your teacher account.</strong>
+            Check your internet connection and try refreshing the page.
+          </div>
+        `;
+
+        showAlert(
+          "Unable to verify your teacher account: " +
+          (error.message || "An unexpected error occurred."),
+          "error"
+        );
+
+        // Do not sign out because a Firestore read or network request failed.
+      } finally {
+        if (authCheckUserId === user.uid) {
+          authCheckInProgress = false;
+          authCheckComplete = true;
+        }
+      }
+    });
+
+    // LOAD ASSIGNED STUDENTS
+    async function loadStudents() {
+      if (!currentTeacherId || !pageAccessGranted) {
+        return;
+      }
+
+      assignedStudents = [];
+      studentSelect.innerHTML =
+        '<option value="">Select a student</option>';
+
+      try {
+        const studentsQuery = query(
+          collection(db, "students"),
+          where("TeacherId", "==", currentTeacherId)
+        );
+
+        const snapshot = await getDocs(studentsQuery);
+
+        if (
+          !auth.currentUser ||
+          auth.currentUser.uid !== currentTeacherId
+        ) {
+          return;
+        }
+
+        snapshot.forEach((studentDoc) => {
+          const data = studentDoc.data();
+
+          const studentStatus = String(
+            data.studentStatus ||
+            data.StudentStatus ||
+            data.Status ||
+            data.status ||
+            "active"
+          ).trim().toLowerCase();
+
+          if (studentStatus !== "active") {
+            return;
+          }
+
+          assignedStudents.push({
+            id: studentDoc.id,
+            name:
+              data.Name ||
+              data.name ||
+              data.StudentName ||
+              "Unnamed Student"
+          });
+        });
+
+        assignedStudents.sort((a, b) =>
+          a.name.localeCompare(b.name)
+        );
+
+        if (assignedStudents.length > 0) {
+          const allOption = document.createElement("option");
+          allOption.value = "__ALL__";
+          allOption.textContent =
+            `All assigned students (${assignedStudents.length})`;
+
+          studentSelect.appendChild(allOption);
+        }
+
+        assignedStudents.forEach((student) => {
+          const option = document.createElement("option");
+          option.value = student.id;
+          option.textContent = student.name;
+          studentSelect.appendChild(option);
+        });
+
+        assignedStudentsCountEl.textContent =
+          assignedStudents.length;
+
+        if (assignedStudents.length === 0) {
+          showAlert(
+            "No active assigned students were found. Check your student assignments if this seems incorrect.",
+            "error"
+          );
+        }
+
+      } catch (error) {
+        console.error("Assigned students load error:", error);
+
+        assignedStudentsCountEl.textContent = "—";
+
+        showAlert(
+          "Unable to load assigned students: " +
+          (error.message || "Please try again."),
+          "error"
+        );
+      }
+    }
+
+    // LOAD MEETINGS
+    async function loadMeetings() {
+      if (!currentTeacherId || !pageAccessGranted) {
+        return;
+      }
+
+      meetingList.innerHTML = `
+        <div class="empty">
+          <strong>Loading meetings...</strong>
+          Please wait.
+        </div>
+      `;
+
+      try {
+        const meetingsQuery = query(
+          collection(db, "meetings"),
+          where("TeacherId", "==", currentTeacherId)
+        );
+
+        const snapshot = await getDocs(meetingsQuery);
+
+        if (
+          !auth.currentUser ||
+          auth.currentUser.uid !== currentTeacherId
+        ) {
+          return;
+        }
+
+        const meetings = [];
+
+        snapshot.forEach((meetingDoc) => {
+          meetings.push({
+            id: meetingDoc.id,
+            ...meetingDoc.data()
+          });
+        });
+
+        meetings.sort((a, b) => {
+          const dateA = `${a.Date || ""} ${a.Time || ""}`;
+          const dateB = `${b.Date || ""} ${b.Time || ""}`;
+
+          return dateA.localeCompare(dateB);
+        });
+
+        totalMeetingsEl.textContent = meetings.length;
+
+        const now = new Date();
+
+        const upcoming = meetings.filter((meeting) => {
+          if (!meeting.Date) {
+            return false;
+          }
+
+          const meetingDateTime = new Date(
+            `${meeting.Date}T${meeting.Time || "00:00"}`
+          );
+
+          return (
+            !Number.isNaN(meetingDateTime.getTime()) &&
+            meetingDateTime >= now
+          );
+        });
+
+        upcomingMeetingsEl.textContent = upcoming.length;
+
+        if (meetings.length === 0) {
+          meetingList.innerHTML = `
+            <div class="empty">
+              <strong>No meetings scheduled yet.</strong>
+              Click "New Meeting" to schedule your first meeting.
+            </div>
+          `;
+          return;
+        }
+
+        meetingList.innerHTML = "";
+
+        meetings.forEach((meeting) => {
+          const item = document.createElement("div");
+          item.className = "meeting";
+
+          const info = document.createElement("div");
+          info.className = "meeting-info";
+
+          const title = document.createElement("div");
+          title.className = "meeting-title";
+          title.textContent = meeting.Title || "Untitled Meeting";
+
+          const meta = document.createElement("div");
+          meta.className = "meeting-meta";
+
+          const student = document.createElement("span");
+          student.textContent =
+            `Student: ${meeting.StudentName || "Unknown"}`;
+
+          const date = document.createElement("span");
+          date.textContent = `Date: ${formatDate(meeting.Date)}`;
+
+          const time = document.createElement("span");
+          time.textContent = `Time: ${meeting.Time || "—"}`;
+
+          meta.appendChild(student);
+          meta.appendChild(date);
+          meta.appendChild(time);
+
+          info.appendChild(title);
+          info.appendChild(meta);
+
+          const actions = document.createElement("div");
+          actions.className = "meeting-actions";
+
+          if (meeting.TeamsLink) {
+            const joinBtn = document.createElement("button");
+            joinBtn.className = "btn btn-primary";
+            joinBtn.type = "button";
+            joinBtn.textContent = "Join Meeting";
+
+            // Accept valid HTTP and HTTPS links from different platforms.
+            joinBtn.addEventListener("click", () => {
+              try {
+                const url = new URL(meeting.TeamsLink);
+
+                if (!["https:", "http:"].includes(url.protocol)) {
+                  showAlert("This meeting link is invalid.", "error");
+                  return;
+                }
+
+                window.open(
+                  url.href,
+                  "_blank",
+                  "noopener,noreferrer"
+                );
+              } catch (error) {
+                showAlert(
+                  "The saved meeting link is invalid.",
+                  "error"
+                );
+              }
+            });
+
+            actions.appendChild(joinBtn);
+          }
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.className = "btn btn-danger";
+          deleteBtn.type = "button";
+          deleteBtn.textContent = "Delete";
+
+          deleteBtn.addEventListener("click", async () => {
+            await deleteMeeting(meeting.id);
+          });
+
+          actions.appendChild(deleteBtn);
+
+          item.appendChild(info);
+          item.appendChild(actions);
+          meetingList.appendChild(item);
+        });
+
+      } catch (error) {
+        console.error("Meetings load error:", error);
+
+        meetingList.innerHTML = `
+          <div class="empty">
+            <strong>Unable to load meetings.</strong>
+            Please check your connection and Firestore permissions,
+            then try again.
+          </div>
+        `;
+
+        showAlert(
+          "Unable to load meetings: " +
+          (error.message || "Please try again."),
+          "error"
+        );
+      }
+    }
+
+    // CREATE MEETINGS
+    meetingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (
+        !pageAccessGranted ||
+        !currentTeacherId ||
+        !auth.currentUser ||
+        auth.currentUser.uid !== currentTeacherId
+      ) {
+        showAlert(
+          "Your teacher account has not been verified. Please refresh the page.",
+          "error"
+        );
+        return;
+      }
+
+      const title = meetingTitle.value.trim();
+      const selectedStudent = studentSelect.value;
+      const date = meetingDate.value;
+      const time = meetingTime.value;
+      const link = teamsLink.value.trim();
+
+      if (!title || !selectedStudent || !date || !time || !link) {
+        showAlert("Please complete all meeting details.", "error");
+        return;
+      }
+
+      // Validate that the meeting date and time are in the future.
+      const selectedDateTime = new Date(`${date}T${time}`);
+
+      if (
+        Number.isNaN(selectedDateTime.getTime()) ||
+        selectedDateTime <= new Date()
+      ) {
+        showAlert(
+          "Please select a future meeting date and time.",
+          "error"
+        );
+        return;
+      }
+
+      // Accept valid HTTP or HTTPS URLs without requiring a specific platform.
+      let parsedLink;
+
+      try {
+        parsedLink = new URL(link);
+      } catch (error) {
+        showAlert("Please enter a valid meeting link.", "error");
+        return;
+      }
+
+      if (!["https:", "http:"].includes(parsedLink.protocol)) {
+        showAlert(
+          "Please enter a valid web meeting link.",
+          "error"
+        );
+        return;
+      }
+
+      if (
+        selectedStudent !== "__ALL__" &&
+        !assignedStudents.some(
+          (student) => student.id === selectedStudent
+        )
+      ) {
+        showAlert(
+          "Please select a student currently assigned to you.",
+          "error"
+        );
+        return;
+      }
+
+      saveMeetingBtn.disabled = true;
+      saveMeetingBtn.textContent = "Saving...";
+
+      try {
+        // Confirm that the same teacher remains signed in.
+        if (
+          !auth.currentUser ||
+          auth.currentUser.uid !== currentTeacherId
+        ) {
+          throw new Error(
+            "Your active login could not be verified. Refresh the page and try again."
+          );
+        }
+
+        if (selectedStudent === "__ALL__") {
+          if (assignedStudents.length === 0) {
+            showAlert(
+              "You currently have no active assigned students.",
+              "error"
+            );
+            return;
+          }
+
+          const batch = writeBatch(db);
+
+          assignedStudents.forEach((student) => {
+            const meetingRef = doc(collection(db, "meetings"));
+
+            batch.set(meetingRef, {
+              Title: title,
+              TeacherId: currentTeacherId,
+              StudentId: student.id,
+              StudentName: student.name,
+              Date: date,
+              Time: time,
+              TeamsLink: parsedLink.href,
+              Status: "scheduled",
+              CreatedAt: new Date().toISOString()
+            });
+          });
+
+          await batch.commit();
+
+          showAlert(
+            `Meeting scheduled for ${assignedStudents.length} assigned students.`,
+            "success"
+          );
+
+        } else {
+          const student = assignedStudents.find(
+            (item) => item.id === selectedStudent
+          );
+
+          if (!student) {
+            showAlert(
+              "That student is no longer assigned to you.",
+              "error"
+            );
+            return;
+          }
+
+          await addDoc(collection(db, "meetings"), {
+            Title: title,
+            TeacherId: currentTeacherId,
+            StudentId: student.id,
+            StudentName: student.name,
+            Date: date,
+            Time: time,
+            TeamsLink: parsedLink.href,
+            Status: "scheduled",
+            CreatedAt: new Date().toISOString()
+          });
+
+          showAlert(
+            `Meeting scheduled for ${student.name}.`,
+            "success"
+          );
+        }
+
+        closeMeetingModal();
+        await loadMeetings();
+
+      } catch (error) {
+        console.error("Meeting save error:", error);
+
+        showAlert(
+          "Unable to save the meeting: " +
+          (error.message || "Please try again."),
+          "error"
+        );
+
+      } finally {
+        // Always restore the button, including early-return cases.
+        saveMeetingBtn.disabled = !pageAccessGranted;
+        saveMeetingBtn.textContent = "Save Meeting";
+      }
+    });
+
+    // DELETE A MEETING
+    async function deleteMeeting(meetingId) {
+      if (
+        !pageAccessGranted ||
+        !currentTeacherId ||
+        !auth.currentUser ||
+        auth.currentUser.uid !== currentTeacherId
+      ) {
+        showAlert(
+          "Your teacher account has not been verified.",
+          "error"
+        );
+        return;
+      }
+
+      if (!confirm("Are you sure you want to delete this meeting?")) {
+        return;
+      }
+
+      try {
+        await deleteDoc(doc(db, "meetings", meetingId));
+
+        showAlert("Meeting deleted.", "success");
+        await loadMeetings();
+
+      } catch (error) {
+        console.error("Meeting delete error:", error);
+
+        showAlert(
+          "Unable to delete the meeting: " +
+          (error.message || "Please try again."),
+          "error"
+        );
+      }
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) {
+        return "—";
+      }
+
+      const date = new Date(`${dateString}T00:00:00`);
+
+      if (Number.isNaN(date.getTime())) {
+        return dateString;
+      }
+
+      return date.toLocaleDateString("en-ZA", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+  </script>
+</body>
+</html>

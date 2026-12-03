@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --muted: #777777;
+      --green: #24965f;
+      --red: #c94b4b;
+      
+      /* Sidebar Colors */
+      --sidebar-bg: #111111;       
+      --sidebar-text: #bdbdbd;     
+      --sidebar-hover: #202020;    
+      --sidebar-active-bg: #f2c94c;
+      --sidebar-accent: #f2c94c;   
+      
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden; 
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; font-family: inherit; }
+    input, select { font-family: inherit; }
+
+    /* =========================
+       SIDEBAR STYLES
+    ========================= */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--black);
+      color: white;
+      padding: 28px 18px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 0 14px 30px;
+      border-bottom: 1px solid #2d2d2d;
+      margin-bottom: 22px;
+    }
+
+    .brand h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--yellow);
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav a {
+      color: #bdbdbd;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      color: white;
+      background: #202020;
+    }
+
+    .nav a.active {
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* LOGOUT BUTTON STYLE (Now inside Nav) */
+    .nav a.logout-link {
+      color: #ff6b6b;
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .nav a.logout-link:hover {
+      background: #2a1a1a;
+      color: #ff8888;
+    }
+
+    /* =========================
+       HEADER & MAIN LAYOUT
+    ========================= */
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--topbar-height);
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 38px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .topbar-right-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-button {
+      display: none;
+      font-size: 24px;
+      color: var(--black);
+      padding: 5px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 900;
+    }
+    .overlay.show { display: block; }
+
+    .content-container {
+      padding: 42px 38px 60px;
+      max-width: 900px; 
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* PAGE HEADER */
+    .page-header {
+      margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* SECTIONS */
+    .settings-section {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--yellow-light);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--black);
+    }
+
+    /* FORMS */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .field-input {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+      background: #fcfcfc;
+    }
+
+    .field-input:focus {
+      border-color: var(--yellow);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.15);
+    }
+
+    .field-hint {
+      font-size: 11px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: none;
+      align-self: flex-start;
+    }
+
+    .btn-primary:hover {
+      background: #333;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* INFO CARDS */
+    .info-card {
+      background: #f9f9f9;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ddd;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-key {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .info-value {
+      font-size: 13px;
+      color: var(--black);
+      font-weight: 700;
+      word-break: break-all;
+      text-align: right;
+      max-width: 60%;
+    }
+
+    /* ALERTS */
+    .alert {
+      display: none;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.success {
+      background: #e9f6ef;
+      color: var(--green);
+      border: 1px solid #b9dfc9;
+    }
+
+    .alert.error {
+      background: #fdeaea;
+      color: var(--red);
+      border: 1px solid #e8bcbc;
+    }
+
+    /* ✅ NEW: SPECIFIC RESULT BOX FOR RESET TOOL */
+    .reset-result-box {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none; /* Hidden by default */
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reset-result-box.show {
+      display: block;
+    }
+
+    .reset-result-box.success {
+      background: #e9f6ef;
+      border: 1px solid #b9dfc9;
+      color: var(--green);
+    }
+
+    .reset-result-box.error {
+      background: #fdeaea;
+      border: 1px solid #e8bcbc;
+      color: var(--red);
+    }
+    
+    .reset-result-box strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 5px 0 15px rgba(0,0,0,0.2); }
+      .main-wrapper { margin-left: 0; }
+      .menu-button { display: block; }
+      .topbar { padding: 0 18px; }
+      .content-container { padding: 28px 18px 40px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>FORM & VALUE</h2>
+      <span>Admin Portal</span>
+    </div>
+
+    <nav class="nav">
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-assignment.html">Assignments</a>
+      <a href="admin-students.html">Students</a>
+      <a href="admin-teachers.html">Teachers</a>    
+      <a href="admin-meetings.html">Meetings</a>
+      <a href="admin-messages.html">Messages</a>
+      <a href="admin-settings.html" class="active">Settings</a>
+      
+      <a href="#" class="logout-link" id="logoutBtn">Log out</a>
+    </nav>
+  </aside>  
+  
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper" id="mainWrapper">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left-group">
+        <img src="logo1.PNG" alt="Academy Logo" class="header-logo-img">
+      </div>
+      <div class="topbar-right-group">
+        <button class="menu-button" id="mobileMenu">☰</button>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <section class="content-container">
+
+      <div class="page-header">
+        <h1>Account Settings</h1>
+        <p>Manage your administrator profile and system tools.</p>
+      </div>
+
+      <!-- GLOBAL ALERT -->
+      <div class="alert" id="globalAlert"></div>
+
+      <!-- SECTION 1: PROFILE DETAILS -->
+      <div class="settings-section">
+        <div class="section-title">
+          <div class="section-icon">👤</div>
+          My Profile
+        </div>
+        
+        <form id="profileForm">
+          <div class="form-grid two-col">
+            <div class="field-group">
+              <label class="field-label">Full Name</label>
+              <input type="text" class="field-input" id="settingName" required>
+            </div>
+            
+            <div class="field-group">
+              <label class="field-label">My Email Address</label>
+              <input type="email" class="field-input" id="settingEmail" readonly style="background:#f0f0f0; cursor:not-allowed;">
+              <div class="field-hint">Contact support to change email address.</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button type="submit" class="btn-primary" id="saveProfileBtn">Save Changes</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- SECTION 2: SECURITY / PASSWORD -->
+      <div class="settings-section">
+        <div class="section-title">
+          <div class="section-icon">🔒</div>
+          Change My Password
+        </div>
+        
+        <form id="passwordForm">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">Current Password</label>
+              <input type="password" class="field-input" id="currentPass" placeholder="••••••••" required>
+            </div>
+            
+            <div class="form-grid two-col">
+              <div class="field-group">
+                <label class="field-label">New Password</label>
+                <input type="password" class="field-input" id="newPass" placeholder="Min 6 characters" required minlength="6">
+              </div>
+              
+              <div class="field-group">
+                <label class="field-label">Confirm New Password</label>
+                <input type="password" class="field-input" id="confirmPass" placeholder="Re-enter new password" required>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button type="submit" class="btn-primary" id="changePassBtn">Update Password</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ✅ UPDATED SECTION: USER MANAGEMENT TOOLS WITH CLEAR FEEDBACK -->
+      <div class="settings-section" style="border-left: 4px solid var(--yellow);">
+        <div class="section-title">
+          <div class="section-icon">🛠️</div>
+          User Support Tools
+        </div>
+        <p style="color:var(--muted); font-size:13px; margin-bottom:15px;">
+          Help students, teachers, or other admins reset their passwords if they are locked out. 
+          This sends a secure reset link directly to their email. You cannot see their new password.
+        </p>
+        
+        <form id="resetToolForm">
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label">Enter User Email Address</label>
+              <input type="email" class="field-input" id="targetUserEmail" placeholder="student@example.com" required>
+              <div class="field-hint">Must be a registered account email.</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <button type="submit" class="btn-primary" id="sendResetBtn" style="background: var(--green);">Send Password Reset Link</button>
+          </div>
+        </form>
+
+        <!-- Dedicated Result Area for this specific action -->
+        <div id="resetResultBox" class="reset-result-box"></div>
+      </div>
+
+      <!-- SECTION 3: SYSTEM INFO -->
+      <div class="settings-section">
+        <div class="section-title">
+          <div class="section-icon">ℹ️</div>
+          System Information
+        </div>
+        
+        <div class="info-card">
+          <div class="info-row">
+            <span class="info-key">User ID (UID)</span>
+            <span class="info-value" id="sysUid">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Role</span>
+            <span class="info-value" id="sysRole">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Status</span>
+            <span class="info-value" id="sysStatus">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Last Login</span>
+            <span class="info-value" id="sysLoginTime">—</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script type="module">
+
+    import {
+      onAuthStateChanged,
+      signOut,
+      updateProfile,
+      reauthenticateWithCredential,
+      EmailAuthProvider,
+      updatePassword,
+      sendPasswordResetEmail // ✅ IMPORT
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc,
+      updateDoc
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    import {
+      auth,
+      db
+    } from "./firebase.js";
+
+    /* ELEMENTS */
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const globalAlert = document.getElementById("globalAlert");
+
+    // Forms
+    const profileForm = document.getElementById("profileForm");
+    const passwordForm = document.getElementById("passwordForm");
+    const resetToolForm = document.getElementById("resetToolForm"); 
+    
+    // Inputs
+    const settingName = document.getElementById("settingName");
+    const settingEmail = document.getElementById("settingEmail");
+    const currentPass = document.getElementById("currentPass");
+    const newPass = document.getElementById("newPass");
+    const confirmPass = document.getElementById("confirmPass");
+    const targetUserEmail = document.getElementById("targetUserEmail"); 
+    
+    // Buttons
+    const saveProfileBtn = document.getElementById("saveProfileBtn");
+    const changePassBtn = document.getElementById("changePassBtn");
+    const sendResetBtn = document.getElementById("sendResetBtn"); 
+
+    // ✅ NEW: Result Box Element
+    const resetResultBox = document.getElementById("resetResultBox");
+
+    // System Info Spans
+    const sysUid = document.getElementById("sysUid");
+    const sysRole = document.getElementById("sysRole");
+    const sysStatus = document.getElementById("sysStatus");
+    const sysLoginTime = document.getElementById("sysLoginTime");
+
+    let currentUser = null;
+    let userProfileData = null;
+    let resetTimeout = null; // To clear auto-hide timer
+
+    /* =========================
+       MOBILE MENU LOGIC
+    ========================= */
+    function toggleSidebar() {
+      const isOpen = sidebar.classList.contains("open");
+      if (isOpen) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+      } else {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+        mobileMenu.textContent = "×";
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    mobileMenu.addEventListener("click", toggleSidebar);
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.querySelectorAll(".nav a").forEach(link => {
+        link.addEventListener("click", () => {
+             if(window.innerWidth <= 768) {
+                 sidebar.classList.remove("open");
+                 overlay.classList.remove("show");
+                 mobileMenu.textContent = "☰";
+                 document.body.style.overflow = '';
+             }
+        });
+    });
+
+    /* =========================
+       LOGOUT LOGIC
+    ========================= */
+    if(logoutBtn) {
+        logoutBtn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            if(confirm("Are you sure you want to logout?")) {
+                await signOut(auth);
+                window.location.href = "login.html";
+            }
+        });
+    }
+
+    /* =========================
+       HELPERS
+    ========================= */
+    function showAlert(message, type = "success") {
+      globalAlert.textContent = message;
+      globalAlert.className = `alert show ${type}`;
+      setTimeout(() => {
+        globalAlert.className = "alert";
+      }, 5000);
+    }
+
+    function setLoading(btn, isLoading, originalText) {
+      if (isLoading) {
+        btn.disabled = true;
+        btn.dataset.originalText = btn.textContent;
+        btn.textContent = "Processing...";
+      } else {
+        btn.disabled = false;
+        btn.textContent = btn.dataset.originalText || originalText;
+      }
+    }
+
+    // ✅ NEW HELPER: Show specific result in the Reset Tool box
+    function showResetResult(isSuccess, title, message) {
+      clearTimeout(resetTimeout); // Cancel any previous hide timers
+      
+      resetResultBox.innerHTML = `<strong>${title}</strong>${message}`;
+      resetResultBox.className = `reset-result-box show ${isSuccess ? 'success' : 'error'}`;
+      
+      // Auto-hide after 8 seconds
+      resetTimeout = setTimeout(() => {
+        resetResultBox.className = "reset-result-box";
+      }, 8000);
+    }
+
+    /* =========================
+       AUTH GUARD & LOAD DATA
+    ========================= */
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      currentUser = user;
+
+      try {
+        // Verify Admin Role
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          await signOut(auth);
+          window.location.href = "login.html";
+          return;
+        }
+
+        userProfileData = userSnap.data();
+        const role = String(userProfileData.Role || "").toLowerCase();
+        const status = String(userProfileData.Status || "").toLowerCase();
+
+        if (role !== "admin" || status !== "active") {
+          await signOut(auth);
+          window.location.href = "login.html";
+          return;
+        }
+
+        // Populate Fields
+        settingName.value = userProfileData.Name || "";
+        settingEmail.value = user.email || "";
+        
+        // Populate System Info
+        sysUid.textContent = user.uid;
+        sysRole.textContent = role.toUpperCase();
+        sysStatus.textContent = status.toUpperCase();
+        
+        if (user.metadata && user.metadata.lastSignInTime) {
+           sysLoginTime.textContent = new Date(user.metadata.lastSignInTime).toLocaleString();
+        } else {
+           sysLoginTime.textContent = "Just now";
+        }
+
+      } catch (error) {
+        console.error("Settings Load Error:", error);
+        showAlert("Failed to load account details.", "error");
+      }
+    });
+
+    /* =========================
+       UPDATE PROFILE HANDLER
+    ========================= */
+    profileForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      const newName = settingName.value.trim();
+      
+      if (!newName) {
+        showAlert("Name cannot be empty.", "error");
+        return;
+      }
+
+      setLoading(saveProfileBtn, true, "Save Changes");
+
+      try {
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          Name: newName
+        });
+
+        await updateProfile(currentUser, {
+          displayName: newName
+        });
+
+        showAlert("Profile updated successfully!", "success");
+        if(userProfileData) userProfileData.Name = newName;
+
+      } catch (error) {
+        console.error("Profile Update Error:", error);
+        showAlert("Error updating profile: " + error.message, "error");
+      } finally {
+        setLoading(saveProfileBtn, false, "Save Changes");
+      }
+    });
+
+    /* =========================
+       CHANGE MY PASSWORD HANDLER
+    ========================= */
+    passwordForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const pass = currentPass.value;
+      const newP = newPass.value;
+      const confP = confirmPass.value;
+
+      if (!pass || !newP || !confP) {
+        showAlert("All fields are required.", "error");
+        return;
+      }
+
+      if (newP.length < 6) {
+        showAlert("New password must be at least 6 characters.", "error");
+        return;
+      }
+
+      if (newP !== confP) {
+        showAlert("Passwords do not match.", "error");
+        return;
+      }
+
+      setLoading(changePassBtn, true, "Update Password");
+
+      try {
+        const credential = EmailAuthProvider.credential(
+          currentUser.email,
+          pass
+        );
+        
+        await reauthenticateWithCredential(currentUser, credential);
+        await updatePassword(currentUser, newP);
+
+        showAlert("Password changed successfully!", "success");
+        passwordForm.reset();
+
+      } catch (error) {
+        console.error("Password Change Error:", error);
+        
+        let msg = "Failed to change password.";
+        if (error.code === 'auth/wrong-password') {
+          msg = "Incorrect current password.";
+        } else if (error.code === 'auth/requires-recent-login') {
+          msg = "Please log out and log back in before changing password.";
+        } else {
+          msg = error.message;
+        }
+        
+        showAlert(msg, "error");
+      } finally {
+        setLoading(changePassBtn, false, "Update Password");
+      }
+    });
+
+    /* =========================
+       ✅ SEND RESET LINK FOR OTHER USERS (WITH DETAILED FEEDBACK)
+    ========================= */
+    resetToolForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = targetUserEmail.value.trim().toLowerCase();
+
+      // Hide previous results immediately
+      resetResultBox.className = "reset-result-box";
+      clearTimeout(resetTimeout);
+
+      if (!email) {
+        showResetResult(false, "❌ Input Required", "Please enter an email address.");
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+         showResetResult(false, "❌ Invalid Format", "The email address entered is not valid.");
+         return;
+      }
+
+      setLoading(sendResetBtn, true, "Sending...");
+
+      try {
+        // Trigger Firebase Password Reset
+        await sendPasswordResetEmail(auth, email);
+
+        // ✅ SUCCESS FEEDBACK
+        showResetResult(true, "✅ Email Sent Successfully", `A password reset link has been sent to:<br><strong>${email}</strong><br><br>Please inform the user to check their Inbox and Spam folder.`);
+        resetToolForm.reset();
+
+      } catch (error) {
+        console.error("Reset Send Error:", error);
+        
+        let errorMsg = "Unknown error occurred.";
+        let errorTitle = "❌ Failed to Send";
+
+        // Map common Firebase errors to human-readable messages
+        if (error.code === 'auth/user-not-found') {
+          errorTitle = "❌ Account Not Found";
+          errorMsg = "No registered account exists with that email address. Please double-check the spelling.";
+        } else if (error.code === 'auth/too-many-requests') {
+          errorTitle = "⚠️ Rate Limit Exceeded";
+          errorMsg = "Too many requests made recently. Please wait a few minutes before trying again.";
+        } else if (error.code === 'auth/network-request-failed') {
+          errorTitle = " Network Error";
+          errorMsg = "Could not connect to server. Check your internet connection.";
+        } else {
+          errorMsg = error.message;
+        }
+        
+        // ✅ FAILURE FEEDBACK
+        showResetResult(false, errorTitle, errorMsg);
+
+      } finally {
+        setLoading(sendResetBtn, false, "Send Password Reset Link");
+      }
+    });
+
+  </script>
+
+</body>
+</html>

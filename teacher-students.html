@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --muted: #777777;
+      --green: #24965f;
+      --red: #c94b4b;
+      
+      /* Sidebar Colors */
+      --sidebar-bg: #111111;       
+      --sidebar-text: #bdbdbd;     
+      --sidebar-hover: #202020;    
+      --sidebar-active-bg: #f2c94c;
+      --sidebar-accent: #f2c94c;   
+      
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden; 
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; font-family: inherit; }
+
+    /* =========================
+       SIDEBAR STYLES
+    ========================= */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--black);
+      color: white;
+      padding: 28px 18px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 0 14px 30px;
+      border-bottom: 1px solid #2d2d2d;
+      margin-bottom: 22px;
+    }
+
+    .brand h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--yellow);
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav a {
+      color: #bdbdbd;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      color: white;
+      background: #202020;
+    }
+
+    .nav a.active {
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* LOGOUT BUTTON STYLE (Now inside Nav) */
+    .nav a.logout-link {
+      color: #ff6b6b; /* Reddish tint for logout */
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .nav a.logout-link:hover {
+      background: #2a1a1a;
+      color: #ff8888;
+    }
+
+    /* =========================
+       HEADER & MAIN LAYOUT
+    ========================= */
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* STATIC HEADER */
+    .topbar {
+      height: var(--topbar-height);
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Space between Left (Logo) and Right (Menu) */
+      padding: 0 38px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* LEFT SIDE: ONLY LOGO */
+    .topbar-left-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* RIGHT SIDE: MENU BUTTON ONLY */
+    .topbar-right-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-button {
+      display: none; /* Hidden on desktop by default */
+      font-size: 24px;
+      color: var(--black);
+      padding: 5px;
+    }
+
+    /* Overlay for Mobile */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 900;
+    }
+    .overlay.show { display: block; }
+
+    /* Content Area */
+    .content-container {
+      padding: 42px 38px 60px;
+      max-width: 1450px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+
+    /* ==========================================
+       ORIGINAL CONTENT STYLES PRESERVED BELOW
+    ========================================== */
+
+    /* PAGE HEADER */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .page-header h2 {
+      font-size: 30px;
+      margin-bottom: 7px;
+      font-weight: 600;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .teacher-badge {
+      font-size: 14px;
+      font-weight: 600;
+      background: white;
+      border: 1px solid var(--line);
+      padding: 11px 15px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    /* CONTENT CARD */
+    .content-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-header h2 {
+      font-size: 18px;
+    }
+
+    .card-header span {
+      color: #777;
+      font-size: 13px;
+    }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th {
+      text-align: left;
+      padding: 15px 20px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 17px 20px;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .student-name {
+      font-weight: 700;
+    }
+
+    .student-email {
+      color: #444;
+    }
+
+    .contact {
+      color: #444;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .status.active {
+      background: #e7f6ee;
+      color: var(--green);
+    }
+
+    .status.inactive {
+      background: #f8e7e7;
+      color: var(--red);
+    }
+
+    .status.awaiting {
+      background: #fff8dc;
+      color: #8a6d00;
+    }
+
+    /* EMPTY */
+    .empty {
+      text-align: center;
+      padding: 65px 20px;
+      color: #777;
+    }
+
+    .empty h3 {
+      color: var(--black);
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .empty p {
+      font-size: 14px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 5px 0 15px rgba(0,0,0,0.2); }
+      .main-wrapper { margin-left: 0; }
+      .menu-button { display: block; }
+      .topbar { padding: 0 18px; }
+      .content-container { padding: 28px 18px 40px; }
+      .page-header { flex-direction: column; align-items: flex-start; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>FORM & VALUE</h2>
+      <span>Teacher Portal</span>
+    </div>
+
+    <nav class="nav">
+      <a href="teacher-dashboard.html">Dashboard</a>
+      <a href="teacher-students.html" class="active">Students</a>
+      <a href="teacher-assignments.html">Assignments</a>
+      <a href="teacher-meetings.html">Meetings</a>
+    
+      <a href="teacher-messages.html">Messages</a>
+      <a href="teacher-settings.html">Settings</a>
+      
+      <!-- LOGOUT IS NOW HERE, DIRECTLY UNDER SETTINGS -->
+      <a href="#" class="logout-link" id="logoutBtn">Log out</a>
+    </nav>
+  </aside>  
+  
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper" id="mainWrapper">
+
+    <!-- TOPBAR (STATIC) -->
+    <header class="topbar">
+      
+      <!-- LEFT GROUP: ONLY LOGO -->
+      <div class="topbar-left-group">
+        <img src="logo1.PNG" alt="Academy Logo" class="header-logo-img">
+      </div>
+
+      <!-- RIGHT GROUP: MENU BUTTON -->
+      <div class="topbar-right-group">
+        <button class="menu-button" id="mobileMenu">☰</button>
+      </div>
+
+    </header>
+
+    <!-- CONTENT AREA -->
+    <section class="content-container">
+
+      <!-- PAGE HEADER -->
+      <div class="page-header">
+        <div>
+          <h2>Your Students</h2>
+          <p>View the students assigned to you.</p>
+        </div>
+        <!-- RESTORED BADGE FOR CONTEXT -->
+        <div class="teacher-badge" id="teacherNameBadge">
+          Loading...
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Assigned Students</div>
+          <div class="stat-value" id="totalStudents">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Students</div>
+          <div class="stat-value" id="activeStudents">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Awaiting Approval</div>
+          <div class="stat-value" id="awaitingStudents">—</div>
+        </div>
+      </section>
+
+      <!-- STUDENT LIST -->
+      <section class="content-card">
+        <div class="card-header">
+          <h2>Student List</h2>
+          <span id="studentCountText">Loading...</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="studentsTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="studentsBody"></tbody>
+          </table>
+
+          <div class="empty" id="emptyState" style="display:none;">
+            <h3>No students assigned</h3>
+            <p>Students assigned to you will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+  </div> <!-- End Main Wrapper -->
+
+
+  <!-- FIREBASE SCRIPTS -->
+  <script type="module">
+
+    import {
+      auth,
+      db
+    } from "./firebase.js";
+
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      collection,
+      query,
+      where,
+      getDocs,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    /* ELEMENTS */
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    
+    // Data Elements
+    const teacherNameBadge = document.getElementById("teacherNameBadge"); // Renamed to avoid conflict
+    const totalStudentsEl = document.getElementById("totalStudents");
+    const activeStudentsEl = document.getElementById("activeStudents");
+    const awaitingStudentsEl = document.getElementById("awaitingStudents");
+    const studentCountTextEl = document.getElementById("studentCountText");
+    const studentsBody = document.getElementById("studentsBody");
+    const studentsTable = document.getElementById("studentsTable");
+    const emptyState = document.getElementById("emptyState");
+
+    let currentTeacherUID = null;
+
+    /* =========================
+       MOBILE MENU LOGIC
+    ========================= */
+
+    function toggleSidebar() {
+      const isOpen = sidebar.classList.contains("open");
+      if (isOpen) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+      } else {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+        mobileMenu.textContent = "×";
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    mobileMenu.addEventListener("click", toggleSidebar);
+    
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close menu when clicking nav links
+    document.querySelectorAll(".nav a").forEach(link => {
+        link.addEventListener("click", () => {
+             if(window.innerWidth <= 768) {
+                 sidebar.classList.remove("open");
+                 overlay.classList.remove("show");
+                 mobileMenu.textContent = "☰";
+                 document.body.style.overflow = '';
+             }
+        });
+    });
+
+    /* =========================
+       LOGOUT LOGIC
+    ========================= */
+    if(logoutBtn) {
+        logoutBtn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            if(confirm("Are you sure you want to logout?")) {
+                try {
+                    await signOut(auth);
+                    window.location.href = "login.html";
+                } catch (error) {
+                    console.error(error);
+                    alert("Unable to log out. Please try again.");
+                }
+            }
+        });
+    }
+
+    /* =========================
+       AUTH GUARD & DATA LOADING
+    ========================= */
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      try {
+        currentTeacherUID = user.uid;
+
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          await signOut(auth);
+          window.location.href = "login.html";
+          return;
+        }
+
+        const userData = userSnap.data();
+        const role = String(userData.Role || "").toLowerCase();
+        const status = String(userData.Status || "").toLowerCase();
+
+        if (role !== "teacher" || status !== "active") {
+          await signOut(auth);
+          window.location.href = "login.html";
+          return;
+        }
+
+        if (userData.MustChangePassword === true) {
+          window.location.href = "change-password.html";
+          return;
+        }
+
+        // Safely update badge
+        if (teacherNameBadge) {
+            teacherNameBadge.textContent = userData.Name || "Teacher";
+        }
+
+        // Load students separately so errors don't kill the whole page
+        loadStudents().catch(err => {
+            console.error("Failed to load students:", err);
+            // Do NOT sign out here. Just show error in UI.
+            if(emptyState) {
+                emptyState.style.display = "block";
+                studentsTable.style.display = "none";
+                emptyState.innerHTML = `<h3>Error Loading Students</h3><p>${err.message}</p>`;
+            }
+        });
+
+      } catch (error) {
+        console.error("Critical Auth Error:", error);
+        // Only sign out if the critical auth check itself failed
+        await signOut(auth);
+        window.location.href = "login.html";
+      }
+    });
+
+    /* =========================
+       LOAD ONLY ASSIGNED STUDENTS
+    ========================= */
+    async function loadStudents() {
+      const studentsRef = collection(db, "students");
+      const studentsQuery = query(studentsRef, where("TeacherId","==",currentTeacherUID));
+      const snapshot = await getDocs(studentsQuery);
+
+      studentsBody.innerHTML = "";
+
+      let activeCount = 0;
+      let awaitingCount = 0;
+
+      if (snapshot.empty) {
+        studentsTable.style.display = "none";
+        emptyState.style.display = "block";
+        totalStudentsEl.textContent = "0";
+        activeStudentsEl.textContent = "0";
+        awaitingStudentsEl.textContent = "0";
+        studentCountTextEl.textContent = "0 students";
+        return;
+      }
+
+      studentsTable.style.display = "table";
+      emptyState.style.display = "none";
+
+      snapshot.forEach((studentDoc) => {
+        const student = studentDoc.data();
+        const status = String(student.Status || "active");
+        const statusLower = status.toLowerCase();
+
+        if (statusLower === "active") activeCount++;
+        if (statusLower.includes("awaiting")) awaitingCount++;
+
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>
+            <div class="student-name">${escapeHTML(student.Name || "Unnamed Student")}</div>
+          </td>
+          <td>
+            <div class="student-email">${escapeHTML(student.Email || "Not provided")}</div>
+          </td>
+          <td>
+            <div class="contact">${escapeHTML(student.Contact || "Not provided")}</div>
+          </td>
+          <td>
+            <span class="status ${getStatusClass(status)}">${escapeHTML(status)}</span>
+          </td>
+        `;
+        studentsBody.appendChild(row);
+      });
+
+      totalStudentsEl.textContent = snapshot.size;
+      activeStudentsEl.textContent = activeCount;
+      awaitingStudentsEl.textContent = awaitingCount;
+      studentCountTextEl.textContent = `${snapshot.size} ${snapshot.size === 1 ? "student" : "students"}`;
+    }
+
+    /* =========================
+       HELPERS
+    ========================= */
+    function getStatusClass(status) {
+      const value = status.toLowerCase();
+      if (value === "active") return "active";
+      if (value.includes("awaiting")) return "awaiting";
+      return "inactive";
+    }
+
+    function escapeHTML(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+  </script>
+
+</body>
+</html>

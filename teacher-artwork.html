@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Artwork | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --muted: #777777;
+      --green: #24965f;
+      --red: #c94b4b;
+
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* =========================
+       SIDEBAR
+    ========================= */
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--black);
+      color: white;
+      padding: 28px 18px;
+      z-index: 1000;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 0 14px 30px;
+      border-bottom: 1px solid #2d2d2d;
+      margin-bottom: 22px;
+    }
+
+    .brand h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--yellow);
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav a {
+      display: block;
+      color: #bdbdbd;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      color: white;
+      background: #202020;
+    }
+
+    .nav a.active {
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 700;
+    }
+
+    .nav a.logout-link {
+      color: #ff6b6b;
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .nav a.logout-link:hover {
+      background: #2a1a1a;
+      color: #ff8888;
+    }
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+    }
+
+    /* =========================
+       TOPBAR
+    ========================= */
+
+    .topbar {
+      height: var(--topbar-height);
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 38px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .menu-button {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 25px;
+      color: var(--black);
+      padding: 5px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 900;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* =========================
+       CONTENT
+    ========================= */
+
+    .content-container {
+      padding: 42px 38px 60px;
+      max-width: 1450px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .page-header h2 {
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* =========================
+       STATS
+    ========================= */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .stat-value {
+      font-size: 29px;
+      font-weight: 600;
+    }
+
+    /* =========================
+       SUBMISSIONS
+    ========================= */
+
+    .submission-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .submission-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+    }
+
+    .submission-main {
+      min-width: 0;
+    }
+
+    .submission-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .submission-student {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .submission-date {
+      font-size: 12px;
+      color: #999999;
+    }
+
+    .submission-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .status-badge.reviewed {
+      background: #e9f6ef;
+      color: var(--green);
+    }
+
+    .status-badge.pending {
+      background: var(--yellow-light);
+      color: #8b6d00;
+    }
+
+    .review-btn {
+      padding: 10px 16px;
+      background: var(--black);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .review-btn:hover {
+      background: #333333;
+    }
+
+    /* =========================
+       EMPTY
+    ========================= */
+
+    .empty-state {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 60px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--black);
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    /* =========================
+       MODAL
+    ========================= */
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 20px 25px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 18px;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 25px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .detail-item {
+      background: #f9f9f9;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .detail-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      color: var(--black);
+      word-break: break-word;
+    }
+
+    .artwork-link-box {
+      margin-bottom: 20px;
+    }
+
+    .artwork-link {
+      display: inline-block;
+      padding: 11px 15px;
+      background: var(--black);
+      color: white;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .artwork-link:hover {
+      background: #333;
+    }
+
+    .student-note-box {
+      background: var(--yellow-light);
+      border: 1px solid #f0df9a;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .student-note-box h4 {
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .student-note {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #555;
+      white-space: pre-wrap;
+    }
+
+    .feedback-section {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .feedback-section h4 {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .mark-input {
+      width: 120px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .feedback-textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      outline: none;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .mark-input:focus,
+    .feedback-textarea:focus {
+      border-color: var(--yellow);
+    }
+
+    .save-feedback-btn {
+      padding: 11px 18px;
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .save-feedback-btn:hover {
+      background: #e6bd42;
+    }
+
+    .save-feedback-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .feedback-message {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .feedback-message.success {
+      display: block;
+      background: #e9f6ef;
+      color: var(--green);
+    }
+
+    .feedback-message.error {
+      display: block;
+      background: #fbeaea;
+      color: var(--red);
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 1000px) {
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+    @media (max-width: 768px) {
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 5px 0 20px rgba(0,0,0,0.2);
+      }
+
+      .main-wrapper {
+        margin-left: 0;
+      }
+
+      .topbar {
+        padding: 0 18px;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .content-container {
+        padding: 28px 18px 40px;
+      }
+
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .submission-card {
+        grid-template-columns: 1fr;
+      }
+
+      .submission-right {
+        justify-content: space-between;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <h2>FORM & VALUE</h2>
+      <span>Teacher Portal</span>
+    </div>
+
+    <nav class="nav">
+
+      <a href="teacher-dashboard.html">
+        Dashboard
+      </a>
+
+      <a href="teacher-students.html">
+        Students
+      </a>
+
+      <a href="teacher-assignments.html">
+        Assignments
+      </a>
+
+      <a href="teacher-meetings.html">
+        Meetings
+      </a>
+
+      <a href="teacher-messages.html">
+        Messages
+      </a>
+
+      <a href="teacher-settings.html">
+        Settings
+      </a>
+
+      <a href="#" class="logout-link" id="logoutBtn">
+        Log out
+      </a>
+
+    </nav>
+
+  </aside>
+
+
+  <!-- MAIN -->
+  <div class="main-wrapper">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div>
+        <img
+          src="logo1.PNG"
+          alt="Form & Value Academy"
+          class="header-logo-img">
+      </div>
+
+      <button
+        class="menu-button"
+        id="mobileMenu">
+        ☰
+      </button>
+
+    </header>
+
+
+    <!-- CONTENT -->
+    <main class="content-container">
+
+      <div class="page-header">
+
+        <div>
+
+          <h2>
+            Student Artwork
+          </h2>
+
+          <p>
+            Review artwork submitted by your students.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- STATS -->
+      <div class="stats">
+
+        <div class="stat">
+
+          <div class="stat-label">
+            Submissions
+          </div>
+
+          <div
+            class="stat-value"
+            id="submissionCount">
+            —
+          </div>
+
+        </div>
+
+
+        <div class="stat">
+
+          <div class="stat-label">
+            Students
+          </div>
+
+          <div
+            class="stat-value"
+            id="studentCount">
+            —
+          </div>
+
+        </div>
+
+
+        <div class="stat">
+
+          <div class="stat-label">
+            Latest
+          </div>
+
+          <div
+            class="stat-value"
+            id="latestSubmission">
+            —
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SUBMISSIONS -->
+      <div
+        class="submission-list"
+        id="submissionList">
+
+        <div class="empty-state">
+
+          <strong>
+            Loading artwork...
+          </strong>
+
+          Please wait while we fetch your students' submissions.
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- REVIEW MODAL -->
+  <div
+    class="modal-overlay"
+    id="reviewModal">
+
+    <div class="modal">
+
+      <div class="modal-header">
+
+        <h3>
+          Review Artwork
+        </h3>
+
+        <button
+          class="close-modal"
+          id="closeModal">
+          &times;
+        </button>
+
+      </div>
+
+
+      <div class="modal-body">
+
+        <div class="detail-grid">
+
+          <div class="detail-item">
+
+            <div class="detail-label">
+              Student
+            </div>
+
+            <div
+              class="detail-value"
+              id="modalStudent">
+              —
+            </div>
+
+          </div>
+
+
+          <div class="detail-item">
+
+            <div class="detail-label">
+              Assignment
+            </div>
+
+            <div
+              class="detail-value"
+              id="modalAssignment">
+              —
+            </div>
+
+          </div>
+
+
+          <div class="detail-item">
+
+            <div class="detail-label">
+              File
+            </div>
+
+            <div
+              class="detail-value"
+              id="modalFile">
+              —
+            </div>
+
+          </div>
+
+
+          <div class="detail-item">
+
+            <div class="detail-label">
+              Submitted
+            </div>
+
+            <div
+              class="detail-value"
+              id="modalSubmitted">
+              —
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ARTWORK LINK -->
+        <div class="artwork-link-box">
+
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="artwork-link"
+            id="viewArtworkLink">
+            View Artwork
+          </a>
+
+        </div>
+
+
+        <!-- STUDENT NOTE -->
+        <div
+          class="student-note-box"
+          id="studentNoteBox">
+
+          <h4>
+            Student Note
+          </h4>
+
+          <div
+            class="student-note"
+            id="modalStudentNote">
+            No note provided.
+          </div>
+
+        </div>
+
+
+        <!-- FEEDBACK -->
+        <div class="feedback-section">
+
+          <h4>
+            Teacher Feedback
+          </h4>
+
+
+          <div class="form-group">
+
+            <label
+              class="form-label"
+              for="markInput">
+              Mark /100
+            </label>
+
+            <input
+              type="number"
+              id="markInput"
+              class="mark-input"
+              min="0"
+              max="100"
+              step="1"
+              placeholder="0 - 100">
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label
+              class="form-label"
+              for="feedbackInput">
+              Teacher Feedback
+            </label>
+
+            <textarea
+              id="feedbackInput"
+              class="feedback-textarea"
+              placeholder="Write feedback for the student..."></textarea>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="save-feedback-btn"
+            id="saveFeedbackBtn">
+            Save / Update Feedback
+          </button>
+
+
+          <div
+            class="feedback-message"
+            id="feedbackMessage">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- FIREBASE -->
+  <script type="module">
+
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+
+    import {
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      query,
+      where,
+      addDoc,
+      setDoc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+
+    import {
+      auth,
+      db
+    } from "./firebase.js";
+
+
+    /* =========================
+       APPS SCRIPT
+    ========================= */
+
+    const APPS_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbzPXk82Dc2_yQIFK8qNJjhrAHAf1GKjSEUto7CHh5-5Es-dmOjk8mzKKIcPpjib0jCUTA/exec";
+
+
+    /* =========================
+       ELEMENTS
+    ========================= */
+
+    const sidebar =
+      document.getElementById(
+        "sidebar"
+      );
+
+    const overlay =
+      document.getElementById(
+        "overlay"
+      );
+
+    const mobileMenu =
+      document.getElementById(
+        "mobileMenu"
+      );
+
+    const logoutBtn =
+      document.getElementById(
+        "logoutBtn"
+      );
+
+    const submissionList =
+      document.getElementById(
+        "submissionList"
+      );
+
+    const submissionCount =
+      document.getElementById(
+        "submissionCount"
+      );
+
+    const studentCount =
+      document.getElementById(
+        "studentCount"
+      );
+
+    const latestSubmission =
+      document.getElementById(
+        "latestSubmission"
+      );
+
+
+    const reviewModal =
+      document.getElementById(
+        "reviewModal"
+      );
+
+    const closeModal =
+      document.getElementById(
+        "closeModal"
+      );
+
+    const modalStudent =
+      document.getElementById(
+        "modalStudent"
+      );
+
+    const modalAssignment =
+      document.getElementById(
+        "modalAssignment"
+      );
+
+    const modalFile =
+      document.getElementById(
+        "modalFile"
+      );
+
+    const modalSubmitted =
+      document.getElementById(
+        "modalSubmitted"
+      );
+
+    const modalStudentNote =
+      document.getElementById(
+        "modalStudentNote"
+      );
+
+    const viewArtworkLink =
+      document.getElementById(
+        "viewArtworkLink"
+      );
+
+    const markInput =
+      document.getElementById(
+        "markInput"
+      );
+
+    const feedbackInput =
+      document.getElementById(
+        "feedbackInput"
+      );
+
+    const saveFeedbackBtn =
+      document.getElementById(
+        "saveFeedbackBtn"
+      );
+
+    const feedbackMessage =
+      document.getElementById(
+        "feedbackMessage"
+      );
+
+
+    /* =========================
+       STATE
+    ========================= */
+
+    let currentTeacherUID = "";
+
+    let currentTeacherName =
+      "Teacher";
+
+    let submissions = [];
+
+    let selectedSubmission = null;
+
+
+    /* =========================
+       MOBILE MENU
+    ========================= */
+
+    mobileMenu.addEventListener(
+      "click",
+      () => {
+
+        const open =
+          sidebar.classList.contains(
+            "open"
+          );
+
+
+        if (open) {
+
+          sidebar.classList.remove(
+            "open"
+          );
+
+          overlay.classList.remove(
+            "show"
+          );
+
+          mobileMenu.textContent =
+            "☰";
+
+          document.body.style.overflow =
+            "";
+
+        } else {
+
+          sidebar.classList.add(
+            "open"
+          );
+
+          overlay.classList.add(
+            "show"
+          );
+
+          mobileMenu.textContent =
+            "×";
+
+          document.body.style.overflow =
+            "hidden";
+        }
+
+      }
+    );
+
+
+    overlay.addEventListener(
+      "click",
+      () => {
+
+        sidebar.classList.remove(
+          "open"
+        );
+
+        overlay.classList.remove(
+          "show"
+        );
+
+        mobileMenu.textContent =
+          "☰";
+
+        document.body.style.overflow =
+          "";
+
+      }
+    );
+
+
+    window.addEventListener(
+      "resize",
+      () => {
+
+        if (
+          window.innerWidth > 768
+        ) {
+
+          sidebar.classList.remove(
+            "open"
+          );
+
+          overlay.classList.remove(
+            "show"
+          );
+
+          mobileMenu.textContent =
+            "☰";
+
+          document.body.style.overflow =
+            "";
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       LOGOUT
+    ========================= */
+
+    logoutBtn.addEventListener(
+      "click",
+      async event => {
+
+        event.preventDefault();
+
+        try {
+
+          await signOut(auth);
+
+          window.location.href =
+            "login.html";
+
+        } catch (error) {
+
+          console.error(
+            "Logout error:",
+            error
+          );
+
+          alert(
+            "Unable to log out. Please try again."
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       AUTH GUARD
+    ========================= */
+
+    onAuthStateChanged(
+      auth,
+      async user => {
+
+        if (!user) {
+
+          window.location.href =
+            "login.html";
+
+          return;
+        }
+
+
+        try {
+
+          const userRef =
+            doc(
+              db,
+              "users",
+              user.uid
+            );
+
+
+          const userSnap =
+            await getDoc(
+              userRef
+            );
+
+
+          if (
+            !userSnap.exists()
+          ) {
+
+            await signOut(auth);
+
+            window.location.href =
+              "login.html";
+
+            return;
+          }
+
+
+          const userData =
+            userSnap.data();
+
+
+          const role =
+            String(
+              userData.Role || ""
+            ).toLowerCase();
+
+
+          const status =
+            String(
+              userData.Status || ""
+            ).toLowerCase();
+
+
+          if (
+            role !== "teacher" ||
+            status !== "active"
+          ) {
+
+            await signOut(auth);
+
+            window.location.href =
+              "login.html";
+
+            return;
+          }
+
+
+          if (
+            userData.MustChangePassword === true
+          ) {
+
+            window.location.href =
+              "change-password.html";
+
+            return;
+          }
+
+
+          currentTeacherUID =
+            user.uid;
+
+
+          currentTeacherName =
+            userData.Name ||
+            user.displayName ||
+            "Teacher";
+
+
+          await loadSubmissions();
+
+
+        } catch (error) {
+
+          console.error(
+            "Authentication error:",
+            error
+          );
+
+
+          submissionList.innerHTML = `
+            <div class="empty-state">
+
+              <strong>
+                Unable to load artwork.
+              </strong>
+
+              ${escapeHtml(
+                error.message ||
+                "Something went wrong."
+              )}
+
+            </div>
+          `;
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       LOAD SUBMISSIONS
+    ========================= */
+
+    async function loadSubmissions() {
+
+      submissionList.innerHTML = `
+        <div class="empty-state">
+
+          <strong>
+            Loading artwork...
+          </strong>
+
+          Please wait while we fetch your students' submissions.
+
+        </div>
+      `;
+
+
+      try {
+
+        const submissionsQuery =
+          query(
+            collection(
+              db,
+              "submissions"
+            ),
+            where(
+              "TeacherId",
+              "==",
+              currentTeacherUID
+            )
+          );
+
+
+        const snapshot =
+          await getDocs(
+            submissionsQuery
+          );
+
+
+        submissions = [];
+
+
+        snapshot.forEach(
+          submissionDoc => {
+
+            submissions.push({
+
+              id:
+                submissionDoc.id,
+
+              ...submissionDoc.data()
+
+            });
+
+          }
+        );
+
+
+        submissions.sort(
+          (a, b) => {
+
+            return (
+              getTimestampMillis(
+                b.SubmittedAt ||
+                b.CreatedAt
+              ) -
+              getTimestampMillis(
+                a.SubmittedAt ||
+                a.CreatedAt
+              )
+            );
+
+          }
+        );
+
+
+        updateStats();
+
+        renderSubmissions();
+
+
+      } catch (error) {
+
+        console.error(
+          "Submission loading error:",
+          error
+        );
+
+
+        submissionList.innerHTML = `
+          <div class="empty-state">
+
+            <strong>
+              Unable to load artwork.
+            </strong>
+
+            ${escapeHtml(
+              error.message ||
+              "Something went wrong while loading submissions."
+            )}
+
+          </div>
+        `;
+
+      }
+
+    }
+
+
+    /* =========================
+       STATS
+    ========================= */
+
+    function updateStats() {
+
+      submissionCount.textContent =
+        submissions.length;
+
+
+      const uniqueStudents =
+        new Set(
+          submissions
+            .map(
+              submission =>
+                String(
+                  submission.StudentId ||
+                  ""
+                ).trim()
+            )
+            .filter(Boolean)
+        );
+
+
+      studentCount.textContent =
+        uniqueStudents.size;
+
+
+      if (
+        submissions.length > 0
+      ) {
+
+        latestSubmission.textContent =
+          formatShortDate(
+            submissions[0].SubmittedAt ||
+            submissions[0].CreatedAt
+          );
+
+      } else {
+
+        latestSubmission.textContent =
+          "—";
+
+      }
+
+    }
+
+
+    /* =========================
+       RENDER SUBMISSIONS
+    ========================= */
+
+    function renderSubmissions() {
+
+      submissionList.innerHTML =
+        "";
+
+
+      if (
+        submissions.length === 0
+      ) {
+
+        submissionList.innerHTML = `
+          <div class="empty-state">
+
+            <strong>
+              No artwork submitted yet.
+            </strong>
+
+            Your students' artwork submissions will appear here.
+
+          </div>
+        `;
+
+        return;
+      }
+
+
+      submissions.forEach(
+        submission => {
+
+          const card =
+            document.createElement(
+              "div"
+            );
+
+
+          card.className =
+            "submission-card";
+
+
+          const studentName =
+            submission.StudentName ||
+            "Unknown Student";
+
+
+          const assignment =
+            submission.Assignment ||
+            "General Artwork";
+
+
+          const submitted =
+            submission.SubmittedAt ||
+            submission.CreatedAt;
+
+
+          const feedback =
+            String(
+              submission.Feedback ||
+              ""
+            ).trim();
+
+
+          const hasFeedback =
+            feedback !== "";
+
+
+          const badgeClass =
+            hasFeedback
+              ? "reviewed"
+              : "pending";
+
+
+          const badgeText =
+            hasFeedback
+              ? "Reviewed"
+              : "Pending";
+
+
+          card.innerHTML = `
+
+            <div class="submission-main">
+
+              <div class="submission-title">
+
+                ${escapeHtml(
+                  assignment
+                )}
+
+              </div>
+
+
+              <div class="submission-student">
+
+                Student:
+                <strong>
+                  ${escapeHtml(
+                    studentName
+                  )}
+                </strong>
+
+              </div>
+
+
+              <div class="submission-date">
+
+                Submitted:
+                ${escapeHtml(
+                  formatDate(
+                    submitted
+                  )
+                )}
+
+              </div>
+
+            </div>
+
+
+            <div class="submission-right">
+
+              <span
+                class="status-badge ${badgeClass}">
+                ${badgeText}
+              </span>
+
+
+              <button
+                type="button"
+                class="review-btn">
+
+                Review
+
+              </button>
+
+            </div>
+          `;
+
+
+          const reviewButton =
+            card.querySelector(
+              ".review-btn"
+            );
+
+
+          reviewButton.addEventListener(
+            "click",
+            () => {
+
+              openReview(
+                submission
+              );
+
+            }
+          );
+
+
+          submissionList.appendChild(
+            card
+          );
+
+        }
+      );
+
+    }
+
+
+    /* =========================
+       OPEN REVIEW
+    ========================= */
+
+    function openReview(
+      submission
+    ) {
+
+      selectedSubmission =
+        submission;
+
+
+      modalStudent.textContent =
+        submission.StudentName ||
+        "Unknown Student";
+
+
+      modalAssignment.textContent =
+        submission.Assignment ||
+        "General Artwork";
+
+
+      modalFile.textContent =
+        submission.ArtworkFile ||
+        "Artwork submission";
+
+
+      modalSubmitted.textContent =
+        formatDate(
+          submission.SubmittedAt ||
+          submission.CreatedAt
+        );
+
+
+      modalStudentNote.textContent =
+        submission.StudentNote ||
+        "No note provided.";
+
+
+      const artworkLink =
+        submission.ArtworkLink ||
+        "";
+
+
+      if (
+        artworkLink
+      ) {
+
+        viewArtworkLink.href =
+          artworkLink;
+
+        viewArtworkLink.style.display =
+          "inline-block";
+
+      } else {
+
+        viewArtworkLink.href =
+          "#";
+
+        viewArtworkLink.style.display =
+          "none";
+
+      }
+
+
+      if (
+        submission.Mark !== undefined &&
+        submission.Mark !== null &&
+        submission.Mark !== ""
+      ) {
+
+        markInput.value =
+          submission.Mark;
+
+      } else {
+
+        markInput.value =
+          "";
+
+      }
+
+
+      feedbackInput.value =
+        submission.Feedback ||
+        "";
+
+
+      feedbackMessage.className =
+        "feedback-message";
+
+
+      feedbackMessage.textContent =
+        "";
+
+
+      saveFeedbackBtn.disabled =
+        false;
+
+
+      saveFeedbackBtn.textContent =
+        "Save / Update Feedback";
+
+
+      reviewModal.classList.add(
+        "show"
+      );
+
+      document.body.style.overflow =
+        "hidden";
+
+    }
+
+
+    /* =========================
+       CLOSE REVIEW
+    ========================= */
+
+    function closeReview() {
+
+      reviewModal.classList.remove(
+        "show"
+      );
+
+      document.body.style.overflow =
+        "";
+
+      selectedSubmission =
+        null;
+
+    }
+
+
+    closeModal.addEventListener(
+      "click",
+      closeReview
+    );
+
+
+    reviewModal.addEventListener(
+      "click",
+      event => {
+
+        if (
+          event.target ===
+          reviewModal
+        ) {
+
+          closeReview();
+
+        }
+
+      }
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      event => {
+
+        if (
+          event.key ===
+          "Escape"
+        ) {
+
+          closeReview();
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       SAVE FEEDBACK
+    ========================= */
+
+    saveFeedbackBtn.addEventListener(
+      "click",
+      async () => {
+
+        if (
+          !selectedSubmission
+        ) {
+
+          return;
+
+        }
+
+
+        const submissionID =
+          selectedSubmission.id;
+
+
+        const rawMark =
+          markInput.value.trim();
+
+
+        const feedback =
+          feedbackInput.value.trim();
+
+
+        let mark = null;
+
+
+        if (
+          rawMark !== ""
+        ) {
+
+          mark =
+            Number(
+              rawMark
+            );
+
+
+          if (
+            Number.isNaN(mark) ||
+            mark < 0 ||
+            mark > 100
+          ) {
+
+            showFeedbackMessage(
+              "Please enter a valid mark between 0 and 100.",
+              "error"
+            );
+
+            return;
+
+          }
+
+        }
+
+
+        if (
+          !feedback &&
+          mark === null
+        ) {
+
+          showFeedbackMessage(
+            "Please enter a mark or feedback before saving.",
+            "error"
+          );
+
+          return;
+
+        }
+
+
+        saveFeedbackBtn.disabled =
+          true;
+
+
+        saveFeedbackBtn.textContent =
+          "Saving...";
+
+
+        try {
+
+          /* =========================
+             UPDATE SUBMISSION
+          ========================= */
+
+          const submissionRef =
+            doc(
+              db,
+              "submissions",
+              submissionID
+            );
+
+
+          await updateDoc(
+            submissionRef,
+            {
+
+              Mark:
+                mark,
+
+              Feedback:
+                feedback,
+
+              FeedbackAt:
+                serverTimestamp(),
+
+              FeedbackStatus:
+                "reviewed",
+
+              UpdatedAt:
+                serverTimestamp()
+
+            }
+          );
+
+
+          /* =========================
+             FEEDBACK HISTORY
+          ========================= */
+
+          await addDoc(
+            collection(
+              db,
+              "submissionFeedbackHistory"
+            ),
+            {
+
+              SubmissionId:
+                submissionID,
+
+              StudentId:
+                selectedSubmission.StudentId ||
+                "",
+
+              StudentName:
+                selectedSubmission.StudentName ||
+                "",
+
+              TeacherId:
+                currentTeacherUID,
+
+              TeacherName:
+                currentTeacherName,
+
+              Mark:
+                mark,
+
+              Feedback:
+                feedback,
+
+              CreatedAt:
+                serverTimestamp()
+
+            }
+          );
+
+
+          /* =========================
+             STUDENT MESSAGE
+          ========================= */
+
+          const messageId =
+            `feedback_${submissionID}`;
+
+
+          await setDoc(
+            doc(
+              db,
+              "messages",
+              messageId
+            ),
+            {
+
+              SubmissionId:
+                submissionID,
+
+              StudentId:
+                selectedSubmission.StudentId ||
+                "",
+
+              StudentName:
+                selectedSubmission.StudentName ||
+                "",
+
+              TeacherId:
+                currentTeacherUID,
+
+              TeacherName:
+                currentTeacherName,
+
+              Assignment:
+                selectedSubmission.Assignment ||
+                "General Artwork",
+
+              Mark:
+                mark,
+
+              Feedback:
+                feedback,
+
+              Type:
+                "feedback",
+
+              Read:
+                false,
+
+              CreatedAt:
+                serverTimestamp(),
+
+              UpdatedAt:
+                serverTimestamp()
+
+            },
+            {
+              merge: true
+            }
+          );
+
+
+          /* =========================
+             UPDATE LOCAL DATA
+          ========================= */
+
+          selectedSubmission.Mark =
+            mark;
+
+          selectedSubmission.Feedback =
+            feedback;
+
+          selectedSubmission.FeedbackStatus =
+            "reviewed";
+
+
+          renderSubmissions();
+
+
+          /* =========================
+             EMAIL VIA APPS SCRIPT
+          ========================= */
+
+          try {
+
+            const currentUser =
+              auth.currentUser;
+
+
+            if (
+              currentUser
+            ) {
+
+              const idToken =
+                await currentUser.getIdToken();
+
+
+              const emailPayload = {
+
+                action:
+                  "saveFeedback",
+
+                idToken:
+                  idToken,
+
+                submissionId:
+                  submissionID,
+
+                mark:
+                  mark,
+
+                feedback:
+                  feedback
+
+              };
+
+
+              fetch(
+                APPS_SCRIPT_URL,
+                {
+                  method:
+                    "POST",
+
+                  mode:
+                    "no-cors",
+
+                  headers: {
+                    "Content-Type":
+                      "text/plain;charset=utf-8"
+                  },
+
+                  body:
+                    JSON.stringify(
+                      emailPayload
+                    )
+                }
+              ).catch(
+                emailError => {
+
+                  console.warn(
+                    "Feedback email request could not be completed:",
+                    emailError
+                  );
+
+                }
+              );
+
+            }
+
+          } catch (emailError) {
+
+            console.warn(
+              "Feedback email error:",
+              emailError
+            );
+
+          }
+
+
+          showFeedbackMessage(
+            "Feedback saved successfully.",
+            "success"
+          );
+
+
+          saveFeedbackBtn.disabled =
+            false;
+
+
+          saveFeedbackBtn.textContent =
+            "Save / Update Feedback";
+
+
+        } catch (error) {
+
+          console.error(
+            "Save feedback error:",
+            error
+          );
+
+
+          saveFeedbackBtn.disabled =
+            false;
+
+
+          saveFeedbackBtn.textContent =
+            "Save / Update Feedback";
+
+
+          showFeedbackMessage(
+            error.message ||
+            "Unable to save feedback.",
+            "error"
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       FEEDBACK MESSAGE
+    ========================= */
+
+    function showFeedbackMessage(
+      message,
+      type
+    ) {
+
+      feedbackMessage.textContent =
+        message;
+
+
+      feedbackMessage.className =
+        `feedback-message ${type}`;
+
+    }
+
+
+    /* =========================
+       TIMESTAMP
+    ========================= */
+
+    function getTimestampMillis(
+      value
+    ) {
+
+      if (!value) {
+        return 0;
+      }
+
+
+      if (
+        typeof value.toMillis ===
+        "function"
+      ) {
+
+        return value.toMillis();
+
+      }
+
+
+      if (
+        typeof value.seconds ===
+        "number"
+      ) {
+
+        return (
+          value.seconds * 1000 +
+          Math.floor(
+            (value.nanoseconds || 0) /
+            1000000
+          )
+        );
+
+      }
+
+
+      if (
+        value instanceof Date
+      ) {
+
+        return value.getTime();
+
+      }
+
+
+      const parsed =
+        new Date(
+          value
+        ).getTime();
+
+
+      return Number.isNaN(
+        parsed
+      )
+        ? 0
+        : parsed;
+
+    }
+
+
+    /* =========================
+       DATE
+    ========================= */
+
+    function formatDate(
+      value
+    ) {
+
+      const milliseconds =
+        getTimestampMillis(
+          value
+        );
+
+
+      if (
+        !milliseconds
+      ) {
+
+        return "—";
+
+      }
+
+
+      const date =
+        new Date(
+          milliseconds
+        );
+
+
+      return date.toLocaleDateString(
+        "en-ZA",
+        {
+          day:
+            "numeric",
+
+          month:
+            "short",
+
+          year:
+            "numeric"
+        }
+      );
+
+    }
+
+
+    function formatShortDate(
+      value
+    ) {
+
+      const milliseconds =
+        getTimestampMillis(
+          value
+        );
+
+
+      if (
+        !milliseconds
+      ) {
+
+        return "—";
+
+      }
+
+
+      const date =
+        new Date(
+          milliseconds
+        );
+
+
+      return date.toLocaleDateString(
+        "en-ZA",
+        {
+          day:
+            "numeric",
+
+          month:
+            "short"
+        }
+      );
+
+    }
+
+
+    /* =========================
+       ESCAPE HTML
+    ========================= */
+
+    function escapeHtml(
+      value
+    ) {
+
+      return String(
+        value ?? ""
+      )
+
+        .replace(
+          /&/g,
+          "&amp;"
+        )
+
+        .replace(
+          /</g,
+          "&lt;"
+        )
+
+        .replace(
+          />/g,
+          "&gt;"
+        )
+
+        .replace(
+          /"/g,
+          "&quot;"
+        )
+
+        .replace(
+          /'/g,
+          "&#039;"
+        );
+
+    }
+
+  </script>
+
+</body>
+</html>

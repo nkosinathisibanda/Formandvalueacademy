@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Learner Guides | Form & Value Academy</title>
+
+<style>
+:root {
+  --yellow:#f2c94c;
+  --yellow-light:#fff8dc;
+  --black:#111;
+  --cream:#faf9f5;
+  --white:#fff;
+  --line:#e8e8e8;
+  --muted:#777;
+  --green:#24965f;
+  --red:#c94b4b;
+  --sidebar-width:245px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--black)}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar-width);
+  background:var(--black);color:white;padding:28px 18px;z-index:1000;
+}
+.brand{padding:0 14px 30px;border-bottom:1px solid #333;margin-bottom:22px}
+.brand h2{font-size:18px;letter-spacing:1px}
+.brand span{display:block;color:var(--yellow);font-size:11px;margin-top:5px;letter-spacing:1.5px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav a{color:#bdbdbd;padding:13px 14px;border-radius:8px;font-size:14px}
+.nav a:hover,.nav a.active{background:var(--yellow);color:var(--black);font-weight:bold}
+.main{margin-left:var(--sidebar-width);min-height:100vh}
+.topbar{height:78px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 35px;position:sticky;top:0;z-index:100}
+.logo{height:40px;width:auto}
+.menu-button{display:none;font-size:24px;background:none;border:0}
+.content{padding:38px;max-width:1250px;margin:auto}
+.welcome{margin-bottom:25px}
+.welcome h1{font-size:29px;margin-bottom:8px}
+.welcome p{font-size:14px;color:var(--muted);line-height:1.6}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;margin-bottom:22px;overflow:hidden}
+.panel-header{padding:19px 22px;border-bottom:1px solid var(--line)}
+.panel-header h2{font-size:16px}
+.panel-body{padding:22px}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}
+.field input[type="text"],.field input[type="url"],.field select{
+  width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;background:white;outline:none
+}
+.field input:focus,.field select:focus{border-color:#c4a326}
+.help{font-size:12px;color:var(--muted);line-height:1.6;margin-top:6px}
+.radio-line{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 18px}
+.radio-line label{display:flex;align-items:center;gap:8px;font-size:13px}
+.teacher-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.teacher-option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px}
+.teacher-option input{margin-top:2px}
+.teacher-option small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.button{display:inline-block;padding:12px 17px;border:0;border-radius:8px;background:var(--yellow);color:var(--black);font-size:13px;font-weight:bold}
+.button:disabled{opacity:.6;cursor:not-allowed}
+.button.secondary{background:#eee}
+.button.danger{background:#fff0f0;color:var(--red)}
+.notice{display:none;padding:13px 15px;border-radius:8px;font-size:13px;line-height:1.5;margin-bottom:18px;overflow-wrap:anywhere}
+.notice.show{display:block}
+.notice.success{background:#eaf7f0;color:#176b42}
+.notice.error{background:#fff0f0;color:#a52e2e}
+.guide{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+.guide h3{font-size:15px;margin-bottom:7px;overflow-wrap:anywhere}
+.guide p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px;overflow-wrap:anywhere}
+.guide-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.guide-actions button,.guide-actions a{font-size:12px;padding:9px 11px;border-radius:7px;border:0;font-weight:bold}
+.open-link{background:var(--yellow-light)}
+.remove-button{background:#fff0f0;color:var(--red)}
+.empty{font-size:13px;color:var(--muted);line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:900}
+.overlay.show{display:block}
+#teacherSelection[hidden]{display:none!important}
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);transition:transform .25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0}
+  .menu-button{display:block}
+  .topbar{padding:0 18px}
+  .content{padding:25px 16px}
+  .welcome h1{font-size:25px}
+  .teacher-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <h2>FORM & VALUE</h2>
+    <span>Admin Portal</span>
+  </div>
+  <nav class="nav">
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-assignment.html">Assignments</a>
+    <a href="admin-students.html">Students</a>
+    <a href="admin-teachers.html">Teachers</a>
+    <a href="admin-meetings.html">Meetings</a>
+    <a href="admin-messages.html">Messages</a>
+    <a href="admin-settings.html">Settings</a>
+  </nav>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <img src="logo1.PNG" alt="Academy Logo" class="logo">
+    <button class="menu-button" id="mobileMenu" type="button" aria-label="Open menu">☰</button>
+  </header>
+
+  <main class="content">
+    <section class="welcome">
+      <h1>Learner Guides</h1>
+      <p>Publish learning materials for all teachers or only the teachers you select.</p>
+    </section>
+
+    <div id="notice" class="notice" role="status"></div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Publish a learner guide</h2>
+      </div>
+      <div class="panel-body">
+        <form id="guideForm">
+          <div class="field">
+            <label for="guideTitle">Guide title</label>
+            <input id="guideTitle" type="text" maxlength="150"
+              placeholder="e.g. Drawing Fundamentals — Learner Guide" required>
+          </div>
+
+          <div class="field">
+            <label for="pdfUrl">PDF link</label>
+            <input id="pdfUrl" type="url" placeholder="https://..." required>
+            <p class="help">Paste a direct or shareable HTTPS link to your externally hosted PDF. The hosting provider must allow your intended users to access it.</p>
+          </div>
+
+          <div class="field">
+            <label>Who should receive this guide?</label>
+            <div class="radio-line">
+              <label>
+                <input type="radio" name="distribution" value="all" checked>
+                All active teachers
+              </label>
+              <label>
+                <input type="radio" name="distribution" value="selected">
+                Selected teachers only
+              </label>
+            </div>
+          </div>
+
+          <div id="teacherSelection" hidden>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <strong style="font-size:13px">Choose teachers</strong>
+              <button class="button secondary" id="selectAll" type="button">Select all</button>
+            </div>
+            <p class="help">Only the teachers selected here will be assigned this guide.</p>
+            <div class="teacher-list" id="teacherList">
+              <p class="empty">Loading active teachers...</p>
+            </div>
+          </div>
+
+          <button class="button" id="publishButton" type="submit">Publish guide</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Published guides</h2>
+      </div>
+      <div class="panel-body">
+        <div id="guidesList"><p class="empty">Loading guides...</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+import {
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+import {
+  collection, getDocs, doc, getDoc, setDoc, updateDoc,
+serverTimestamp, query, orderBy
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+import { auth, db } from "./firebase.js";
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const mobileMenu = document.getElementById("mobileMenu");
+const notice = document.getElementById("notice");
+const guideForm = document.getElementById("guideForm");
+const teacherList = document.getElementById("teacherList");
+const teacherSelection = document.getElementById("teacherSelection");
+const publishButton = document.getElementById("publishButton");
+const guidesList = document.getElementById("guidesList");
+
+let currentAdmin = null;
+let teachers = [];
+let ready = false;
+
+function showNotice(message, type = "error") {
+  notice.textContent = message;
+  notice.className = "notice show " + type;
+  notice.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  })[char]);
+}
+
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  overlay.classList.remove("show");
+  mobileMenu.textContent = "☰";
+  document.body.style.overflow = "";
+}
+
+mobileMenu.addEventListener("click", () => {
+  const open = sidebar.classList.toggle("open");
+  overlay.classList.toggle("show", open);
+  mobileMenu.textContent = open ? "×" : "☰";
+  document.body.style.overflow = open ? "hidden" : "";
+});
+overlay.addEventListener("click", closeSidebar);
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 768) closeSidebar();
+});
+document.querySelectorAll(".nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    if (window.innerWidth <= 768) closeSidebar();
+  });
+});
+
+document.querySelectorAll('input[name="distribution"]').forEach(radio => {
+  radio.addEventListener("change", () => {
+    teacherSelection.hidden =
+      document.querySelector('input[name="distribution"]:checked').value !== "selected";
+  });
+});
+
+document.getElementById("selectAll").addEventListener("click", () => {
+  teacherList.querySelectorAll('input[type="checkbox"]').forEach(box => {
+    box.checked = true;
+  });
+});
+
+async function loadTeachers() {
+  const snapshot = await getDocs(collection(db, "users"));
+  teachers = [];
+
+  snapshot.forEach(userDoc => {
+    const data = userDoc.data();
+    if (
+      String(data.Role || "").toLowerCase() === "teacher" &&
+      String(data.Status || "").toLowerCase() === "active"
+    ) {
+      teachers.push({
+        id: userDoc.id,
+        name: data.Name || data.name || "Teacher",
+        email: data.Email || data.email || ""
+      });
+    }
+  });
+
+  teachers.sort((a, b) => a.name.localeCompare(b.name));
+
+  if (!teachers.length) {
+    teacherList.innerHTML = '<p class="empty">No active teachers were found.</p>';
+    return;
+  }
+
+  teacherList.innerHTML = teachers.map(teacher => `
+    <label class="teacher-option">
+      <input type="checkbox" value="${escapeHTML(teacher.id)}">
+      <span>
+        <strong>${escapeHTML(teacher.name)}</strong>
+        ${teacher.email ? `<small>${escapeHTML(teacher.email)}</small>` : ""}
+      </span>
+    </label>
+  `).join("");
+}
+
+function getSelectedTeacherIds() {
+  return [...teacherList.querySelectorAll('input[type="checkbox"]:checked')]
+    .map(input => input.value);
+}
+
+guideForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!ready || !currentAdmin) {
+    showNotice("Admin access has not been verified. Refresh and try again.");
+    return;
+  }
+
+  const title = document.getElementById("guideTitle").value.trim();
+  const pdfUrl = document.getElementById("pdfUrl").value.trim();
+  const distribution =
+    document.querySelector('input[name="distribution"]:checked').value;
+
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(pdfUrl);
+  } catch {
+    showNotice("Enter a valid PDF link.");
+    return;
+  }
+
+  if (parsedUrl.protocol !== "https:") {
+    showNotice("For safety, the PDF link must start with https://");
+    return;
+  }
+
+  const teacherIds = distribution === "all" ? [] : getSelectedTeacherIds();
+
+  if (distribution === "selected" && teacherIds.length === 0) {
+    showNotice("Select at least one teacher, or choose All active teachers.");
+    return;
+  }
+
+  publishButton.disabled = true;
+  publishButton.textContent = "Publishing...";
+
+  try {
+    await setDoc(doc(db, "learnerGuides", "current"), {
+  Title: title,
+  PdfUrl: pdfUrl,
+  Distribution: distribution,
+  TeacherIds: teacherIds,
+  Active: true,
+  CreatedBy: currentAdmin.uid,
+  CreatedByName: currentAdmin.name,
+  CreatedAt: serverTimestamp(),
+  UpdatedAt: serverTimestamp()
+});
+
+    guideForm.reset();
+    teacherSelection.hidden = true;
+    showNotice("Guide published. Access will depend on the guide permissions and Firestore rules.", "success");
+    await loadGuides();
+  } catch (error) {
+    console.error("Publish guide error:", error);
+    showNotice("The guide could not be published. Check your Firestore rules and try again.");
+  } finally {
+    publishButton.disabled = false;
+    publishButton.textContent = "Publish guide";
+  }
+});
+
+async function loadGuides() {
+  try {
+    const snapshot = await getDocs(
+      query(collection(db, "learnerGuides"), orderBy("CreatedAt", "desc"))
+    );
+
+    if (snapshot.empty) {
+      guidesList.innerHTML = '<p class="empty">No learner guides have been published yet.</p>';
+      return;
+    }
+
+    guidesList.innerHTML = "";
+
+    snapshot.forEach(guideDoc => {
+      const guide = guideDoc.data();
+      const isActive = guide.Active !== false;
+      const distributionText = guide.Distribution === "all"
+        ? "Assigned to all active teachers"
+        : `Assigned to ${Array.isArray(guide.TeacherIds) ? guide.TeacherIds.length : 0} selected teacher(s)`;
+
+      const card = document.createElement("article");
+      card.className = "guide";
+      card.innerHTML = `
+        <h3>${escapeHTML(guide.Title || "Untitled guide")}</h3>
+        <p>${escapeHTML(distributionText)}<br>
+        Status: <strong>${isActive ? "Published" : "Unpublished"}</strong></p>
+        <div class="guide-actions">
+          <a class="open-link" href="${escapeHTML(guide.PdfUrl || "#")}"
+             target="_blank" rel="noopener noreferrer">Open PDF</a>
+          <button class="remove-button" type="button">
+            ${isActive ? "Unpublish guide" : "Republish guide"}
+          </button>
+        </div>
+      `;
+
+      card.querySelector("button").addEventListener("click", async () => {
+        const nextActive = !isActive;
+        if (!confirm(`${nextActive ? "Republish" : "Unpublish"} this guide?`)) return;
+
+        try {
+          await updateDoc(doc(db, "learnerGuides", guideDoc.id), {
+            Active: nextActive,
+            UpdatedAt: serverTimestamp()
+          });
+          showNotice(`Guide ${nextActive ? "republished" : "unpublished"}.`, "success");
+          await loadGuides();
+        } catch (error) {
+          console.error("Guide update error:", error);
+          showNotice("Could not update the guide. Check your Firestore rules.");
+        }
+      });
+
+      guidesList.appendChild(card);
+    });
+  } catch (error) {
+    console.error("Load guides error:", error);
+    guidesList.innerHTML = '<p class="empty">Guides could not be loaded. Check your Firestore rules.</p>';
+  }
+}
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  try {
+    const userSnap = await getDoc(doc(db, "users", user.uid));
+
+    if (!userSnap.exists()) {
+      await signOut(auth);
+      window.location.href = "login.html";
+      return;
+    }
+
+    const data = userSnap.data();
+    const role = String(data.Role || "").toLowerCase();
+    const status = String(data.Status || "").toLowerCase();
+
+    if (role !== "admin" || status !== "active") {
+      await signOut(auth);
+      window.location.href = "login.html";
+      return;
+    }
+
+    currentAdmin = {
+      uid: user.uid,
+      name: data.Name || data.name || "Administrator"
+    };
+
+    await loadTeachers();
+    await loadGuides();
+    ready = true;
+  } catch (error) {
+    console.error("Admin verification error:", error);
+    showNotice("Admin access or page data could not be verified. Check your connection and Firestore permissions.");
+  }
+});
+</script>
+</body>
+</html>

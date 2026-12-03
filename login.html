@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | Form & Value Academy</title>
+
+<meta name="theme-color" content="#faf9f5">
+
+<style>
+:root {
+  --black: #171717;
+  --yellow: #f2c94c;
+  --cream: #faf9f5;
+  --white: #ffffff;
+  --muted: #777;
+  --border: #e9e7e0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--black);
+  font-family: Arial, Helvetica, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+}
+
+.page {
+  width: 100%;
+  max-width: 440px;
+  animation: appear .7s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BACK BUTTON */
+
+.back {
+  position: fixed;
+  top: 28px;
+  left: 30px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: #555;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.back:hover {
+  color: var(--black);
+  transform: translateX(-3px);
+}
+
+/* LOGIN CARD */
+
+.card {
+  background: var(--white);
+  border: 1px solid #efede7;
+  border-radius: 17px;
+  padding: 42px 38px 35px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.045);
+}
+
+/* BRAND */
+
+.brand {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.logo {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  margin-bottom: 17px;
+}
+
+.brand-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.1px;
+}
+
+.brand-line {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: #9b7920;
+  margin-top: 9px;
+}
+
+/* INTRO */
+
+.intro {
+  margin-bottom: 28px;
+}
+
+.intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 31px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.intro p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* FORM */
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+input {
+  width: 100%;
+  height: 49px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--black);
+  background: #fff;
+  outline: none;
+  transition: .2s;
+}
+
+input:focus {
+  border-color: #c59e29;
+  box-shadow: 0 0 0 3px rgba(242,201,76,.14);
+}
+
+input::placeholder {
+  color: #aaa;
+}
+
+.password-input {
+  padding-right: 70px;
+}
+
+.show-password {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: #777;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* OPTIONS */
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px 0 25px;
+  gap: 10px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #666;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--black);
+  cursor: pointer;
+}
+
+.forgot {
+  color: #9b7920;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* BUTTON */
+
+.login-btn {
+  width: 100%;
+  height: 49px;
+  background: var(--black);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.login-btn:hover {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+.login-btn:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* LOADING */
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  display: none;
+}
+
+.login-btn.loading .spinner {
+  display: block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* MESSAGES */
+
+.message {
+  display: none;
+  margin-bottom: 18px;
+  padding: 12px 13px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.message.error {
+  display: block;
+  background: #fff1f0;
+  color: #b42318;
+  border: 1px solid #f5d0cd;
+}
+
+.message.success {
+  display: block;
+  background: #effaf1;
+  color: #26743b;
+  border: 1px solid #d4ead9;
+}
+
+/* FOOTER */
+
+.card-footer {
+  border-top: 1px solid #f0eee8;
+  margin-top: 30px;
+  padding-top: 22px;
+  text-align: center;
+}
+
+.card-footer p {
+  color: #777;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.card-footer strong {
+  color: var(--black);
+}
+
+.bottom-note {
+  text-align: center;
+  margin-top: 23px;
+  color: #999;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 500px) {
+  body {
+    padding: 65px 17px 30px;
+  }
+
+  .back {
+    top: 20px;
+    left: 20px;
+  }
+
+  .card {
+    padding: 35px 25px 29px;
+  }
+
+  .intro h1 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back">
+  <span>←</span>
+  <span>Back to website</span>
+</a>
+
+<main class="page">
+
+  <section class="card">
+
+    <div class="brand">
+      <img src="logo1.PNG" alt="Form & Value Academy logo" class="logo"
+           onerror="this.style.display='none'">
+
+      <div class="brand-name">Form & Value Academy</div>
+      <div class="brand-line">Learner's Portal</div>
+    </div>
+
+    <div class="intro">
+      <h1></h1>
+      <p>Sign in to continue your creative journey and access your learning portal.</p>
+    </div>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <form id="loginForm">
+
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email address"
+          autocomplete="username"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            class="password-input"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button type="button" class="show-password" id="togglePassword">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <div class="options">
+        <label class="remember">
+          <input type="checkbox" id="rememberMe">
+          Remember me
+        </label>
+
+        <a href="#" class="forgot" id="forgotPassword">
+          Forgot password?
+        </a>
+      </div>
+
+      <button type="submit" class="login-btn" id="loginBtn">
+        <span class="spinner"></span>
+        <span id="buttonText">Sign in to portal</span>
+      </button>
+
+    </form>
+
+    <div class="card-footer">
+      <p>
+        Don't have an account yet?<br>
+        <strong> submit application to access classes.</strong>
+      </p>
+    </div>
+
+  </section>
+
+  <div class="bottom-note">
+    FORM & VALUE ACADEMY · ONLINE DRAWING ACADEMY
+  </div>
+
+</main>
+
+<script type="module">
+import {
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+import {
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+import { auth, db } from "./firebase.js";
+
+
+const loginForm = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const rememberMe = document.getElementById("rememberMe");
+const loginBtn = document.getElementById("loginBtn");
+const buttonText = document.getElementById("buttonText");
+const message = document.getElementById("message");
+
+
+// MESSAGE HANDLER
+
+function showMessage(text, type = "error") {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+function clearMessage() {
+  message.textContent = "";
+  message.className = "message";
+}
+
+
+// LOADING STATE
+
+function setLoading(loading) {
+  loginBtn.disabled = loading;
+  loginBtn.classList.toggle("loading", loading);
+  buttonText.textContent = loading ? "Signing in..." : "Sign in to portal";
+}
+
+
+// PASSWORD VISIBILITY
+
+document.getElementById("togglePassword").addEventListener("click", () => {
+  const isPassword = passwordInput.type === "password";
+
+  passwordInput.type = isPassword ? "text" : "password";
+
+  document.getElementById("togglePassword").textContent =
+    isPassword ? "Hide" : "Show";
+});
+
+
+// LOGIN
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearMessage();
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    showMessage("Please enter your email address and password.");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+
+    await setPersistence(
+      auth,
+      rememberMe.checked
+        ? browserLocalPersistence
+        : browserSessionPersistence
+    );
+
+    const userCredential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const user = userCredential.user;
+
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
+
+    if (!userSnap.exists()) {
+      await auth.signOut();
+      showMessage("Your account profile could not be found. Please contact the academy.");
+      return;
+    }
+
+    const userData = userSnap.data();
+
+    const role = String(userData.Role || "").toLowerCase().trim();
+    const status = String(userData.Status || "").toLowerCase().trim();
+
+    if (status !== "active") {
+      await auth.signOut();
+
+      if (status === "inactive") {
+        showMessage("Your account is currently inactive. Please contact the academy.");
+      } else {
+        showMessage("Your account is awaiting approval. Please wait for the academy team.");
+      }
+
+      return;
+    }
+
+    // FORCE PASSWORD CHANGE
+
+    if (userData.MustChangePassword === true) {
+      window.location.href = "change-password.html";
+      return;
+    }
+
+    // ROLE REDIRECTS
+
+    if (role === "admin") {
+      window.location.href = "admin-dashboard.html";
+
+    } else if (role === "teacher") {
+      window.location.href = "teacher-dashboard.html";
+
+    } else if (role === "student") {
+      window.location.href = "student-dashboard.html";
+
+    } else {
+      await auth.signOut();
+      showMessage("Your account role is not recognised. Please contact the academy.");
+    }
+
+  } catch (error) {
+
+    console.error("Login error:", error);
+
+    const errorMessages = {
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/user-disabled": "This account has been disabled.",
+      "auth/invalid-credential": "Incorrect email address or password.",
+      "auth/too-many-requests": "Too many attempts. Please try again later.",
+      "auth/network-request-failed": "Network error. Check your internet connection."
+    };
+
+    showMessage(
+      errorMessages[error.code] ||
+      "Unable to sign in. Please try again."
+    );
+
+  } finally {
+    setLoading(false);
+  }
+});
+
+
+// PASSWORD RESET
+
+document.getElementById("forgotPassword").addEventListener("click", async (event) => {
+  event.preventDefault();
+  clearMessage();
+
+  const email = emailInput.value.trim();
+
+  if (!email) {
+    showMessage("Enter your email address first to reset your password.");
+    emailInput.focus();
+    return;
+  }
+
+  const resetLink = document.getElementById("forgotPassword");
+
+  resetLink.style.pointerEvents = "none";
+  resetLink.style.opacity = ".5";
+
+  try {
+    await sendPasswordResetEmail(auth, email);
+
+    showMessage(
+      "If an account exists for that email, a password reset link will be sent.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("Password reset error:", error);
+
+    if (error.code === "auth/invalid-email") {
+      showMessage("Please enter a valid email address.");
+    } else {
+      showMessage(
+        "If an account exists for that email, a password reset link will be sent.",
+        "success"
+      );
+    }
+
+  } finally {
+    resetLink.style.pointerEvents = "";
+    resetLink.style.opacity = "";
+  }
+});
+
+</script>
+
+</body>
+</html>

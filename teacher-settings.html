@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --green: #24965f;
+      --red: #c94b4b;
+      --muted: #777777;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      
+      /* Sidebar Colors */
+      --sidebar-bg: #111111;       
+      --sidebar-text: #bdbdbd;     
+      --sidebar-hover: #202020;    
+      --sidebar-active-bg: #f2c94c;
+      --sidebar-accent: #f2c94c;   
+      
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden; 
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; font-family: inherit; }
+    input, textarea, select { font-family: inherit; }
+
+    /* =========================
+       SIDEBAR STYLES
+    ========================= */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--black);
+      color: white;
+      padding: 28px 18px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 0 14px 30px;
+      border-bottom: 1px solid #2d2d2d;
+      margin-bottom: 22px;
+    }
+
+    .brand h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--yellow);
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav a {
+      color: #bdbdbd;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      color: white;
+      background: #202020;
+    }
+
+    .nav a.active {
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 700;
+    }
+
+    /* LOGOUT BUTTON STYLE (Now inside Nav) */
+    .nav a.logout-link {
+      color: #ff6b6b; /* Reddish tint for logout */
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .nav a.logout-link:hover {
+      background: #2a1a1a;
+      color: #ff8888;
+    }
+
+    /* =========================
+       HEADER & MAIN LAYOUT
+    ========================= */
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* STATIC HEADER */
+    .topbar {
+      height: var(--topbar-height);
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between; /* Space between Left (Logo) and Right (Menu) */
+      padding: 0 38px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* LEFT SIDE: ONLY LOGO */
+    .topbar-left-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* RIGHT SIDE: MENU BUTTON ONLY */
+    .topbar-right-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-button {
+      display: none; /* Hidden on desktop by default */
+      font-size: 24px;
+      color: var(--black);
+      padding: 5px;
+    }
+
+    /* Overlay for Mobile */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 900;
+    }
+    .overlay.show { display: block; }
+
+    /* Content Area */
+    .content {
+      padding: 42px 38px 60px;
+      max-width: 900px; /* Narrower for settings forms */
+    }
+
+
+    /* ==========================================
+       SETTINGS SPECIFIC STYLES
+    ========================================== */
+
+    .page-header {
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: #8b7200;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(30px, 4vw, 43px);
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+
+    .page-header p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+    .card-header {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+      background: #fcfcfc;
+    }
+
+    .card-header h2 {
+      font-size: 18px;
+      color: var(--black);
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      transition: 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(242, 201, 76, 0.15);
+    }
+
+    .form-input:disabled {
+      background: #f5f5f5;
+      color: #999;
+      cursor: not-allowed;
+    }
+
+    .btn-save {
+      background: var(--black);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      border: none;
+    }
+
+    .btn-save:hover {
+      background: #2a2a2a;
+    }
+
+    .btn-secondary {
+      background: #eee;
+      color: var(--black);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      border: none;
+      margin-left: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #ddd;
+    }
+
+    .alert {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 9px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert.success {
+      background: #e7f5ed;
+      color: var(--green);
+      border: 1px solid #b9dfc9;
+    }
+
+    .alert.error {
+      background: #f8e7e7;
+      color: var(--red);
+      border: 1px solid #e8bcbc;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-key {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .info-value {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--black);
+    }
+
+    @media (max-width: 850px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 5px 0 15px rgba(0,0,0,0.2); }
+      .main-wrapper { margin-left: 0; }
+      .menu-button { display: block; }
+      .topbar { padding: 0 18px; }
+      .content { padding: 32px 20px 50px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>FORM & VALUE</h2>
+      <span>Teacher Portal</span>
+    </div>
+
+    <nav class="nav">
+      <a href="teacher-dashboard.html">Dashboard</a>
+      <a href="teacher-students.html">Students</a>
+      <a href="teacher-assignments.html">Assignments</a>
+      <a href="teacher-meetings.html">Meetings</a>
+      <a href="teacher-messages.html">Messages</a>
+      <a href="teacher-settings.html" class="active">Settings</a>
+      
+      <!-- LOGOUT IS NOW HERE, DIRECTLY UNDER SETTINGS -->
+      <a href="#" class="logout-link" id="logoutBtn">Log out</a>
+    </nav>
+  </aside>  
+  
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper" id="mainWrapper">
+
+    <!-- TOPBAR (STATIC) -->
+    <header class="topbar">
+      
+      <!-- LEFT GROUP: ONLY LOGO -->
+      <div class="topbar-left-group">
+        <img src="logo1.PNG" alt="Academy Logo" class="header-logo-img">
+      </div>
+
+      <!-- RIGHT GROUP: MENU BUTTON -->
+      <div class="topbar-right-group">
+        <button class="menu-button" id="mobileMenu">☰</button>
+      </div>
+
+    </header>
+
+    <!-- CONTENT AREA -->
+    <section class="content">
+
+      <!-- PAGE HEADING -->
+      <div class="page-header">
+        <div class="eyebrow">Teacher Portal</div>
+        <h1>Account Settings</h1>
+        <p>Manage your personal information and security preferences.</p>
+      </div>
+
+      <!-- ALERT BOXES -->
+      <div class="alert success" id="successAlert"></div>
+      <div class="alert error" id="errorAlert"></div>
+
+      <!-- PROFILE SECTION -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Profile Information</h2>
+        </div>
+        <div class="card-body">
+          <div class="info-row">
+            <span class="info-key">Full Name</span>
+            <span class="info-value" id="displayName">Loading...</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Email Address</span>
+            <span class="info-value" id="displayEmail">Loading...</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Role</span>
+            <span class="info-value">Teacher</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Status</span>
+            <span class="info-value" id="displayStatus">Active</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASSWORD SECTION -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Change Password</h2>
+        </div>
+        <div class="card-body">
+          <form id="passwordForm">
+            <div class="form-group">
+              <label class="form-label">Current Password</label>
+              <input type="password" id="currentPassword" class="form-input" placeholder="Enter current password" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input type="password" id="newPassword" class="form-input" placeholder="Min 6 characters" minlength="6" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Confirm New Password</label>
+              <input type="password" id="confirmPassword" class="form-input" placeholder="Re-enter new password" required>
+            </div>
+
+            <div style="margin-top: 20px;">
+              <button type="submit" class="btn-save" id="updatePassBtn">Update Password</button>
+              <button type="reset" class="btn-secondary">Clear</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </section>
+
+  </div> <!-- End Main Wrapper -->
+
+  <!-- JAVASCRIPT -->
+<script type="module">
+
+    import {
+      auth,
+      db
+    } from "./firebase.js";
+
+    import {
+      onAuthStateChanged,
+      signOut,
+      updatePassword,
+      reauthenticateWithCredential,
+      EmailAuthProvider
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+    /* ELEMENTS */
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    const displayNameEl = document.getElementById("displayName");
+    const displayEmailEl = document.getElementById("displayEmail");
+    const displayStatusEl = document.getElementById("displayStatus");
+    
+    const successAlert = document.getElementById("successAlert");
+    const errorAlert = document.getElementById("errorAlert");
+    
+    const passwordForm = document.getElementById("passwordForm");
+    const currentPasswordInput = document.getElementById("currentPassword");
+    const newPasswordInput = document.getElementById("newPassword");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+    const updatePassBtn = document.getElementById("updatePassBtn");
+
+    let currentUser = null;
+
+    /* =========================
+       MOBILE MENU LOGIC
+    ========================= */
+
+    function toggleSidebar() {
+      const isOpen = sidebar.classList.contains("open");
+      if (isOpen) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+      } else {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+        mobileMenu.textContent = "×";
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    mobileMenu.addEventListener("click", toggleSidebar);
+    
+    overlay.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close menu when clicking nav links
+    document.querySelectorAll(".nav a").forEach(link => {
+        link.addEventListener("click", () => {
+             if(window.innerWidth <= 768) {
+                 sidebar.classList.remove("open");
+                 overlay.classList.remove("show");
+                 mobileMenu.textContent = "☰";
+                 document.body.style.overflow = '';
+             }
+        });
+    });
+
+    /* =========================
+       LOGOUT LOGIC
+    ========================= */
+    if(logoutBtn) {
+        logoutBtn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            try {
+                await signOut(auth);
+                window.location.href = "login.html";
+            } catch (error) {
+                console.error(error);
+            }
+        });
+    }
+
+    /* =========================
+       HELPERS
+    ========================= */
+    
+    // Helper to show alerts reliably
+    function showAlert(message, type) {
+      const el = type === 'success' ? successAlert : errorAlert;
+      const other = type === 'success' ? errorAlert : successAlert;
+      
+      // Hide the other one first
+      other.classList.remove('show');
+      
+      // Set content and show
+      el.textContent = message;
+      el.classList.add('show');
+      
+      // Auto-hide after 5 seconds
+      setTimeout(() => {
+        el.classList.remove('show');
+      }, 5000);
+    }
+
+    // Helper to reset button state
+    function resetButtonState(originalText = "Update Password") {
+        updatePassBtn.disabled = false;
+        updatePassBtn.textContent = originalText;
+        updatePassBtn.style.backgroundColor = ""; // Reset to default black
+        updatePassBtn.style.color = "";
+    }
+
+    /* =========================
+       AUTH GUARD & LOAD DATA
+    ========================= */
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      currentUser = user;
+
+      try {
+        // Fetch User Profile from Firestore
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+           await signOut(auth);
+           window.location.href = "login.html";
+           return;
+        }
+
+        const userData = userSnap.data();
+        
+        // Verify Teacher Role
+        const role = String(userData.Role || "").toLowerCase();
+        const status = String(userData.Status || "").toLowerCase();
+
+        if (role !== "teacher" || status !== "active") {
+          await signOut(auth);
+          window.location.href = "login.html";
+          return;
+        }
+
+        // Populate UI
+        displayNameEl.textContent = userData.Name || user.displayName || "Teacher";
+        displayEmailEl.textContent = user.email || "N/A";
+        displayStatusEl.textContent = userData.Status || "Active";
+
+      } catch (error) {
+        console.error("Error loading profile:", error);
+        showAlert("Could not load profile data.", "error");
+      }
+    });
+
+    /* =========================
+       CHANGE PASSWORD LOGIC (VISUAL FEEDBACK ADDED)
+    ========================= */
+    passwordForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      
+      const currentPwd = currentPasswordInput.value.trim();
+      const newPwd = newPasswordInput.value.trim();
+      const confirmPwd = confirmPasswordInput.value.trim();
+
+      // Basic Validation
+      if (!currentPwd || !newPwd || !confirmPwd) {
+        showAlert("Please fill in all fields.", "error");
+        return;
+      }
+
+      if (newPwd !== confirmPwd) {
+        showAlert("New passwords do not match.", "error");
+        return;
+      }
+
+      if (newPwd.length < 6) {
+        showAlert("Password must be at least 6 characters long.", "error");
+        return;
+      }
+
+      if (currentPwd === newPwd) {
+         showAlert("New password cannot be the same as current password.", "error");
+         return;
+      }
+
+      // --- START PROCESSING ---
+      updatePassBtn.disabled = true;
+      updatePassBtn.textContent = "Verifying..."; 
+      updatePassBtn.style.backgroundColor = "#333"; // Dark grey while working
+
+      try {
+        console.log("Step 1: Re-authenticating user...");
+        
+        // Safety Check: Ensure email exists before creating credential
+        if (!currentUser.email) {
+            throw new Error("User email not found.");
+        }
+
+        // Step 1: Re-authenticate user with current password
+        const credential = EmailAuthProvider.credential(currentUser.email, currentPwd);
+        await reauthenticateWithCredential(currentUser, credential);
+
+        console.log("Step 2: Updating password...");
+        updatePassBtn.textContent = "Updating..."; 
+
+        // Step 2: Update password
+        await updatePassword(currentUser, newPwd);
+
+        console.log("Success!");
+        
+        // --- SUCCESS VISUAL FEEDBACK ---
+        // 1. Change Button to Green "Saved!"
+        updatePassBtn.textContent = "✓ Password Updated!";
+        updatePassBtn.style.backgroundColor = "var(--green)"; // Turn green
+        updatePassBtn.style.color = "white";
+        
+        // 2. Show Success Alert Box
+        showAlert("Your password has been changed successfully.", "success");
+        
+        // 3. Clear Form Fields
+        passwordForm.reset();
+
+        // 4. Wait 3 seconds then reset button back to normal
+        setTimeout(() => {
+            resetButtonState("Update Password");
+        }, 3000);
+
+      } catch (error) {
+        console.error("Password update error details:", error);
+        
+        let errorMessage = "Failed to update password.";
+
+        if (error.code === 'auth/wrong-password') {
+          errorMessage = "Current password is incorrect.";
+        } else if (error.code === 'auth/requires-recent-login') {
+          errorMessage = "Security check failed. Please log out and log back in, then try again.";
+        } else if (error.code === 'auth/user-not-found') {
+          errorMessage = "User account not found.";
+        } else if (error.code === 'auth/too-many-requests') {
+          errorMessage = "Too many attempts. Please wait a minute and try again.";
+        } else {
+          errorMessage = "Unexpected error: " + error.message;
+        }
+
+        showAlert(errorMessage, "error");
+        
+        // Reset button on error
+        resetButtonState("Update Password");
+      } 
+    });
+
+  </script>
+
+</body>
+</html>

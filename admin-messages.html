@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --muted: #777777;
+      --green: #24965f;
+      --red: #c94b4b;
+      
+      /* Sidebar Colors */
+      --sidebar-bg: #111111;       
+      --sidebar-text: #bdbdbd;     
+      --sidebar-hover: #202020;    
+      --sidebar-active-bg: #f2c94c;
+      --sidebar-accent: #f2c94c;   
+      
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden; 
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; font-family: inherit; }
+    input, select, textarea { font-family: inherit; }
+
+    /* ========================= SIDEBAR STYLES ========================= */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--black);
+      color: white;
+      padding: 28px 18px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 0 14px 30px;
+      border-bottom: 1px solid #2d2d2d;
+      margin-bottom: 22px;
+    }
+
+    .brand h2 { font-size: 18px; letter-spacing: 1px; }
+    .brand span {
+      display: block;
+      color: var(--yellow);
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .nav a {
+      color: #bdbdbd;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover { color: white; background: #202020; }
+    .nav a.active { color: var(--black); background: var(--yellow); font-weight: 700; }
+
+    /* LOGOUT BUTTON STYLE (Last option in Nav) */
+    .nav a.logout-link {
+      color: #ff6b6b;
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .nav a.logout-link:hover { background: #2a1a1a; color: #ff8888; }
+
+    /* ========================= HEADER & MAIN LAYOUT ========================= */
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--topbar-height);
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 38px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left-group { display: flex; align-items: center; }
+    .header-logo-img { height: 40px; width: auto; object-fit: contain; }
+    .topbar-right-group { display: flex; align-items: center; }
+
+    .menu-button {
+      display: none;
+      font-size: 24px;
+      color: var(--black);
+      padding: 5px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 900;
+    }
+    .overlay.show { display: block; }
+
+    .content-container {
+      padding: 42px 38px 60px;
+      max-width: 1450px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ========================= CONTENT STYLES ========================= */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .page-header h2 { font-size: 30px; margin-bottom: 7px; font-weight: 600; }
+    .page-header p { color: var(--muted); font-size: 14px; }
+    .page-header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .send-message-btn {
+      background: var(--black);
+      color: white;
+      border-radius: 9px;
+      padding: 11px 17px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+    .send-message-btn:hover { background: var(--yellow); color: var(--black); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+    .stat-value { font-size: 30px; font-weight: 700; }
+
+    .toolbar {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .search-box { position: relative; flex: 1; max-width: 450px; }
+    .search-box input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(242,201,76,0.15);
+    }
+
+    .filter-select {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      background: white;
+      outline: none;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card-header { padding: 22px 24px; border-bottom: 1px solid var(--line); }
+    .card-header h2 { font-size: 18px; }
+    .card-header p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+
+    th {
+      text-align: left;
+      padding: 14px 18px;
+      background: #fafafa;
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 17px 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      vertical-align: middle;
+    }
+    tr:hover td { background: #fffdf4; }
+
+    .sender-name { font-weight: 700; color: var(--black); }
+    .recipient-name { color: #444; }
+    .message-preview {
+      max-width: 250px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #555;
+    }
+    .date-main { font-weight: 600; }
+    .time { color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .btn-black { background: var(--black); color: white; }
+    .btn-black:hover { background: #292929; }
+    .btn-danger { background: #fff0f0; color: var(--red); }
+    .btn-danger:hover { background: #ffe0e0; }
+    .actions { display: flex; gap: 7px; }
+
+    .empty, .loading { padding: 55px 20px; text-align: center; color: var(--muted); }
+    .empty strong, .loading strong { display: block; color: var(--black); margin-bottom: 7px; font-size: 16px; }
+
+    .alert {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .alert.show { display: block; }
+    .alert.success { background: #edf8f2; color: var(--green); }
+    .alert.error { background: #fff0f0; color: var(--red); }
+
+    /* ========================= MODALS ========================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+    .modal-backdrop.show { display: flex; }
+
+    .modal, .send-modal {
+      width: 100%;
+      max-width: 570px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 20px 70px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 15px;
+    }
+    .modal-header h2 { font-size: 21px; }
+    .modal-header p { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+    .close-btn {
+      border: none;
+      background: #f4f4f4;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .modal-body { margin-bottom: 24px; }
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .modal-meta strong { color: var(--black); }
+    .modal-text {
+      background: #fafafa;
+      padding: 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #333;
+      white-space: pre-wrap;
+    }
+
+    .modal-footer, .send-modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .send-form-group { margin-bottom: 17px; }
+    .send-form-group label {
+      display: block;
+      color: var(--black);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .send-form-group select,
+    .send-form-group input,
+    .send-form-group textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      outline: none;
+      background: white;
+    }
+    .send-form-group select:focus,
+    .send-form-group input:focus,
+    .send-form-group textarea:focus {
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(242,201,76,0.15);
+    }
+    .send-form-group textarea { min-height: 150px; resize: vertical; }
+
+    .recipient-notice {
+      display: none;
+      background: var(--yellow-light);
+      border: 1px solid var(--yellow);
+      color: var(--black);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 17px;
+    }
+    .recipient-notice.show { display: block; }
+
+    .btn-cancel { background: #f4f4f4; color: var(--black); }
+    .btn-cancel:hover { background: #e9e9e9; }
+    .btn-send { background: var(--black); color: white; }
+    .btn-send:hover { background: var(--yellow); color: var(--black); }
+    .btn-send:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ========================= RESPONSIVE ========================= */
+    @media (max-width: 1100px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 5px 0 15px rgba(0,0,0,0.2); }
+      .main-wrapper { margin-left: 0; }
+      .menu-button { display: block; }
+      
+      .topbar { padding: 0 18px; }
+      .content-container { padding: 28px 18px 40px; }
+      
+      .page-header { flex-direction: column; align-items: flex-start; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .search-box { max-width: none; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>FORM & VALUE</h2>
+      <span>Admin Portal</span>
+    </div>
+
+    <nav class="nav">
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-assignment.html">Assignments</a>
+      <a href="admin-students.html">Students</a>
+      <a href="admin-teachers.html">Teachers</a>
+      <a href="admin-meetings.html">Meetings</a>
+      <a href="admin-messages.html" class="active">Messages</a>
+      <a href="admin-settings.html">Settings</a>
+      
+      <!-- LOGOUT IS THE LAST OPTION IN NAV -->
+      <a href="#" class="logout-link" id="logoutBtn">Log out</a>
+    </nav>
+  </aside>  
+  
+  <!-- MAIN WRAPPER -->
+  <div class="main-wrapper" id="mainWrapper">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left-group">
+        <img src="logo1.PNG" alt="Academy Logo" class="header-logo-img">
+      </div>
+      <div class="topbar-right-group">
+        <button class="menu-button" id="mobileMenu">☰</button>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <section class="content-container">
+
+      <div class="alert" id="alert"></div>
+
+      <div class="page-header">
+        <div>
+          <h2>Messages</h2>
+          <p>Monitor and manage all communication between teachers and students.</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="send-message-btn" id="openSendModal">Send Message</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Total Messages</div>
+          <div class="stat-value" id="totalMessages">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">From Teachers</div>
+          <div class="stat-value" id="teacherMessages">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">From Students</div>
+          <div class="stat-value" id="studentMessages">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Today</div>
+          <div class="stat-value" id="todayMessages">—</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Search sender, recipient, or message content...">
+        </div>
+        <select class="filter-select" id="filterSelect">
+          <option value="all">All Messages</option>
+          <option value="teacher">From Teachers</option>
+          <option value="student">From Students</option>
+        </select>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Message History</h2>
+            <p>A complete log of all academy messages.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Sender</th>
+                <th>Recipient</th>
+                <th>Preview</th>
+                <th>Manage</th>
+              </tr>
+            </thead>
+            <tbody id="messageTableBody">
+              <tr>
+                <td colspan="5">
+                  <div class="loading">
+                    <strong>Loading messages...</strong>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </section>
+  </div>
+
+
+  <!-- ========================= VIEW MESSAGE MODAL ========================= -->
+  <div class="modal-backdrop" id="viewModalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Message Details</h2>
+          <p>Full content of the selected message.</p>
+        </div>
+        <button class="close-btn" id="closeViewModal">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span><strong>From:</strong> <span id="viewSender">—</span></span>
+          <span><strong>To:</strong> <span id="viewRecipient">—</span></span>
+          <span><strong>Date:</strong> <span id="viewDate">—</span></span>
+        </div>
+        <div class="modal-text" id="viewText">—</div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-danger" id="deleteFromModalBtn">Delete Message</button>
+        <button class="btn btn-black" id="closeViewModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================= SEND MESSAGE MODAL ========================= -->
+  <div class="modal-backdrop" id="sendModalBackdrop">
+    <div class="send-modal">
+      <div class="modal-header">
+        <div>
+          <h2>Send Message</h2>
+          <p>Send a message to teachers or students.</p>
+        </div>
+        <button class="close-btn" id="closeSendModal">×</button>
+      </div>
+      <div class="send-form-group">
+        <label for="recipientRole">Send To</label>
+        <select id="recipientRole">
+          <option value="teacher">Teachers</option>
+          <option value="student">Students</option>
+        </select>
+      </div>
+      <div class="send-form-group">
+        <label for="deliveryType">Delivery</label>
+        <select id="deliveryType">
+          <option value="individual">Individual</option>
+          <option value="all">All</option>
+        </select>
+      </div>
+      <div class="send-form-group" id="recipientGroup">
+        <label for="recipientSelect">Recipient</label>
+        <select id="recipientSelect">
+          <option value="">Loading...</option>
+        </select>
+      </div>
+      <div class="recipient-notice" id="recipientNotice"></div>
+      <div class="send-form-group">
+        <label for="subjectInput">Subject</label>
+        <input type="text" id="subjectInput" placeholder="Enter subject">
+      </div>
+      <div class="send-form-group">
+        <label for="messageInput">Message</label>
+        <textarea id="messageInput" placeholder="Write your message..."></textarea>
+      </div>
+      <div class="send-modal-footer">
+        <button class="btn btn-cancel" id="cancelSend">Cancel</button>
+        <button class="btn btn-send" id="sendMessageBtn">Send Message</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================= JAVASCRIPT ========================= -->
+  <script type="module">
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+    import { collection, getDocs, deleteDoc, doc, getDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+    import { auth, db } from "./firebase.js";
+
+    /* ========================= ELEMENTS ========================= */
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    const tableBody = document.getElementById("messageTableBody");
+    const searchInput = document.getElementById("searchInput");
+    const filterSelect = document.getElementById("filterSelect");
+    const alertBox = document.getElementById("alert");
+    const totalMessagesEl = document.getElementById("totalMessages");
+    const teacherMessagesEl = document.getElementById("teacherMessages");
+    const studentMessagesEl = document.getElementById("studentMessages");
+    const todayMessagesEl = document.getElementById("todayMessages");
+
+    /* VIEW MODAL */
+    const viewModalBackdrop = document.getElementById("viewModalBackdrop");
+    const closeViewModal = document.getElementById("closeViewModal");
+    const closeViewModalBtn = document.getElementById("closeViewModalBtn");
+    const deleteFromModalBtn = document.getElementById("deleteFromModalBtn");
+    const viewSender = document.getElementById("viewSender");
+    const viewRecipient = document.getElementById("viewRecipient");
+    const viewDate = document.getElementById("viewDate");
+    const viewText = document.getElementById("viewText");
+
+    /* SEND MODAL */
+    const openSendModal = document.getElementById("openSendModal");
+    const sendModalBackdrop = document.getElementById("sendModalBackdrop");
+    const closeSendModal = document.getElementById("closeSendModal");
+    const cancelSend = document.getElementById("cancelSend");
+    const recipientRole = document.getElementById("recipientRole");
+    const deliveryType = document.getElementById("deliveryType");
+    const recipientGroup = document.getElementById("recipientGroup");
+    const recipientSelect = document.getElementById("recipientSelect");
+    const recipientNotice = document.getElementById("recipientNotice");
+    const subjectInput = document.getElementById("subjectInput");
+    const messageInput = document.getElementById("messageInput");
+    const sendMessageBtn = document.getElementById("sendMessageBtn");
+
+    /* ========================= STATE ========================= */
+    let allMessages = [];
+    let currentViewingId = null;
+    let currentAdminId = null;
+    let teachers = [];
+    let students = [];
+
+    /* ========================= MOBILE MENU LOGIC ========================= */
+    function toggleSidebar() {
+      const isOpen = sidebar.classList.contains("open");
+      if (isOpen) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+      } else {
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+        mobileMenu.textContent = "×";
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    mobileMenu.addEventListener("click", toggleSidebar);
+    overlay.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+      mobileMenu.textContent = "☰";
+      document.body.style.overflow = '';
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.querySelectorAll(".nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 768) {
+          sidebar.classList.remove("open");
+          overlay.classList.remove("show");
+          mobileMenu.textContent = "☰";
+          document.body.style.overflow = '';
+        }
+      });
+    });
+
+    /* ========================= LOGOUT LOGIC ========================= */
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", async (e) => {
+        e.preventDefault();
+        if (confirm("Are you sure you want to logout?")) {
+          await signOut(auth);
+          window.location.href = "login.html";
+        }
+      });
+    }
+
+    /* ========================= HELPERS ========================= */
+    function showAlert(message, type = "success") {
+      alertBox.textContent = message;
+      alertBox.className = "alert show " + type;
+      setTimeout(() => { alertBox.className = "alert"; }, 4500);
+    }
+
+    function formatDate(timestamp) {
+      if (!timestamp) return { date: "—", time: "—" };
+      const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+      if (isNaN(date.getTime())) return { date: "Invalid", time: "—" };
+      
+      const dateStr = date.toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" });
+      const timeStr = date.toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit" });
+      return { date: dateStr, time: timeStr, raw: date };
+    }
+
+    function isToday(timestamp) {
+      if (!timestamp) return false;
+      const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+      const today = new Date();
+      return date.getDate() === today.getDate() && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear();
+    }
+
+    function getName(data, fallback) {
+      return data.FullName || data.fullName || data.Name || data.name || data.DisplayName || data.displayName || data.Email || data.email || fallback;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    /* ========================= AUTH GUARD ========================= */
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      try {
+        currentAdminId = user.uid;
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          await signOut(auth);
+          window.location.href = "login.html";
+          return;
+        }
+
+        const userData = userSnap.data();
+        const role = String(userData.Role || "").toLowerCase();
+        const status = String(userData.Status || "").toLowerCase();
+
+        if (role !== "admin" || status !== "active") {
+          await signOut(auth);
+          window.location.href = "login.html";
+          return;
+        }
+
+        if (userData.MustChangePassword === true) {
+          window.location.href = "change-password.html";
+          return;
+        }
+
+        await loadRecipients();
+        await loadMessages();
+      } catch (error) {
+        console.error("Admin Auth Error:", error);
+        showAlert("Unable to load admin account: " + error.message, "error");
+      }
+    });
+
+    /* ========================= LOAD RECIPIENTS ========================= */
+    async function loadRecipients() {
+      teachers = [];
+      students = [];
+      try {
+        const usersSnapshot = await getDocs(collection(db, "users"));
+        usersSnapshot.forEach((userDoc) => {
+          const data = userDoc.data();
+          if (String(data.Role || "").toLowerCase() === "teacher" && String(data.Status || "").toLowerCase() === "active") {
+            teachers.push({ id: userDoc.id, name: getName(data, "Teacher") });
+          }
+        });
+      } catch (error) { console.error("Teacher loading error:", error); }
+
+      try {
+        const studentsSnapshot = await getDocs(collection(db, "students"));
+        studentsSnapshot.forEach((studentDoc) => {
+          const data = studentDoc.data();
+          if (String(data.Status || data.status || "active").toLowerCase() === "active") {
+            students.push({ id: studentDoc.id, name: getName(data, "Student") });
+          }
+        });
+      } catch (error) { console.error("Student loading error:", error); }
+      populateRecipients();
+    }
+
+    function populateRecipients() {
+      const type = recipientRole.value;
+      const list = type === "teacher" ? teachers : students;
+      recipientSelect.innerHTML = "";
+
+      if (list.length === 0) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = type === "teacher" ? "No active teachers available" : "No active students available";
+        recipientSelect.appendChild(option);
+        updateDeliveryUI();
+        return;
+      }
+
+      const firstOption = document.createElement("option");
+      firstOption.value = "";
+      firstOption.textContent = type === "teacher" ? "Select teacher" : "Select student";
+      recipientSelect.appendChild(firstOption);
+
+      list.forEach((person) => {
+        const option = document.createElement("option");
+        option.value = person.id;
+        option.textContent = person.name;
+        recipientSelect.appendChild(option);
+      });
+      updateDeliveryUI();
+    }
+
+    function updateDeliveryUI() {
+      const type = recipientRole.value;
+      const delivery = deliveryType.value;
+      const list = type === "teacher" ? teachers : students;
+
+      if (delivery === "all") {
+        recipientGroup.style.display = "none";
+        recipientNotice.classList.add("show");
+        const people = type === "teacher" ? "active teachers" : "active students";
+        recipientNotice.textContent = `This message will be sent to all ${list.length} ${people}.`;
+      } else {
+        recipientGroup.style.display = "block";
+        recipientNotice.classList.remove("show");
+        recipientNotice.textContent = "";
+      }
+    }
+
+    recipientRole.addEventListener("change", () => { populateRecipients(); });
+    deliveryType.addEventListener("change", () => { updateDeliveryUI(); });
+
+    /* ========================= SEND MODAL LOGIC ========================= */
+    function openSendMessageModal() {
+      subjectInput.value = "";
+      messageInput.value = "";
+      recipientRole.value = "teacher";
+      deliveryType.value = "individual";
+      populateRecipients();
+      updateDeliveryUI();
+      sendModalBackdrop.classList.add("show");
+    }
+
+    function closeSendMessageModal() {
+      sendModalBackdrop.classList.remove("show");
+    }
+
+    openSendModal.addEventListener("click", openSendMessageModal);
+    closeSendModal.addEventListener("click", closeSendMessageModal);
+    cancelSend.addEventListener("click", closeSendMessageModal);
+    sendModalBackdrop.addEventListener("click", (event) => {
+      if (event.target === sendModalBackdrop) closeSendMessageModal();
+    });
+
+    /* ========================= SEND MESSAGE ========================= */
+    sendMessageBtn.addEventListener("click", async () => {
+      const type = recipientRole.value;
+      const delivery = deliveryType.value;
+      const subject = subjectInput.value.trim();
+      const message = messageInput.value.trim();
+
+      if (!subject) { showAlert("Please enter a subject.", "error"); return; }
+      if (!message) { showAlert("Please enter a message.", "error"); return; }
+
+      const list = type === "teacher" ? teachers : students;
+      if (list.length === 0) {
+        showAlert(type === "teacher" ? "There are no active teachers available." : "There are no active students available.", "error");
+        return;
+      }
+
+      let recipients = [];
+      if (delivery === "individual") {
+        const recipientId = recipientSelect.value;
+        if (!recipientId) {
+          showAlert(type === "teacher" ? "Please select a teacher." : "Please select a student.", "error");
+          return;
+        }
+        const selected = list.find(person => person.id === recipientId);
+        if (!selected) { showAlert("The selected recipient could not be found.", "error"); return; }
+        recipients = [selected];
+      } else {
+        recipients = [...list];
+      }
+
+      if (delivery === "all") {
+        const recipientLabel = type === "teacher" ? "teachers" : "students";
+        if (!confirm(`Are you sure you want to send this message to all ${recipients.length} active ${recipientLabel}?`)) return;
+      }
+
+      sendMessageBtn.disabled = true;
+      sendMessageBtn.textContent = "Sending...";
+
+      try {
+        await Promise.all(recipients.map(async (recipient) => {
+          await addDoc(collection(db, "messages"), {
+            SenderId: currentAdminId,
+            SenderRole: "admin",
+            SenderName: "Admin",
+            RecipientId: recipient.id,
+            RecipientRole: type,
+            RecipientName: recipient.name,
+            Subject: subject,
+            Message: message,
+            CreatedAt: serverTimestamp(),
+            Read: false
+          });
+        }));
+
+        const recipientLabel = type === "teacher" ? "teacher" : "student";
+        showAlert(delivery === "all" ? `Message sent to ${recipients.length} ${recipientLabel}${recipients.length === 1 ? "" : "s"}.` : "Message sent successfully.", "success");
+        
+        closeSendMessageModal();
+        await loadMessages();
+      } catch (error) {
+        console.error("Send message error:", error);
+        showAlert("Unable to send message: " + error.message, "error");
+      } finally {
+        sendMessageBtn.disabled = false;
+        sendMessageBtn.textContent = "Send Message";
+      }
+    });
+
+    /* ========================= LOAD MESSAGES ========================= */
+    async function loadMessages() {
+      tableBody.innerHTML = `<tr><td colspan="5"><div class="loading"><strong>Loading messages...</strong></div></td></tr>`;
+      try {
+        const snapshot = await getDocs(collection(db, "messages"));
+        allMessages = [];
+        snapshot.forEach((docSnap) => {
+          allMessages.push({ id: docSnap.id, ...docSnap.data() });
+        });
+
+        allMessages.sort((a, b) => {
+          const dateA = a.CreatedAt?.toDate ? a.CreatedAt.toDate() : new Date(a.CreatedAt || 0);
+          const dateB = b.CreatedAt?.toDate ? b.CreatedAt.toDate() : new Date(b.CreatedAt || 0);
+          return dateB - dateA;
+        });
+
+        updateStats();
+        renderMessages();
+      } catch (error) {
+        console.error("Messages load error:", error);
+        tableBody.innerHTML = `<tr><td colspan="5"><div class="empty"><strong>Unable to load messages.</strong><br>Error: ${error.message}</div></td></tr>`;
+        showAlert("Unable to load messages: " + error.message, "error");
+      }
+    }
+
+    /* ========================= STATS ========================= */
+    function updateStats() {
+      totalMessagesEl.textContent = allMessages.length;
+      const fromTeachers = allMessages.filter(message => {
+        if (message.SenderRole) return String(message.SenderRole).toLowerCase() === "teacher";
+        return !!message.TeacherId;
+      }).length;
+      const fromStudents = allMessages.filter(message => {
+        if (message.SenderRole) return String(message.SenderRole).toLowerCase() === "student";
+        return !!message.StudentId && !message.TeacherId;
+      }).length;
+      const today = allMessages.filter(message => isToday(message.CreatedAt)).length;
+
+      teacherMessagesEl.textContent = fromTeachers;
+      studentMessagesEl.textContent = fromStudents;
+      todayMessagesEl.textContent = today;
+    }
+
+    /* ========================= RENDER ========================= */
+    function renderMessages() {
+      const search = searchInput.value.trim().toLowerCase();
+      const filter = filterSelect.value;
+
+      const filtered = allMessages.filter(msg => {
+        let senderRole = "";
+        if (msg.SenderRole) senderRole = String(msg.SenderRole).toLowerCase();
+        else if (msg.TeacherId) senderRole = "teacher";
+        else if (msg.StudentId) senderRole = "student";
+
+        if (filter === "teacher" && senderRole !== "teacher") return false;
+        if (filter === "student" && senderRole !== "student") return false;
+
+        const sender = msg.SenderName || (msg.TeacherId ? "Teacher" : msg.StudentId ? "Student" : "Admin");
+        const recipient = msg.RecipientName || (msg.RecipientRole === "teacher" ? "Teacher" : msg.RecipientRole === "student" ? "Student" : msg.TeacherId ? (msg.StudentName || "Student") : (msg.TeacherName || "Teacher"));
+        const text = (msg.Message || msg.Text || "").toLowerCase();
+        const subject = String(msg.Subject || "").toLowerCase();
+        const searchable = `${sender} ${recipient} ${subject} ${text} ${msg.StudentName || ""} ${msg.TeacherName || ""}`.toLowerCase();
+
+        if (search && !searchable.includes(search)) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="5"><div class="empty"><strong>No messages found.</strong>Try changing your search or filter.</div></td></tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = "";
+      filtered.forEach(msg => {
+        const row = document.createElement("tr");
+        const dateInfo = formatDate(msg.CreatedAt);
+
+        let senderName = "Unknown";
+        if (msg.SenderName) senderName = msg.SenderName;
+        else if (msg.SenderRole === "admin") senderName = "Admin";
+        else if (msg.TeacherId) senderName = msg.TeacherName || "Teacher";
+        else if (msg.StudentId) senderName = msg.StudentName || "Student";
+
+        let recipientName = "Unknown";
+        if (msg.RecipientName) recipientName = msg.RecipientName;
+        else if (msg.RecipientRole === "teacher") recipientName = "Teacher";
+        else if (msg.RecipientRole === "student") recipientName = "Student";
+        else if (msg.TeacherId) recipientName = msg.StudentName || "Student";
+        else recipientName = msg.TeacherName || "Teacher";
+
+        const preview = msg.Message || msg.Text || "No content";
+
+        row.innerHTML = `
+          <td><div class="date-main">${dateInfo.date}</div><div class="time">${dateInfo.time}</div></td>
+          <td><div class="sender-name">${escapeHtml(senderName)}</div></td>
+          <td><div class="recipient-name">${escapeHtml(recipientName)}</div></td>
+          <td><div class="message-preview" title="${escapeHtml(preview)}">${escapeHtml(preview)}</div></td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-black view-btn">View</button>
+              <button class="btn btn-danger delete-btn">Delete</button>
+            </div>
+          </td>
+        `;
+
+        row.querySelector(".view-btn").addEventListener("click", () => openViewModal(msg, senderName, recipientName, dateInfo));
+        row.querySelector(".delete-btn").addEventListener("click", () => deleteMessage(msg.id));
+        tableBody.appendChild(row);
+      });
+    }
+
+    /* ========================= VIEW MESSAGE ========================= */
+    function openViewModal(msg, sender, recipient, dateInfo) {
+      currentViewingId = msg.id;
+      viewSender.textContent = sender;
+      viewRecipient.textContent = recipient;
+      viewDate.textContent = `${dateInfo.date} at ${dateInfo.time}`;
+      viewText.textContent = msg.Message || msg.Text || "No content";
+      viewModalBackdrop.classList.add("show");
+    }
+
+    function closeViewModalFn() {
+      viewModalBackdrop.classList.remove("show");
+      currentViewingId = null;
+    }
+
+    closeViewModal.addEventListener("click", closeViewModalFn);
+    closeViewModalBtn.addEventListener("click", closeViewModalFn);
+    viewModalBackdrop.addEventListener("click", (event) => {
+      if (event.target === viewModalBackdrop) closeViewModalFn();
+    });
+
+    /* ========================= DELETE ========================= */
+    async function deleteMessage(msgId) {
+      if (!confirm("Are you sure you want to permanently delete this message?")) return;
+      try {
+        await deleteDoc(doc(db, "messages", msgId));
+        showAlert("Message deleted successfully.", "success");
+        closeViewModalFn();
+        await loadMessages();
+      } catch (error) {
+        console.error("Delete error:", error);
+        showAlert("Unable to delete message: " + error.message, "error");
+      }
+    }
+
+    deleteFromModalBtn.addEventListener("click", () => {
+      if (currentViewingId) deleteMessage(currentViewingId);
+    });
+
+    /* ========================= SEARCH ========================= */
+    searchInput.addEventListener("input", renderMessages);
+    filterSelect.addEventListener("change", renderMessages);
+  </script>
+</body>
+</html>

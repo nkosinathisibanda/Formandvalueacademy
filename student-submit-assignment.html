@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Submit Artwork | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --green: #24965f;
+      --red: #c94b4b;
+      --muted: #777777;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+
+      --sidebar-bg: #111111;
+      --sidebar-text: #bdbdbd;
+      --sidebar-hover: #202020;
+      --sidebar-active-bg: #f2c94c;
+      --sidebar-accent: #f2c94c;
+
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    input,
+    textarea {
+      font-family: inherit;
+    }
+
+    /* =========================
+       SIDEBAR
+    ========================= */
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--black);
+      color: white;
+      padding: 28px 18px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .brand {
+      padding: 0 14px 30px;
+      border-bottom: 1px solid #2d2d2d;
+      margin-bottom: 22px;
+    }
+
+    .brand h2 {
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .brand span {
+      display: block;
+      color: var(--yellow);
+      font-size: 11px;
+      margin-top: 5px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav a {
+      color: #bdbdbd;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav a:hover {
+      color: white;
+      background: #202020;
+    }
+
+    .nav a.active {
+      color: var(--black);
+      background: var(--yellow);
+      font-weight: 700;
+    }
+
+    .nav a.logout-link {
+      color: #ff6b6b;
+      margin-top: 10px;
+      border-top: 1px solid #333;
+      padding-top: 15px;
+    }
+
+    .nav a.logout-link:hover {
+      background: #2a1a1a;
+      color: #ff8888;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .main-wrapper {
+      margin-left: var(--sidebar-width);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--topbar-height);
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 38px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .topbar-left-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .topbar-right-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-button {
+      display: none;
+      font-size: 24px;
+      color: var(--black);
+      padding: 5px;
+    }
+
+    /* =========================
+       MOBILE OVERLAY
+    ========================= */
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 900;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    /* =========================
+       CONTENT
+    ========================= */
+
+    .content {
+      padding: 42px 38px 60px;
+      max-width: 1250px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .back-link:hover {
+      color: var(--black);
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: #8b7200;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(30px, 4vw, 43px);
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+
+    .page-header p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       STATUS
+    ========================= */
+
+    .status-message {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 9px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .status-message.show {
+      display: block;
+    }
+
+    .status-message.info {
+      background: #f1f1f1;
+      border: 1px solid #ddd;
+      color: #555;
+    }
+
+    .status-message.success {
+      background: #e8f6ee;
+      border: 1px solid #b9dfca;
+      color: #1d7549;
+    }
+
+    .status-message.error {
+      background: #fbeaea;
+      border: 1px solid #e8c0c0;
+      color: #a43d3d;
+    }
+
+    /* =========================
+       ASSIGNMENT CARD
+    ========================= */
+
+    .assignment-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    .assignment-label {
+      color: #8b7200;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .assignment-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 13px;
+    }
+
+    .assignment-description {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      margin-bottom: 20px;
+    }
+
+    .assignment-meta {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: var(--black);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* =========================
+       COUNTDOWN
+    ========================= */
+
+    .countdown-box {
+      margin-top: 20px;
+      padding: 13px 15px;
+      border-radius: 9px;
+      background: var(--yellow-light);
+      border: 1px solid #f0df9a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #8b7200;
+    }
+
+    .countdown-value {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--black);
+    }
+
+    .countdown-box.overdue {
+      background: #fbeaea;
+      border-color: #e8c0c0;
+    }
+
+    .countdown-box.overdue .countdown-label,
+    .countdown-box.overdue .countdown-value {
+      color: var(--red);
+    }
+
+    /* =========================
+       SUBMITTED STATE
+    ========================= */
+
+    .submitted-banner {
+      display: none;
+      background: #e8f6ee;
+      border: 1px solid #b9dfca;
+      color: #1d7549;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .submitted-banner.show {
+      display: block;
+    }
+
+    .submitted-banner strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    /* =========================
+       UPLOAD CARD
+    ========================= */
+
+    .upload-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .upload-card h2 {
+      font-size: 20px;
+      margin-bottom: 7px;
+    }
+
+    .upload-card > p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .requirements {
+      background: var(--yellow-light);
+      border: 1px solid #f0df9a;
+      border-radius: 9px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      color: #675500;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .requirements strong {
+      display: block;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    /* =========================
+       FILE UPLOAD
+    ========================= */
+
+    .file-drop {
+      border: 2px dashed #d7d7d7;
+      border-radius: 10px;
+      padding: 35px 20px;
+      text-align: center;
+      cursor: pointer;
+      background: #fafafa;
+      transition: 0.2s;
+    }
+
+    .file-drop:hover,
+    .file-drop.dragover {
+      border-color: var(--yellow);
+      background: var(--yellow-light);
+    }
+
+    .upload-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .file-drop strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .file-drop span {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .selected-file {
+      display: none;
+      margin-top: 12px;
+      background: #f5f5f5;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .selected-file.show {
+      display: block;
+    }
+
+    /* =========================
+       NOTES
+    ========================= */
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      resize: vertical;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      padding: 13px;
+      outline: none;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    textarea:focus {
+      border-color: var(--yellow);
+    }
+
+    /* =========================
+       SUBMIT BUTTON
+    ========================= */
+
+    .submit-button {
+      width: 100%;
+      background: var(--black);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: 0.2s;
+    }
+
+    .submit-button:hover {
+      background: #292929;
+    }
+
+    .submit-button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .submit-button.submitted {
+      background: var(--green);
+      opacity: 1;
+      cursor: default;
+    }
+
+    /* =========================
+       LOADING
+    ========================= */
+
+    .loading-state {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 55px 25px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #e5e5e5;
+      border-top-color: var(--yellow);
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .loading-state p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 850px) {
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+      }
+
+      .main-wrapper {
+        margin-left: 0;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .topbar {
+        padding: 0 18px;
+      }
+
+      .content {
+        padding: 32px 20px 50px;
+      }
+
+      .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 620px) {
+
+      .assignment-card,
+      .upload-card {
+        padding: 20px;
+      }
+
+      .page-header h1 {
+        font-size: 32px;
+      }
+
+      .assignment-meta {
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .countdown-box {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <h2>FORM & VALUE</h2>
+      <span>Academy Portal</span>
+    </div>
+
+    <nav class="nav">
+
+      <a href="student-dashboard.html">
+        Dashboard
+      </a>
+
+      <a href="student-assignments.html" class="active">
+        Assignments
+      </a>
+
+      <a href="student-meetings.html">
+        Meetings
+      </a>
+
+      <a href="student-artwork.html">
+        Artwork
+      </a>
+
+      <a href="student-messages.html">
+        Messages
+      </a>
+
+      <a href="student-settings.html">
+        Settings
+      </a>
+
+      <a
+        href="#"
+        class="logout-link"
+        id="logoutBtn"
+      >
+        Log out
+      </a>
+
+    </nav>
+
+  </aside>
+
+
+  <!-- MAIN -->
+  <div class="main-wrapper">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="topbar-left-group">
+
+        <img
+          src="logo1.PNG"
+          alt="Academy Logo"
+          class="header-logo-img"
+        >
+
+      </div>
+
+      <div class="topbar-right-group">
+
+        <button
+          class="menu-button"
+          id="mobileMenu"
+          aria-label="Open menu"
+        >
+          ☰
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+    <section class="content">
+
+      <a
+        href="student-assignments.html"
+        class="back-link"
+      >
+        ← Back to Assignments
+      </a>
+
+
+      <div class="page-header">
+
+        <div>
+
+          <div class="eyebrow">
+            Student Portal
+          </div>
+
+          <h1>
+            Submit Artwork
+          </h1>
+
+          <p>
+            Upload your completed artwork for your teacher to review.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- STATUS -->
+      <div
+        class="status-message"
+        id="statusMessage"
+      ></div>
+
+
+      <!-- SUBMITTED -->
+      <div
+        class="submitted-banner"
+        id="submittedBanner"
+      >
+        <strong>✓ Artwork submitted</strong>
+        Your artwork has already been submitted for this assignment.
+      </div>
+
+
+      <!-- LOADING -->
+      <div
+        class="loading-state"
+        id="loadingState"
+      >
+
+        <div class="spinner"></div>
+
+        <p>
+          Loading assignment...
+        </p>
+
+      </div>
+
+
+      <!-- ASSIGNMENT + FORM -->
+      <div
+        id="pageContent"
+        style="display:none;"
+      >
+
+        <!-- ASSIGNMENT -->
+        <div class="assignment-card">
+
+          <div class="assignment-label">
+            Assignment
+          </div>
+
+          <div
+            class="assignment-title"
+            id="assignmentTitle"
+          >
+            Assignment
+          </div>
+
+          <div
+            class="assignment-description"
+            id="assignmentDescription"
+          >
+            No instructions available.
+          </div>
+
+          <div class="assignment-meta">
+
+            <div class="meta-item">
+
+              Teacher
+
+              <strong id="teacherName">
+                —
+              </strong>
+
+            </div>
+
+            <div class="meta-item">
+
+              Due Date
+
+              <strong id="dueDate">
+                —
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- COUNTDOWN -->
+          <div
+            class="countdown-box"
+            id="countdownBox"
+          >
+
+            <div class="countdown-label">
+              Time remaining
+            </div>
+
+            <div
+              class="countdown-value"
+              id="countdownValue"
+            >
+              Calculating...
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- UPLOAD -->
+        <div
+          class="upload-card"
+          id="uploadCard"
+        >
+
+          <h2>
+            Upload your artwork
+          </h2>
+
+          <p>
+            Select the completed artwork you would like to submit to your teacher.
+          </p>
+
+
+          <div class="requirements">
+
+            <strong>
+              Submission requirements
+            </strong>
+
+            JPG, JPEG, PNG, WEBP or PDF.
+            Maximum file size: 7 MB.
+
+          </div>
+
+
+          <form id="submissionForm">
+
+            <div class="form-group">
+
+              <label>
+                Artwork file
+              </label>
+
+              <div
+                class="file-drop"
+                id="fileDrop"
+              >
+
+                <div class="upload-icon">
+                  ↑
+                </div>
+
+                <strong>
+                  Click to choose your artwork
+                </strong>
+
+                <span>
+                  JPG, PNG, WEBP or PDF — maximum 7 MB
+                </span>
+
+              </div>
+
+              <input
+                type="file"
+                id="fileInput"
+                accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+              >
+
+              <div
+                class="selected-file"
+                id="selectedFile"
+              ></div>
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="notes">
+                Note to teacher
+              </label>
+
+              <textarea
+                id="notes"
+                placeholder="Add any notes you would like your teacher to see..."
+              ></textarea>
+
+            </div>
+
+
+            <button
+              type="submit"
+              class="submit-button"
+              id="submitBtn"
+            >
+              Submit Artwork
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script type="module">
+
+    /* =====================================================
+       FIREBASE
+    ===================================================== */
+
+    import {
+      auth,
+      db
+    } from "./firebase.js";
+
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+
+
+    /* =====================================================
+       APPS SCRIPT URL
+    ===================================================== */
+
+    const APPS_SCRIPT_URL =
+      "https://script.google.com/macros/s/AKfycbzklx8WqSqbA9g227ExzX1CcOM5wtxg917a1ZZyv7Wc0M2zA_jyyXAv7j8dI4rlu605FA/exec";
+
+
+    /* =====================================================
+       ELEMENTS
+    ===================================================== */
+
+    const sidebar =
+      document.getElementById("sidebar");
+
+    const overlay =
+      document.getElementById("overlay");
+
+    const mobileMenu =
+      document.getElementById("mobileMenu");
+
+    const logoutBtn =
+      document.getElementById("logoutBtn");
+
+    const loadingState =
+      document.getElementById("loadingState");
+
+    const pageContent =
+      document.getElementById("pageContent");
+
+    const statusMessage =
+      document.getElementById("statusMessage");
+
+    const submittedBanner =
+      document.getElementById("submittedBanner");
+
+    const uploadCard =
+      document.getElementById("uploadCard");
+
+    const assignmentTitle =
+      document.getElementById("assignmentTitle");
+
+    const assignmentDescription =
+      document.getElementById("assignmentDescription");
+
+    const teacherName =
+      document.getElementById("teacherName");
+
+    const dueDate =
+      document.getElementById("dueDate");
+
+    const countdownBox =
+      document.getElementById("countdownBox");
+
+    const countdownValue =
+      document.getElementById("countdownValue");
+
+    const fileDrop =
+      document.getElementById("fileDrop");
+
+    const fileInput =
+      document.getElementById("fileInput");
+
+    const selectedFile =
+      document.getElementById("selectedFile");
+
+    const notes =
+      document.getElementById("notes");
+
+    const submissionForm =
+      document.getElementById("submissionForm");
+
+    const submitBtn =
+      document.getElementById("submitBtn");
+
+
+    /* =====================================================
+       STATE
+    ===================================================== */
+
+    let currentStudent = null;
+    let currentStudentProfile = null;
+    let currentAssignment = null;
+    let countdownTimer = null;
+
+
+    /* =====================================================
+       MOBILE MENU
+    ===================================================== */
+
+    function toggleSidebar() {
+
+      const isOpen =
+        sidebar.classList.contains("open");
+
+      if (isOpen) {
+
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = "";
+
+      } else {
+
+        sidebar.classList.add("open");
+        overlay.classList.add("show");
+        mobileMenu.textContent = "×";
+        document.body.style.overflow = "hidden";
+
+      }
+
+    }
+
+
+    mobileMenu.addEventListener(
+      "click",
+      toggleSidebar
+    );
+
+
+    overlay.addEventListener(
+      "click",
+      () => {
+
+        sidebar.classList.remove("open");
+        overlay.classList.remove("show");
+        mobileMenu.textContent = "☰";
+        document.body.style.overflow = "";
+
+      }
+    );
+
+
+    window.addEventListener(
+      "resize",
+      () => {
+
+        if (window.innerWidth > 768) {
+
+          sidebar.classList.remove("open");
+          overlay.classList.remove("show");
+          mobileMenu.textContent = "☰";
+          document.body.style.overflow = "";
+
+        }
+
+      }
+    );
+
+
+    document.querySelectorAll(".nav a")
+      .forEach(link => {
+
+        link.addEventListener(
+          "click",
+          () => {
+
+            if (window.innerWidth <= 768) {
+
+              sidebar.classList.remove("open");
+              overlay.classList.remove("show");
+              mobileMenu.textContent = "☰";
+              document.body.style.overflow = "";
+
+            }
+
+          }
+        );
+
+      });
+
+
+    /* =====================================================
+       LOGOUT
+    ===================================================== */
+
+    logoutBtn.addEventListener(
+      "click",
+      async event => {
+
+        event.preventDefault();
+
+        try {
+
+          await signOut(auth);
+
+          window.location.href =
+            "login.html";
+
+        } catch (error) {
+
+          console.error(
+            "Logout error:",
+            error
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =====================================================
+       STATUS MESSAGE
+    ===================================================== */
+
+    function showStatus(
+      message,
+      type
+    ) {
+
+      statusMessage.textContent =
+        message;
+
+      statusMessage.className =
+        `status-message show ${type}`;
+
+    }
+
+
+    function hideStatus() {
+
+      statusMessage.textContent = "";
+
+      statusMessage.className =
+        "status-message";
+
+    }
+
+
+    /* =====================================================
+       DATE OBJECT
+    ===================================================== */
+
+    function getDateObject(value) {
+
+      if (!value) {
+        return null;
+      }
+
+      let date;
+
+      if (
+        typeof value?.toDate ===
+        "function"
+      ) {
+
+        date = value.toDate();
+
+      } else if (
+        typeof value === "object" &&
+        value.seconds !== undefined
+      ) {
+
+        date =
+          new Date(
+            value.seconds * 1000
+          );
+
+      } else {
+
+        date =
+          new Date(value);
+
+      }
+
+      if (
+        isNaN(date.getTime())
+      ) {
+
+        return null;
+
+      }
+
+      return date;
+
+    }
+
+
+    /* =====================================================
+       DATE FORMAT
+    ===================================================== */
+
+    function formatDate(value) {
+
+      const date =
+        getDateObject(value);
+
+      if (!date) {
+
+        return "No due date";
+
+      }
+
+      return date.toLocaleDateString(
+        "en-ZA",
+        {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        }
+      );
+
+    }
+
+
+    /* =====================================================
+       COUNTDOWN
+    ===================================================== */
+
+    function updateCountdown() {
+
+      if (!currentAssignment) {
+        return;
+      }
+
+      const date =
+        getDateObject(
+          currentAssignment.DueDate
+        );
+
+      if (!date) {
+
+        countdownValue.textContent =
+          "No due date";
+
+        countdownBox.classList.remove(
+          "overdue"
+        );
+
+        return;
+
+      }
+
+      const difference =
+        date.getTime() -
+        Date.now();
+
+
+      if (
+        difference <= 0
+      ) {
+
+        countdownValue.textContent =
+          "Due date has passed";
+
+        countdownBox.classList.add(
+          "overdue"
+        );
+
+        return;
+
+      }
+
+
+      countdownBox.classList.remove(
+        "overdue"
+      );
+
+
+      const totalMinutes =
+        Math.floor(
+          difference /
+          60000
+        );
+
+      const days =
+        Math.floor(
+          totalMinutes /
+          1440
+        );
+
+      const hours =
+        Math.floor(
+          (totalMinutes % 1440) /
+          60
+        );
+
+      const minutes =
+        totalMinutes %
+        60;
+
+
+      if (days > 0) {
+
+        countdownValue.textContent =
+          `${days} day${days === 1 ? "" : "s"} ${hours}h remaining`;
+
+      } else if (hours > 0) {
+
+        countdownValue.textContent =
+          `${hours}h ${minutes}m remaining`;
+
+      } else {
+
+        countdownValue.textContent =
+          `${minutes}m remaining`;
+
+      }
+
+    }
+
+
+    function startCountdown() {
+
+      if (countdownTimer) {
+
+        clearInterval(
+          countdownTimer
+        );
+
+      }
+
+      updateCountdown();
+
+      countdownTimer =
+        setInterval(
+          updateCountdown,
+          30000
+        );
+
+    }
+
+
+    /* =====================================================
+       SUBMISSION LOCAL STATE
+    ===================================================== */
+
+    function getSubmissionKey(
+      studentId,
+      assignmentId
+    ) {
+
+      return `fva_submission_${studentId}_${assignmentId}`;
+
+    }
+
+
+    function hasLocalSubmission(
+      studentId,
+      assignmentId
+    ) {
+
+      return localStorage.getItem(
+        getSubmissionKey(
+          studentId,
+          assignmentId
+        )
+      ) === "submitted";
+
+    }
+
+
+    function markAsSubmitted() {
+
+      if (
+        !currentStudent ||
+        !currentAssignment
+      ) {
+
+        return;
+
+      }
+
+      localStorage.setItem(
+        getSubmissionKey(
+          currentStudent.uid,
+          currentAssignment.id
+        ),
+        "submitted"
+      );
+
+      showSubmittedState();
+
+    }
+
+
+    function showSubmittedState() {
+
+      submittedBanner.classList.add(
+        "show"
+      );
+
+      uploadCard.style.display =
+        "none";
+
+      submitBtn.disabled =
+        true;
+
+      submitBtn.classList.add(
+        "submitted"
+      );
+
+      submitBtn.textContent =
+        "✓ Submitted";
+
+    }
+
+
+    /* =====================================================
+       FILE SIZE
+    ===================================================== */
+
+    function formatFileSize(bytes) {
+
+      if (bytes < 1024) {
+
+        return `${bytes} B`;
+
+      }
+
+      if (
+        bytes <
+        1024 * 1024
+      ) {
+
+        return `${(
+          bytes / 1024
+        ).toFixed(1)} KB`;
+
+      }
+
+      return `${(
+        bytes /
+        (1024 * 1024)
+      ).toFixed(2)} MB`;
+
+    }
+
+
+    /* =====================================================
+       FILE PICKER
+    ===================================================== */
+
+    fileDrop.addEventListener(
+      "click",
+      () => {
+
+        fileInput.click();
+
+      }
+    );
+
+
+    fileInput.addEventListener(
+      "change",
+      () => {
+
+        if (
+          !fileInput.files ||
+          !fileInput.files.length
+        ) {
+
+          selectedFile.classList.remove(
+            "show"
+          );
+
+          return;
+
+        }
+
+        const file =
+          fileInput.files[0];
+
+        selectedFile.textContent =
+          `Selected file: ${file.name} — ${formatFileSize(file.size)}`;
+
+        selectedFile.classList.add(
+          "show"
+        );
+
+      }
+    );
+
+
+    /* =====================================================
+       DRAG AND DROP
+    ===================================================== */
+
+    fileDrop.addEventListener(
+      "dragover",
+      event => {
+
+        event.preventDefault();
+
+        fileDrop.classList.add(
+          "dragover"
+        );
+
+      }
+    );
+
+
+    fileDrop.addEventListener(
+      "dragleave",
+      () => {
+
+        fileDrop.classList.remove(
+          "dragover"
+        );
+
+      }
+    );
+
+
+    fileDrop.addEventListener(
+      "drop",
+      event => {
+
+        event.preventDefault();
+
+        fileDrop.classList.remove(
+          "dragover"
+        );
+
+        if (
+          event.dataTransfer.files &&
+          event.dataTransfer.files.length
+        ) {
+
+          fileInput.files =
+            event.dataTransfer.files;
+
+          fileInput.dispatchEvent(
+            new Event("change")
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =====================================================
+       FILE → BASE64
+    ===================================================== */
+
+    function fileToBase64(file) {
+
+      return new Promise(
+        (resolve, reject) => {
+
+          const reader =
+            new FileReader();
+
+          reader.onload = () => {
+
+            resolve(
+              reader.result
+            );
+
+          };
+
+          reader.onerror = () => {
+
+            reject(
+              new Error(
+                "Unable to read the selected file."
+              )
+            );
+
+          };
+
+          reader.readAsDataURL(file);
+
+        }
+      );
+
+    }
+
+
+    /* =====================================================
+       LOAD ASSIGNMENT
+    ===================================================== */
+
+    async function loadAssignment(
+      studentUID
+    ) {
+
+      try {
+
+        const params =
+          new URLSearchParams(
+            window.location.search
+          );
+
+        const assignmentId =
+          params.get(
+            "assignmentId"
+          );
+
+
+        if (!assignmentId) {
+
+          throw new Error(
+            "No assignment was selected."
+          );
+
+        }
+
+
+        /* -----------------------------------------------
+           STUDENT PROFILE
+        ------------------------------------------------ */
+
+        const studentRef =
+          doc(
+            db,
+            "students",
+            studentUID
+          );
+
+        const studentSnapshot =
+          await getDoc(
+            studentRef
+          );
+
+
+        if (
+          !studentSnapshot.exists()
+        ) {
+
+          throw new Error(
+            "Your student profile could not be found."
+          );
+
+        }
+
+
+        currentStudentProfile =
+          studentSnapshot.data();
+
+
+        const studentTeacherId =
+          currentStudentProfile.TeacherId ||
+          "";
+
+
+        if (!studentTeacherId) {
+
+          throw new Error(
+            "You do not currently have an assigned teacher."
+          );
+
+        }
+
+
+        /* -----------------------------------------------
+           ASSIGNMENT
+        ------------------------------------------------ */
+
+        const assignmentRef =
+          doc(
+            db,
+            "assignments",
+            assignmentId
+          );
+
+        const assignmentSnapshot =
+          await getDoc(
+            assignmentRef
+          );
+
+
+        if (
+          !assignmentSnapshot.exists()
+        ) {
+
+          throw new Error(
+            "This assignment could not be found."
+          );
+
+        }
+
+
+        currentAssignment = {
+
+          id:
+            assignmentSnapshot.id,
+
+          ...assignmentSnapshot.data()
+
+        };
+
+
+        /* -----------------------------------------------
+           SECURITY CHECK
+        ------------------------------------------------ */
+
+        if (
+          currentAssignment.TeacherId !==
+          studentTeacherId
+        ) {
+
+          throw new Error(
+            "This assignment does not belong to your assigned teacher."
+          );
+
+        }
+
+
+        if (
+          String(
+            currentAssignment.Status ||
+            ""
+          ).toLowerCase() !==
+          "active"
+        ) {
+
+          throw new Error(
+            "This assignment is no longer active."
+          );
+
+        }
+
+
+        /* -----------------------------------------------
+           DISPLAY
+        ------------------------------------------------ */
+
+        assignmentTitle.textContent =
+          currentAssignment.Title ||
+          "Assignment";
+
+
+        /*
+          IMPORTANT:
+          Teacher assignment documents use
+          "Instructions". Description remains
+          as a fallback for older documents.
+        */
+
+        assignmentDescription.textContent =
+          currentAssignment.Instructions ||
+          currentAssignment.instructions ||
+          currentAssignment.Description ||
+          currentAssignment.description ||
+          "No instructions have been provided.";
+
+
+        teacherName.textContent =
+          currentAssignment.TeacherName ||
+          currentStudentProfile.TeacherName ||
+          "Your teacher";
+
+
+        dueDate.textContent =
+          formatDate(
+            currentAssignment.DueDate
+          );
+
+
+        /* -----------------------------------------------
+           COUNTDOWN
+        ------------------------------------------------ */
+
+        startCountdown();
+
+
+        /* -----------------------------------------------
+           SHOW PAGE
+        ------------------------------------------------ */
+
+        loadingState.style.display =
+          "none";
+
+        pageContent.style.display =
+          "block";
+
+
+        /* -----------------------------------------------
+           CHECK LOCAL SUBMISSION STATE
+        ------------------------------------------------ */
+
+        if (
+          hasLocalSubmission(
+            studentUID,
+            currentAssignment.id
+          )
+        ) {
+
+          showSubmittedState();
+
+        }
+
+
+      } catch (error) {
+
+        console.error(
+          "Error loading assignment:",
+          error
+        );
+
+        loadingState.style.display =
+          "none";
+
+        showStatus(
+          error.message ||
+          "Unable to load the assignment.",
+          "error"
+        );
+
+      }
+
+    }
+
+
+    /* =====================================================
+       SUBMIT ARTWORK
+    ===================================================== */
+
+    submissionForm.addEventListener(
+      "submit",
+      async event => {
+
+        event.preventDefault();
+
+        hideStatus();
+
+
+        try {
+
+          if (!currentStudent) {
+
+            throw new Error(
+              "You are not signed in."
+            );
+
+          }
+
+
+          if (!currentStudentProfile) {
+
+            throw new Error(
+              "Your student profile could not be loaded."
+            );
+
+          }
+
+
+          if (!currentAssignment) {
+
+            throw new Error(
+              "The assignment could not be loaded."
+            );
+
+          }
+
+
+          if (
+            hasLocalSubmission(
+              currentStudent.uid,
+              currentAssignment.id
+            )
+          ) {
+
+            showSubmittedState();
+
+            return;
+
+          }
+
+
+          if (
+            !fileInput.files ||
+            !fileInput.files.length
+          ) {
+
+            throw new Error(
+              "Please select your artwork file."
+            );
+
+          }
+
+
+          const file =
+            fileInput.files[0];
+
+
+          /* -----------------------------------------------
+             FILE VALIDATION
+          ------------------------------------------------ */
+
+          const allowedTypes = [
+
+            "image/jpeg",
+
+            "image/png",
+
+            "image/webp",
+
+            "application/pdf"
+
+          ];
+
+
+          const allowedExtensions = [
+
+            ".jpg",
+
+            ".jpeg",
+
+            ".png",
+
+            ".webp",
+
+            ".pdf"
+
+          ];
+
+
+          const fileNameLower =
+            file.name.toLowerCase();
+
+
+          const validType =
+            allowedTypes.includes(
+              file.type
+            );
+
+
+          const validExtension =
+            allowedExtensions.some(
+              extension =>
+                fileNameLower.endsWith(
+                  extension
+                )
+            );
+
+
+          if (
+            !validType &&
+            !validExtension
+          ) {
+
+            throw new Error(
+              "Please upload a JPG, JPEG, PNG, WEBP or PDF file."
+            );
+
+          }
+
+
+          /* -----------------------------------------------
+             SIZE
+          ------------------------------------------------ */
+
+          const maxFileSize =
+            7 * 1024 * 1024;
+
+
+          if (
+            file.size >
+            maxFileSize
+          ) {
+
+            throw new Error(
+              "Your artwork file is larger than 7 MB."
+            );
+
+          }
+
+
+          /* -----------------------------------------------
+             BUTTON
+          ------------------------------------------------ */
+
+          submitBtn.disabled =
+            true;
+
+          submitBtn.textContent =
+            "Submitting...";
+
+
+          showStatus(
+            "Uploading your artwork. Please wait...",
+            "info"
+          );
+
+
+          /* -----------------------------------------------
+             FIREBASE ID TOKEN
+          ------------------------------------------------ */
+
+          const idToken =
+            await currentStudent.getIdToken();
+
+
+          if (!idToken) {
+
+            throw new Error(
+              "Your login session could not be verified. Please log in again."
+            );
+
+          }
+
+
+          /* -----------------------------------------------
+             FILE DATA
+          ------------------------------------------------ */
+
+          const base64Data =
+            await fileToBase64(
+              file
+            );
+
+
+          const cleanBase64 =
+            base64Data.includes(",")
+              ? base64Data.split(",")[1]
+              : base64Data;
+
+
+          /* -----------------------------------------------
+             AUTHORITATIVE IDs
+          ------------------------------------------------ */
+
+          const assignmentId =
+            currentAssignment.id;
+
+          const teacherId =
+            currentAssignment.TeacherId ||
+            currentStudentProfile.TeacherId ||
+            "";
+
+
+          if (!assignmentId) {
+
+            throw new Error(
+              "The assignment ID could not be identified."
+            );
+
+          }
+
+
+          if (!teacherId) {
+
+            throw new Error(
+              "Your assigned teacher could not be identified."
+            );
+
+          }
+
+
+          /* -----------------------------------------------
+             DATA SENT TO APPS SCRIPT
+          ------------------------------------------------ */
+
+          const submissionData = {
+
+            action:
+              "submitArtwork",
+
+            idToken:
+              idToken,
+
+            studentName:
+              currentStudentProfile.Name ||
+              currentStudent.displayName ||
+              currentStudent.email ||
+              "Student",
+
+            studentEmail:
+              currentStudent.email ||
+              currentStudentProfile.Email ||
+              "",
+
+            studentId:
+              currentStudent.uid,
+
+            assignment:
+              currentAssignment.Title ||
+              "Assignment",
+
+            assignmentId:
+              assignmentId,
+
+            teacher:
+              currentAssignment.TeacherName ||
+              currentStudentProfile.TeacherName ||
+              "",
+
+            teacherId:
+              teacherId,
+
+            notes:
+              notes.value.trim(),
+
+            fileName:
+              file.name,
+
+            fileData:
+              cleanBase64,
+
+            mimeType:
+              file.type
+
+          };
+
+
+          console.log(
+            "Submitting artwork:",
+            {
+              action:
+                submissionData.action,
+
+              studentId:
+                submissionData.studentId,
+
+              assignmentId:
+                submissionData.assignmentId,
+
+              teacherId:
+                submissionData.teacherId,
+
+              fileName:
+                submissionData.fileName
+
+            }
+          );
+
+
+          /* -----------------------------------------------
+             APPS SCRIPT REQUEST
+          ------------------------------------------------ */
+
+          await fetch(
+            APPS_SCRIPT_URL,
+            {
+              method: "POST",
+
+              mode: "no-cors",
+
+              headers: {
+                "Content-Type":
+                  "text/plain;charset=utf-8"
+              },
+
+              body:
+                JSON.stringify(
+                  submissionData
+                )
+
+            }
+          );
+
+
+          /* -----------------------------------------------
+             SUCCESS
+          ------------------------------------------------ */
+
+          markAsSubmitted();
+
+          showStatus(
+            "Your artwork has been submitted successfully.",
+            "success"
+          );
+
+
+          submissionForm.reset();
+
+          selectedFile.textContent =
+            "";
+
+          selectedFile.classList.remove(
+            "show"
+          );
+
+
+        } catch (error) {
+
+          console.error(
+            "Artwork submission error:",
+            error
+          );
+
+          showStatus(
+            error.message ||
+            "Unable to submit your artwork.",
+            "error"
+          );
+
+
+          submitBtn.disabled =
+            false;
+
+          submitBtn.classList.remove(
+            "submitted"
+          );
+
+          submitBtn.textContent =
+            "Submit Artwork";
+
+        }
+
+      }
+    );
+
+
+    /* =====================================================
+       AUTH GUARD
+    ===================================================== */
+
+    onAuthStateChanged(
+      auth,
+      async user => {
+
+        if (!user) {
+
+          window.location.href =
+            "login.html";
+
+          return;
+
+        }
+
+
+        try {
+
+          currentStudent =
+            user;
+
+
+          /* -----------------------------------------------
+             USERS DOCUMENT
+          ------------------------------------------------ */
+
+          const userRef =
+            doc(
+              db,
+              "users",
+              user.uid
+            );
+
+          const userSnapshot =
+            await getDoc(
+              userRef
+            );
+
+
+          if (
+            !userSnapshot.exists()
+          ) {
+
+            await signOut(auth);
+
+            window.location.href =
+              "login.html";
+
+            return;
+
+          }
+
+
+          const userData =
+            userSnapshot.data();
+
+
+          const role =
+            String(
+              userData.Role || ""
+            ).toLowerCase();
+
+
+          if (
+            role !== "student"
+          ) {
+
+            await signOut(auth);
+
+            window.location.href =
+              "login.html";
+
+            return;
+
+          }
+
+
+          if (
+            String(
+              userData.Status || ""
+            ).toLowerCase() !==
+            "active"
+          ) {
+
+            await signOut(auth);
+
+            window.location.href =
+              "login.html";
+
+            return;
+
+          }
+
+
+          if (
+            userData.MustChangePassword ===
+            true
+          ) {
+
+            window.location.href =
+              "change-password.html";
+
+            return;
+
+          }
+
+
+          /* -----------------------------------------------
+             LOAD ASSIGNMENT
+          ------------------------------------------------ */
+
+          await loadAssignment(
+            user.uid
+          );
+
+
+        } catch (error) {
+
+          console.error(
+            "Authentication error:",
+            error
+          );
+
+          window.location.href =
+            "login.html";
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>

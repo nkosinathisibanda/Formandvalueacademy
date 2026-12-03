@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applications | Form & Value Academy</title>
+
+  <style>
+    :root {
+      --yellow: #f2c94c;
+      --yellow-light: #fff8dc;
+      --black: #111111;
+      --dark: #181818;
+      --cream: #faf9f5;
+      --white: #ffffff;
+      --line: #e8e8e8;
+      --muted: #777777;
+      --green: #24965f;
+      --red: #c94b4b;
+      
+      --sidebar-bg: #111111;       
+      --sidebar-text: #bdbdbd;     
+      --sidebar-hover: #202020;    
+      --sidebar-active-bg: #f2c94c;
+      
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+      --sidebar-width: 245px;
+      --topbar-height: 78px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden; 
+    }
+
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; font-family: inherit; }
+    input, select { font-family: inherit; }
+
+    /* ========================= SIDEBAR STYLES ========================= */
+    .sidebar {
+      position: fixed; left: 0; top: 0; width: var(--sidebar-width); height: 100vh;
+      background: var(--black); color: white; padding: 28px 18px; z-index: 1000;
+      display: flex; flex-direction: column; transition: transform 0.25s ease;
+    }
+    .brand { padding: 0 14px 30px; border-bottom: 1px solid #2d2d2d; margin-bottom: 22px; }
+    .brand h2 { font-size: 18px; letter-spacing: 1px; }
+    .brand span { display: block; color: var(--yellow); font-size: 11px; margin-top: 5px; letter-spacing: 1.5px; text-transform: uppercase; }
+    .nav { display: flex; flex-direction: column; gap: 6px; }
+    .nav a { color: #bdbdbd; text-decoration: none; padding: 13px 14px; border-radius: 8px; font-size: 14px; transition: 0.2s; }
+    .nav a:hover { color: white; background: #202020; }
+    .nav a.active { color: var(--black); background: var(--yellow); font-weight: 700; }
+    .nav a.logout-link { color: #ff6b6b; margin-top: 10px; border-top: 1px solid #333; padding-top: 15px; }
+    .nav a.logout-link:hover { background: #2a1a1a; color: #ff8888; }
+
+    /* ========================= HEADER & MAIN LAYOUT ========================= */
+    .main-wrapper { margin-left: var(--sidebar-width); min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar {
+      height: var(--topbar-height); background: white; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 38px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .topbar-left-group { display: flex; align-items: center; }
+    .header-logo-img { height: 40px; width: auto; object-fit: contain; }
+    .topbar-right-group { display: flex; align-items: center; }
+    .menu-button { display: none; font-size: 24px; color: var(--black); padding: 5px; }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 900; }
+    .overlay.show { display: block; }
+    .content-container { padding: 42px 38px 60px; max-width: 1450px; margin: 0 auto; width: 100%; }
+
+    /* ========================= PAGE INTRO ========================= */
+    .page-intro { margin-bottom: 32px; }
+    .page-intro h1 { font-size: 30px; letter-spacing: -1px; margin-bottom: 8px; color: var(--black); }
+    .page-intro p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    /* ========================= STATS GRID (STRICT 2 COLUMNS) ========================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 120px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      min-width: 0; 
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-card.awaiting { border-top: 4px solid var(--yellow); }
+    .stat-card.approved { border-top: 4px solid var(--green); }
+    .stat-card.rejected { border-top: 4px solid var(--red); }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--black);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .stat-note {
+      margin-top: 5px;
+      color: #999;
+      font-size: 10px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ========================= TOOLBAR ========================= */
+    .toolbar {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .toolbar-left { display: flex; gap: 10px; flex: 1; min-width: 280px; }
+    .search-box { flex: 1; min-width: 220px; }
+    .search-box input, .filter-select {
+      width: 100%; height: 44px; border: 1px solid #d8d8d8; border-radius: 8px;
+      padding: 0 13px; background: white; color: var(--black); font-size: 13px; outline: none;
+    }
+    .search-box input:focus, .filter-select:focus { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(242,201,76,0.15); }
+    .filter-select { width: 180px; }
+    .toolbar-right { display: flex; gap: 8px; }
+
+    /* ========================= PANEL & TABLE ========================= */
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .panel-header {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .panel-title { font-size: 15px; font-weight: 700; color: var(--black); }
+    .panel-subtitle { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .panel-body { padding: 0; }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    th {
+      text-align: left; padding: 14px 18px; background: #fafafa; color: var(--muted);
+      font-size: 10px; text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+    }
+    td { padding: 17px 18px; border-top: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+    tbody tr:hover td { background: #fffdf4; }
+
+    .application-id { font-weight: 700; color: var(--black); }
+    .applicant-name { font-weight: 600; }
+    .muted-text { color: var(--muted); font-size: 11px; margin-top: 3px; }
+
+    .status {
+      display: inline-flex; align-items: center; min-height: 27px; padding: 0 10px;
+      border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .status-awaiting { background: var(--yellow-light); color: #806600; }
+    .status-approved { background: #e4f5ed; color: #1d744b; }
+    .status-rejected { background: #f9e7e7; color: #9e3838; }
+
+    .btn {
+      border: none; border-radius: 8px; padding: 9px 14px; cursor: pointer;
+      font-size: 12px; font-weight: 700; transition: 0.2s; white-space: nowrap;
+    }
+    .btn-black { background: var(--black); color: white; }
+    .btn-black:hover { background: #292929; }
+    .btn-yellow { background: var(--yellow); color: var(--black); }
+    .btn-yellow:hover { background: #e8bd3d; }
+    .btn-light { background: #f2f2f2; color: var(--black); border: 1px solid #ddd; }
+    .btn-light:hover { background: #e7e7e7; }
+
+    .empty, .loading { padding: 55px 20px; text-align: center; color: var(--muted); }
+    .empty strong, .loading strong { display: block; color: var(--black); margin-bottom: 7px; font-size: 15px; }
+
+    .alert { 
+      display: none; padding: 13px 15px; border-radius: 8px; margin-bottom: 18px; font-size: 13px; 
+      position: fixed; bottom: 25px; right: 25px; z-index: 3000; box-shadow: 0 12px 35px rgba(0,0,0,0.2); 
+    }
+    .alert.show { display: block; }
+    .alert.success { background: var(--black); color: white; border-left: 4px solid var(--green); }
+    .alert.error { background: var(--black); color: white; border-left: 4px solid var(--red); }
+
+    /* ========================= MODAL ========================= */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000; }
+    .modal-backdrop.show { display: flex; }
+    .modal { width: 100%; max-width: 700px; background: var(--white); border-radius: 13px; box-shadow: 0 20px 70px rgba(0,0,0,0.2); max-height: 90vh; overflow-y: auto; }
+    .modal-header { background: var(--black); color: white; padding: 22px 25px; display: flex; justify-content: space-between; align-items: flex-start; border-radius: 13px 13px 0 0; }
+    .modal-header h2 { font-size: 21px; }
+    .modal-header p { font-size: 12px; color: #bcbcbc; margin-top: 5px; }
+    .close-btn { border: 1px solid #555; background: transparent; color: white; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+    .close-btn:hover { background: #292929; }
+    .modal-body { padding: 25px; }
+    .detail-section { margin-bottom: 27px; }
+    .detail-title { font-size: 15px; font-weight: 700; padding-bottom: 9px; border-bottom: 1px solid var(--line); margin-bottom: 15px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .detail-item { background: #fafafa; border: 1px solid #eeeeee; border-radius: 8px; padding: 13px; }
+    .detail-item.full { grid-column: 1 / -1; }
+    .detail-label { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .detail-value { font-size: 13px; line-height: 1.6; word-break: break-word; }
+    .motivation-box { white-space: pre-wrap; }
+    .artwork-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .artwork-link { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 15px; background: var(--yellow); color: var(--black); text-decoration: none; border-radius: 8px; font-size: 12px; font-weight: 700; }
+    .artwork-link:hover { background: #e8bd3d; }
+    .no-artwork { font-size: 13px; color: var(--muted); }
+    .modal-footer { border-top: 1px solid var(--line); padding: 16px 25px; display: flex; justify-content: flex-end; gap: 10px; background: #fafafa; border-radius: 0 0 13px 13px; }
+
+    /* ========================= RESPONSIVE ========================= */
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 5px 0 15px rgba(0,0,0,0.2); }
+      .main-wrapper { margin-left: 0; }
+      .menu-button { display: block; }
+      .topbar { padding: 0 18px; }
+      .content-container { padding: 28px 18px 40px; }
+      .page-intro h1 { font-size: 25px; }
+      
+      /* FORCE 2 COLUMNS EVEN ON MOBILE */
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 10px;
+      }
+      .stat-card { padding: 15px 10px; min-height: 100px; }
+      .stat-label { font-size: 9px; }
+      .stat-value { font-size: 22px; }
+      .stat-note { font-size: 9px; }
+
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .toolbar-left { flex-direction: column; width: 100%; }
+      .filter-select { width: 100%; }
+      .toolbar-right { width: 100%; }
+      .toolbar-right .btn { flex: 1; }
+      
+      .detail-grid { grid-template-columns: 1fr; }
+      .detail-item.full { grid-column: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>FORM & VALUE</h2>
+      <span>Admin Portal</span>
+    </div>
+    <nav class="nav">
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="admin-assignment.html">Assignments</a>
+      <a href="admin-students.html">Students</a>
+      <a href="admin-teachers.html">Teachers</a>
+    
+      <a href="admin-meetings.html">Meetings</a>
+      <a href="admin-messages.html">Messages</a>
+      <a href="admin-settings.html">Settings</a>
+      <a href="#" class="logout-link" id="logoutBtn">Log out</a>
+    </nav>
+  </aside>  
+  
+  <div class="main-wrapper" id="mainWrapper">
+    <header class="topbar">
+      <div class="topbar-left-group">
+        <img src="logo1.PNG" alt="Academy Logo" class="header-logo-img">
+      </div>
+      <div class="topbar-right-group">
+        <button class="menu-button" id="mobileMenu">☰</button>
+      </div>
+    </header>
+
+    <section class="content-container">
+      <div class="alert" id="alert"></div>
+
+      <div class="page-intro">
+        <h1>Student Applications</h1>
+        <p>View and manage applications submitted through the academy form.</p>
+      </div>
+
+      <!-- STATS BLOCKS (Strict 2x2 Grid matching Dashboard) -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Applications</div>
+          <div class="stat-value" id="totalCount">0</div>
+          <div class="stat-note">All submitted records</div>
+        </div>
+        <div class="stat-card awaiting">
+          <div class="stat-label">Awaiting Approval</div>
+          <div class="stat-value" id="awaitingCount">0</div>
+          <div class="stat-note">Pending review</div>
+        </div>
+        <div class="stat-card approved">
+          <div class="stat-label">Approved</div>
+          <div class="stat-value" id="approvedCount">0</div>
+          <div class="stat-note">Successfully accepted</div>
+        </div>
+      </div>
+
+      <!-- TOOLBAR -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Search name, ID, email or phone..." autocomplete="off">
+          </div>
+          <select id="statusFilter" class="filter-select">
+            <option value="all">All statuses</option>
+            <option value="Awaiting Approval">Awaiting Approval</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn btn-light" id="refreshButton" type="button">Refresh</button>
+          <button class="btn btn-black" id="sheetButton" type="button">Open Google Sheet</button>
+        </div>
+      </div>
+
+      <!-- APPLICATIONS PANEL -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Applications</div>
+            <div class="panel-subtitle" id="resultCount">0 applications</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div id="applicationsState" class="loading">
+            <strong>Loading applications...</strong>
+            <p>Please wait while the data is fetched.</p>
+          </div>
+
+          <div class="table-wrap" id="tableWrapper" style="display:none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Application</th>
+                  <th>Applicant</th>
+                  <th>Age</th>
+                  <th>Contact</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="applicationsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- APPLICATION DETAILS MODAL -->
+  <div class="modal-backdrop" id="applicationModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalName">Application</h2>
+          <p id="modalApplicationId">Application ID</p>
+        </div>
+        <button class="close-btn" id="closeModal" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body">
+        <section class="detail-section">
+          <div class="detail-title">Applicant Information</div>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">Full Name</div>
+              <div class="detail-value" id="detailName">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Age</div>
+              <div class="detail-value" id="detailAge">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Parent / Guardian</div>
+              <div class="detail-value" id="detailParent">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Relationship</div>
+              <div class="detail-value" id="detailRelationship">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <div class="detail-title">Contact Information</div>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">Email</div>
+              <div class="detail-value" id="detailEmail">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Phone</div>
+              <div class="detail-value" id="detailPhone">—</div>
+            </div>
+            <div class="detail-item full">
+              <div class="detail-label">Location</div>
+              <div class="detail-value" id="detailLocation">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <div class="detail-title">Application Details</div>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">Application Date</div>
+              <div class="detail-value" id="detailDate">—</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Status</div>
+              <div class="detail-value" id="detailStatus">—</div>
+            </div>
+            <div class="detail-item full">
+              <div class="detail-label">Motivation</div>
+              <div class="detail-value motivation-box" id="detailMotivation">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <div class="detail-title">Submitted Artwork</div>
+          <div class="artwork-links" id="artworkLinks"></div>
+        </section>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-light" id="closeModalBottom" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+    import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore.js";
+    import { auth, db } from "./firebase.js";
+
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzmMSVCQBv-IzYqeTsBDkg8ttHxlHojFy5t2JONIlqNdYNpzSbu2Iq_9r5Z7Q3mki-c8g/exec";
+    const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/";
+
+    let allApplications = [];
+    let currentApplication = null;
+
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const logoutBtn = document.getElementById("logoutBtn");
+    
+    const applicationsState = document.getElementById("applicationsState");
+    const tableWrapper = document.getElementById("tableWrapper");
+    const applicationsBody = document.getElementById("applicationsBody");
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const refreshButton = document.getElementById("refreshButton");
+    const sheetButton = document.getElementById("sheetButton");
+    const resultCount = document.getElementById("resultCount");
+    
+    const totalCount = document.getElementById("totalCount");
+    const awaitingCount = document.getElementById("awaitingCount");
+    const approvedCount = document.getElementById("approvedCount");
+    
+    const applicationModal = document.getElementById("applicationModal");
+    const closeModal = document.getElementById("closeModal");
+    const closeModalBottom = document.getElementById("closeModalBottom");
+    const alertBox = document.getElementById("alert");
+
+    function toggleSidebar() {
+      const isOpen = sidebar.classList.contains("open");
+      if (isOpen) {
+        sidebar.classList.remove("open"); overlay.classList.remove("show");
+        mobileMenu.textContent = "☰"; document.body.style.overflow = '';
+      } else {
+        sidebar.classList.add("open"); overlay.classList.add("show");
+        mobileMenu.textContent = "×"; document.body.style.overflow = 'hidden';
+      }
+    }
+    mobileMenu.addEventListener("click", toggleSidebar);
+    overlay.addEventListener("click", toggleSidebar);
+    window.addEventListener('resize', () => { if (window.innerWidth > 768) toggleSidebar(); });
+    document.querySelectorAll(".nav a").forEach(link => {
+        link.addEventListener("click", () => { if(window.innerWidth <= 768 && sidebar.classList.contains("open")) toggleSidebar(); });
+    });
+
+    if(logoutBtn) {
+        logoutBtn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            if(confirm("Are you sure you want to logout?")) {
+                await signOut(auth);
+                window.location.href = "login.html";
+            }
+        });
+    }
+
+    function showAlert(message, type = "success") {
+      alertBox.textContent = message;
+      alertBox.className = "alert show " + type;
+      setTimeout(() => { alertBox.className = "alert"; }, 4500);
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) { window.location.href = "login.html"; return; }
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+        if (!userSnap.exists()) { await signOut(auth); window.location.href = "login.html"; return; }
+
+        const userData = userSnap.data();
+        const role = String(userData.Role || "").toLowerCase();
+        const status = String(userData.Status || "").toLowerCase();
+
+        if (role !== "admin" || status !== "active") {
+          await signOut(auth); window.location.href = "login.html"; return;
+        }
+        if (userData.MustChangePassword === true) { window.location.href = "change-password.html"; return; }
+
+        await loadApplications();
+      } catch (error) {
+        console.error("Authentication error:", error);
+        showAlert("Unable to verify your admin account: " + error.message, "error");
+      }
+    });
+
+    async function loadApplications() {
+      applicationsState.style.display = "block";
+      applicationsState.innerHTML = `<strong>Loading applications...</strong><p>Please wait while the data is fetched.</p>`;
+      tableWrapper.style.display = "none";
+
+      try {
+        const response = await fetch(APPS_SCRIPT_URL + "?action=getApplications");
+        if (!response.ok) throw new Error("Unable to connect to the application service.");
+        
+        const result = await response.json();
+        if (!result || result.success !== true) throw new Error(result.message || "Applications could not be loaded.");
+
+        allApplications = Array.isArray(result.applications) ? result.applications : [];
+        updateStatistics();
+        renderApplications();
+      } catch (error) {
+        console.error("Application loading error:", error);
+        applicationsState.innerHTML = `<strong>Unable to load applications.</strong><p>${escapeHtml(error.message)}</p>`;
+        showAlert("Unable to load applications: " + error.message, "error");
+      }
+    }
+
+    function updateStatistics() {
+      totalCount.textContent = allApplications.length;
+      awaitingCount.textContent = allApplications.filter(app => normalizeStatus(app.status) === "awaiting approval").length;
+      approvedCount.textContent = allApplications.filter(app => normalizeStatus(app.status) === "approved").length;
+    }
+
+    searchInput.addEventListener("input", renderApplications);
+    statusFilter.addEventListener("change", renderApplications);
+    refreshButton.addEventListener("click", async () => {
+      refreshButton.disabled = true; refreshButton.textContent = "Refreshing...";
+      try { await loadApplications(); } finally { refreshButton.disabled = false; refreshButton.textContent = "Refresh"; }
+    });
+    sheetButton.addEventListener("click", () => window.open(GOOGLE_SHEET_URL, "_blank", "noopener,noreferrer"));
+
+    function getFilteredApplications() {
+      const search = searchInput.value.trim().toLowerCase();
+      const selectedStatus = statusFilter.value;
+      return allApplications.filter(app => {
+        const searchableText = [app.applicationId, app.fullName, app.email, app.phone, app.location].map(v => String(v || "").toLowerCase()).join(" ");
+        const matchesSearch = !search || searchableText.includes(search);
+        const matchesStatus = selectedStatus === "all" || normalizeStatus(app.status) === normalizeStatus(selectedStatus);
+        return matchesSearch && matchesStatus;
+      });
+    }
+
+    function renderApplications() {
+      const applications = getFilteredApplications();
+      applicationsBody.innerHTML = "";
+      resultCount.textContent = applications.length + (applications.length === 1 ? " application" : " applications");
+
+      if (applications.length === 0) {
+        applicationsState.style.display = "block";
+        applicationsState.innerHTML = `<strong>No applications found.</strong><p>Try changing your search or status filter.</p>`;
+        tableWrapper.style.display = "none";
+        return;
+      }
+
+      applicationsState.style.display = "none";
+      tableWrapper.style.display = "block";
+
+      applications.forEach(app => {
+        const row = document.createElement("tr");
+        const statusClass = getStatusClass(app.status);
+        row.innerHTML = `
+          <td><div class="application-id">${escapeHtml(app.applicationId || "—")}</div></td>
+          <td>
+            <div class="applicant-name">${escapeHtml(app.fullName || "Unnamed Applicant")}</div>
+            <div class="muted-text">${escapeHtml(app.location || "Location not provided")}</div>
+          </td>
+          <td>${escapeHtml(app.age || "—")}</td>
+          <td>
+            <div>${escapeHtml(app.email || "—")}</div>
+            <div class="muted-text">${escapeHtml(app.phone || "—")}</div>
+          </td>
+          <td>${formatDate(app.date)}</td>
+          <td><span class="status ${statusClass}">${escapeHtml(app.status || "Awaiting Approval")}</span></td>
+          <td><button class="btn btn-black view-button" type="button">View</button></td>
+        `;
+        row.querySelector(".view-button").addEventListener("click", () => openApplication(app));
+        applicationsBody.appendChild(row);
+      });
+    }
+
+    function openApplication(app) {
+      currentApplication = app;
+      document.getElementById("modalName").textContent = app.fullName || "Application";
+      document.getElementById("modalApplicationId").textContent = app.applicationId || "No application ID";
+      document.getElementById("detailName").textContent = app.fullName || "—";
+      document.getElementById("detailAge").textContent = app.age || "—";
+      document.getElementById("detailParent").textContent = app.parentName || "—";
+      document.getElementById("detailRelationship").textContent = app.relationship || "—";
+      document.getElementById("detailEmail").textContent = app.email || "—";
+      document.getElementById("detailPhone").textContent = app.phone || "—";
+      document.getElementById("detailLocation").textContent = app.location || "—";
+      document.getElementById("detailDate").textContent = formatDate(app.date);
+      document.getElementById("detailStatus").textContent = app.status || "Awaiting Approval";
+      document.getElementById("detailMotivation").textContent = app.motivation || "No motivation provided.";
+
+      const container = document.getElementById("artworkLinks");
+      container.innerHTML = "";
+      let hasArtwork = false;
+      if (app.drawing1) {
+        hasArtwork = true;
+        const link = document.createElement("a");
+        link.className = "artwork-link"; link.href = app.drawing1; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "View Drawing 1";
+        container.appendChild(link);
+      }
+      if (app.drawing2) {
+        hasArtwork = true;
+        const link = document.createElement("a");
+        link.className = "artwork-link"; link.href = app.drawing2; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "View Drawing 2";
+        container.appendChild(link);
+      }
+      if (!hasArtwork) {
+        const text = document.createElement("div");
+        text.className = "no-artwork"; text.textContent = "No artwork was submitted.";
+        container.appendChild(text);
+      }
+
+      applicationModal.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeApplicationModal() {
+      applicationModal.classList.remove("show");
+      document.body.style.overflow = "";
+      currentApplication = null;
+    }
+    closeModal.addEventListener("click", closeApplicationModal);
+    closeModalBottom.addEventListener("click", closeApplicationModal);
+    applicationModal.addEventListener("click", event => { if (event.target === applicationModal) closeApplicationModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeApplicationModal(); });
+
+    function normalizeStatus(status) { return String(status || "").trim().toLowerCase(); }
+    function getStatusClass(status) {
+      const normalized = normalizeStatus(status);
+      if (normalized === "approved") return "status-approved";
+      if (normalized === "rejected") return "status-rejected";
+      return "status-awaiting";
+    }
+    function formatDate(value) {
+      if (!value) return "—";
+      let date = (typeof value === "object" && value.seconds) ? new Date(value.seconds * 1000) : new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return date.toLocaleDateString("en-ZA", { day: "2-digit", month: "short", year: "numeric" });
+    }
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
